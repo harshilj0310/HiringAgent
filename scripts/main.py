@@ -1,40 +1,80 @@
-import sys
+import streamlit as st
 import os
+import sys
+import tempfile
+import json
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+# Add root path to import tools
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
+from tools.parse_resume import parse_resume
+from tools.JD_parser import parse_job_description
+from tools.jd_json_jobmatching import match_parsed_resume_to_job
+from tools.send_email import send_email
 
-from dotenv import load_dotenv
-from langchain.agents import initialize_agent
-from langchain.tools import Tool
-from langchain_openai import ChatOpenAI
-from HiringAntAgent.tools.parse_resume import resume_parsing_tool
-from HiringAntAgent.tools.job_matching import job_matching_tool
+THRESHOLD = 70
 
-# Load environment variables
-load_dotenv()
+st.title("HiringAnt Resume Matcher")
 
+st.sidebar.header("Upload Files")
 
+resume_files = st.sidebar.file_uploader("Upload Resume PDFs", type=["pdf"], accept_multiple_files=True)
+jd_files = st.sidebar.file_uploader("Upload Job Descriptions (.txt or .json)", type=["txt", "json"], accept_multiple_files=True)
 
-# Initialize LLM (Agent's brain)
-llm = ChatOpenAI(model="gpt-4", temperature=0, openai_api_key=os.getenv("OPENAI_API_KEY"))
+if resume_files and jd_files:
+    st.success("Files uploaded. Matching resumes to JDs...")
 
-# Define available tools for the agent
-tools = [resume_parsing_tool, job_matching_tool]
+    matches = []
 
-# Initialize Agent
-agent = initialize_agent(
-    tools=tools,
-    llm=llm,
-    agent="zero-shot-react-description", 
-    verbose=True
-)
+    with tempfile.TemporaryDirectory() as tempdir:
+        # Save and parse resumes
+        resumes = []
+        for file in resume_files:
+            resume_path = os.path.join(tempdir, file.name)
+            with open(resume_path, "wb") as f:
+                f.write(file.read())
+            parsed_resume = parse_resume(resume_path)
+            resumes.append({"filename": file.name, "data": parsed_resume})
 
-# Function to interact with the agent
-def run_agent(query):
-    return agent.run(query)
+        # Save and parse JDs
+        jds = []
+        for file in jd_files:
+            jd_path = os.path.join(tempdir, file.name)
+            with open(jd_path, "wb") as f:
+                f.write(file.read())
+            with open(jd_path, "r", encoding="utf-8") as f:
+                jd_raw = f.read()
+            parsed_jd = parse_job_description(jd_raw)
+            jds.append({"filename": file.name, "data": parsed_jd})
 
-if __name__ == "__main__":
-    user_input = "Extract information from this resume: John Doe, Software Engineer, Python, 5 years experience"
-    response = run_agent(user_input)
-    print(response)
+        # Matching
+        for resume in resumes:
+            for jd in jds:
+                result = match_parsed_resume_to_job(resume["data"], jd["data"])
+                score = result.get("gpt_score", "N/A")
+                explanation = result.get("gpt_explanation", "No explanation provided.")
+                email = resume["data"].get("Contact Information", {}).get("email", "")
+
+                matches.append({
+                    "resume": resume["filename"],
+                    "job": jd["filename"],
+                    "score": score,
+                    "explanation": explanation,
+                    "email": email
+                })
+
+    # Display results
+    for match in matches:
+        st.subheader(f"Resume: {match['resume']} → JD: {match['job']}")
+        st.write(f"**Score**: {match['score']}")
+        st.write(f"**Explanation**: {match['explanation']}")
+
+        if match["email"] and isinstance(match["score"], (int, float)):
+            if match["score"] >= THRESHOLD:
+                if st.button(f"Send Shortlist Email to {match['email']}", key=f"shortlist-{match['email']}-{match['job']}"):
+                    send_email(match["email"], f"Shortlisted for {match['job']}", match["explanation"])
+                    st.success("Shortlist email sent!")
+            else:
+                if st.button(f"Send Rejection Email to {match['email']}", key=f"reject-{match['email']}-{match['job']}"):
+                    send_email(match["email"], f"Update on {match['job']}", "Thank you for applying. You were not shortlisted.")
+                    st.success("Rejection email sent!")

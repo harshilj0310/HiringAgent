@@ -1024,3 +1024,413 @@ smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepte
 [2025-06-25 16:59:00] INFO [uvicorn.error:76] Application shutdown complete.
 [2025-06-25 16:59:00] INFO [uvicorn.error:93] Finished server process [21592]
 [2025-06-25 16:59:00] INFO [uvicorn.error:116] Stopping reloader process [21569]
+[2025-06-27 10:37:01] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-06-27 10:37:05] INFO [app.routes.frontend_route:26] Rendering student form.
+[2025-06-27 10:37:13] INFO [app.routes.frontend_route:32] Rendering provider form.
+[2025-06-27 10:40:09] INFO [app.routes.upload_jd:45] JD uploaded: AI_Engineer_Job_Description.txt, ID: 685e27b124f6733fd195f2ab
+[2025-06-27 10:44:45] INFO [app.routes.frontend_route:26] Rendering student form.
+[2025-06-27 10:45:55] INFO [app.routes.frontend_route:32] Rendering provider form.
+[2025-06-28 12:48:57] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-06-28 12:49:03] INFO [app.routes.frontend_route:32] Rendering provider form.
+[2025-06-28 12:49:35] INFO [app.routes.frontend_route:79] Rendering email form page.
+[2025-06-28 12:50:05] INFO [app.routes.frontend_route:79] Rendering email form page.
+[2025-06-28 13:03:13] INFO [app.routes.upload_jd:45] JD uploaded: Full_Stack_Developer_Job_Description.txt, ID: 685f9ab95fbc73399edb8694
+[2025-06-28 13:03:41] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-06-28 13:03:41] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-06-28 13:03:47] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-28 13:03:47] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
+[2025-06-28 13:03:47] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-06-28 13:03:47] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-06-28 13:06:00] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-06-28 13:07:28] INFO [app.routes.frontend_route:26] Rendering student form.
+[2025-06-28 13:07:29] INFO [app.routes.frontend_route:32] Rendering provider form.
+[2025-06-28 13:11:51] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-06-28 13:11:51] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-06-28 13:11:59] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-28 13:11:59] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
+[2025-06-28 13:11:59] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-06-28 13:11:59] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-06-28 13:12:11] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-28 13:12:11] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
+[2025-06-28 13:12:11] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
+[2025-06-28 13:12:15] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-28 13:12:15] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
+[2025-06-28 13:13:10] INFO [app.routes.email_route:56] Shortlisting candidate: avanish.patidar07@gmail.com for AI_Engineer_Job_Description.txt
+[2025-06-28 13:13:10] INFO [app.tools.email2:14] Entering the send email function
+[2025-06-28 13:13:10] INFO [app.tools.email2:29] this is from email :avanishpatidar555@gmail.com and this is pass :nvjpaqdttwuheizl
+[2025-06-28 13:13:10] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
+[2025-06-28 13:13:14] INFO [app.tools.email2:38] Email sent successfully to avanish.patidar07@gmail.com
+[2025-06-28 13:13:14] INFO [app.tools.email2:50] SMTP server connection closed.
+[2025-06-28 13:13:14] INFO [app.routes.email_route:83] Emails sent successfully for 1 matches.
+[2025-06-28 13:32:50] INFO [app.tools.email2:14] Entering the send email function
+[2025-06-28 13:32:50] INFO [app.tools.email2:29] this is from email :avanishpatidar555@gmail.com and this is pass :nvjpaqdttwuheizl
+[2025-06-28 13:32:50] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
+[2025-06-28 13:32:53] INFO [app.tools.email2:38] Email sent successfully to avanish.patidar07@gmail.com
+[2025-06-28 13:32:54] INFO [app.tools.email2:50] SMTP server connection closed.
+[2025-06-28 13:32:54] INFO [app.routes.schedule_interviews:69] Updated proposed slots for match 685f9cd73bd6ddb54d0d017a
+[2025-06-28 13:32:54] INFO [app.routes.schedule_interviews:70] Sent slot selection email to avanish.patidar07@gmail.com for job AI_Engineer_Job_Description.txt
+[2025-06-28 13:33:22] INFO [app.routes.schedule_interviews:105] Candidate confirmed slot for match 685f9cd73bd6ddb54d0d017a: 2025-06-29T13:32:00
+[2025-06-28 13:33:22] INFO [app.tools.email2:14] Entering the send email function
+[2025-06-28 13:33:22] INFO [app.tools.email2:29] this is from email :shivamkumar878758@gmail.com and this is pass :nvjpaqdttwuheizl
+[2025-06-28 13:33:22] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
+[2025-06-28 13:33:24] ERROR [app.tools.email2:41] Authentication failed: Check email credentials.
+Traceback (most recent call last):
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/app/tools/email2.py", line 36, in send_email
+    server.login(from_email, from_password)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.4/Frameworks/Python.framework/Versions/3.13/lib/python3.13/smtplib.py", line 750, in login
+    raise last_exception
+  File "/opt/homebrew/Cellar/python@3.13/3.13.4/Frameworks/Python.framework/Versions/3.13/lib/python3.13/smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ~~~~~~~~~^
+        authmethod, getattr(self, method_name),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        initial_response_ok=initial_response_ok)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.4/Frameworks/Python.framework/Versions/3.13/lib/python3.13/smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials 41be03b00d2f7-b34e3026c5fsm3010682a12.28 - gsmtp')
+[2025-06-28 13:33:25] INFO [app.tools.email2:50] SMTP server connection closed.
+[2025-06-28 13:33:25] WARNING [app.routes.schedule_interviews:118] Email failed to send after DB update.
+[2025-06-28 13:38:24] ERROR [app.routes.schedule_interviews:122] Failed to update interview slot for match 685f9cd73bd6ddb54d0d017a.
+[2025-06-28 13:40:01] INFO [app.tools.email2:14] Entering the send email function
+[2025-06-28 13:40:01] INFO [app.tools.email2:29] this is from email :avanishpatidar555@gmail.com and this is pass :nvjpaqdttwuheizl
+[2025-06-28 13:40:01] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
+[2025-06-28 13:40:05] INFO [app.tools.email2:38] Email sent successfully to avanish.patidar07@gmail.com
+[2025-06-28 13:40:06] INFO [app.tools.email2:50] SMTP server connection closed.
+[2025-06-28 13:40:06] INFO [app.routes.schedule_interviews:70] Updated proposed slots for match 685f9cd73bd6ddb54d0d017a
+[2025-06-28 13:40:06] INFO [app.routes.schedule_interviews:71] Sent slot selection email to avanish.patidar07@gmail.com for job AI_Engineer_Job_Description.txt
+[2025-06-28 13:40:19] INFO [app.routes.schedule_interviews:106] Candidate confirmed slot for match 685f9cd73bd6ddb54d0d017a: 2025-07-02T05:40:00
+[2025-06-28 13:40:19] INFO [app.tools.email2:14] Entering the send email function
+[2025-06-28 13:40:19] INFO [app.tools.email2:29] this is from email :shivamkumar878758@gmail.com and this is pass :nvjpaqdttwuheizl
+[2025-06-28 13:40:19] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
+[2025-06-28 13:40:22] ERROR [app.tools.email2:41] Authentication failed: Check email credentials.
+Traceback (most recent call last):
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/app/tools/email2.py", line 36, in send_email
+    server.login(from_email, from_password)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.4/Frameworks/Python.framework/Versions/3.13/lib/python3.13/smtplib.py", line 750, in login
+    raise last_exception
+  File "/opt/homebrew/Cellar/python@3.13/3.13.4/Frameworks/Python.framework/Versions/3.13/lib/python3.13/smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ~~~~~~~~~^
+        authmethod, getattr(self, method_name),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        initial_response_ok=initial_response_ok)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.4/Frameworks/Python.framework/Versions/3.13/lib/python3.13/smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials 98e67ed59e1d1-318c1392233sm4009154a91.6 - gsmtp')
+[2025-06-28 13:40:23] INFO [app.tools.email2:50] SMTP server connection closed.
+[2025-06-28 13:40:23] WARNING [app.routes.schedule_interviews:119] Email failed to send after DB update.
+[2025-06-28 13:45:58] INFO [app.tools.email2:14] Entering the send email function
+[2025-06-28 13:45:58] INFO [app.tools.email2:29] this is from email :avanishpatidar555@gmail.com and this is pass :nvjpaqdttwuheizl
+[2025-06-28 13:45:58] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
+[2025-06-28 13:46:02] INFO [app.tools.email2:38] Email sent successfully to avanish.patidar07@gmail.com
+[2025-06-28 13:46:02] INFO [app.tools.email2:50] SMTP server connection closed.
+[2025-06-28 13:46:02] INFO [app.routes.schedule_interviews:70] Updated proposed slots for match 685f9cd73bd6ddb54d0d017a
+[2025-06-28 13:46:02] INFO [app.routes.schedule_interviews:71] Sent slot selection email to avanish.patidar07@gmail.com for job AI_Engineer_Job_Description.txt
+[2025-06-28 13:46:33] INFO [app.routes.schedule_interviews:106] Candidate confirmed slot for match 685f9cd73bd6ddb54d0d017a: 2025-06-30T13:45:00
+[2025-06-28 13:46:33] INFO [app.tools.email2:14] Entering the send email function
+[2025-06-28 13:46:33] INFO [app.tools.email2:29] this is from email :avanishpatidar555@gmail.com and this is pass :nvjpaqdttwuheizl
+[2025-06-28 13:46:33] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
+[2025-06-28 13:46:36] INFO [app.tools.email2:38] Email sent successfully to avanish.patidar07@gmail.com
+[2025-06-28 13:46:37] INFO [app.tools.email2:50] SMTP server connection closed.
+[2025-06-28 13:46:37] INFO [app.routes.schedule_interviews:118] Sent interview confirmation to avanish.patidar07@gmail.com for slot 2025-06-30T13:45:00
+[2025-06-28 13:46:37] ERROR [app.routes.schedule_interviews:124] Failed to update interview slot for match 685f9cd73bd6ddb54d0d017a.
+[2025-06-28 14:48:36] INFO [app.routes.upload_jd:45] JD uploaded: Full_Stack_Developer_Job_Description.txt, ID: 685fb36c1cc6378ad734b0ac
+[2025-06-28 14:48:44] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-06-28 14:48:44] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-06-28 14:48:44] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+[2025-06-28 14:48:44] ERROR [app.tools.parse_resume:89] ❌ Exception during resume parsing: Error code: 401 - {'error': {'message': 'Incorrect API key provided: -proj-O_******************************************************************************************************************************************************TngA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+Traceback (most recent call last):
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/app/tools/parse_resume.py", line 80, in parse_resume
+    response = parsing_chain.invoke({"resume_text": resume_text})
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_core/runnables/base.py", line 3022, in invoke
+    input = context.run(step.invoke, input, config)
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_core/language_models/chat_models.py", line 286, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_core/language_models/chat_models.py", line 790, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_core/language_models/chat_models.py", line 647, in generate
+    raise e
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_core/language_models/chat_models.py", line 637, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_core/language_models/chat_models.py", line 855, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_openai/chat_models/base.py", line 790, in _generate
+    response = self.client.create(**payload)
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/openai/_utils/_utils.py", line 279, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/openai/resources/chat/completions.py", line 859, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<40 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/openai/_base_client.py", line 1283, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/openai/_base_client.py", line 960, in request
+    return self._request(
+           ~~~~~~~~~~~~~^
+        cast_to=cast_to,
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        retries_taken=retries_taken,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/openai/_base_client.py", line 1064, in _request
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - {'error': {'message': 'Incorrect API key provided: -proj-O_******************************************************************************************************************************************************TngA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+[2025-06-28 14:48:44] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-06-28 14:48:44] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-06-28 14:48:45] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+[2025-06-28 14:48:45] ERROR [app.tools.JD_parser:82] ❌ Unexpected error in parse_job_description: Error code: 401 - {'error': {'message': 'Incorrect API key provided: -proj-O_******************************************************************************************************************************************************TngA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+Traceback (most recent call last):
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/app/tools/JD_parser.py", line 70, in parse_job_description
+    response = jd_parsing_chain.invoke({"jd_text": jd_text})
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_core/runnables/base.py", line 3022, in invoke
+    input = context.run(step.invoke, input, config)
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_core/language_models/chat_models.py", line 286, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_core/language_models/chat_models.py", line 790, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_core/language_models/chat_models.py", line 647, in generate
+    raise e
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_core/language_models/chat_models.py", line 637, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_core/language_models/chat_models.py", line 855, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_openai/chat_models/base.py", line 790, in _generate
+    response = self.client.create(**payload)
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/openai/_utils/_utils.py", line 279, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/openai/resources/chat/completions.py", line 859, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<40 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/openai/_base_client.py", line 1283, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/openai/_base_client.py", line 960, in request
+    return self._request(
+           ~~~~~~~~~~~~~^
+        cast_to=cast_to,
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        retries_taken=retries_taken,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/openai/_base_client.py", line 1064, in _request
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - {'error': {'message': 'Incorrect API key provided: -proj-O_******************************************************************************************************************************************************TngA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+[2025-06-28 14:48:45] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
+[2025-06-28 14:48:45] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+[2025-06-28 14:48:45] ERROR [app.tools.jd_json_jobmatching:57] ❌ Exception during match_parsed_resume_to_job: Error code: 401 - {'error': {'message': 'Incorrect API key provided: -proj-O_******************************************************************************************************************************************************TngA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+Traceback (most recent call last):
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/app/tools/jd_json_jobmatching.py", line 36, in match_parsed_resume_to_job
+    response = chain.invoke({
+        "resume_json": json.dumps(resume_json),
+        "jd_json": json.dumps(jd_json)
+    })
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_core/runnables/base.py", line 3022, in invoke
+    input = context.run(step.invoke, input, config)
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_core/language_models/chat_models.py", line 286, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_core/language_models/chat_models.py", line 790, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_core/language_models/chat_models.py", line 647, in generate
+    raise e
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_core/language_models/chat_models.py", line 637, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_core/language_models/chat_models.py", line 855, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/langchain_openai/chat_models/base.py", line 790, in _generate
+    response = self.client.create(**payload)
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/openai/_utils/_utils.py", line 279, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/openai/resources/chat/completions.py", line 859, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<40 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/openai/_base_client.py", line 1283, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/openai/_base_client.py", line 960, in request
+    return self._request(
+           ~~~~~~~~~~~~~^
+        cast_to=cast_to,
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        retries_taken=retries_taken,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/avanishpatidar/Projects/HiringAntAgent/venv/lib/python3.13/site-packages/openai/_base_client.py", line 1064, in _request
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - {'error': {'message': 'Incorrect API key provided: -proj-O_******************************************************************************************************************************************************TngA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+[2025-06-28 14:50:03] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-06-28 14:50:03] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-06-28 14:50:09] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-28 14:50:09] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
+[2025-06-28 14:50:09] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-06-28 14:50:09] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-06-28 14:50:23] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-28 14:50:23] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
+[2025-06-28 14:50:23] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
+[2025-06-28 14:50:27] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-28 14:50:27] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
+[2025-06-28 14:51:01] INFO [app.routes.email_route:56] Shortlisting candidate: avanish.patidar07@gmail.com for Full_Stack_Developer_Job_Description.txt
+[2025-06-28 14:51:01] INFO [app.tools.email2:14] Entering the send email function
+[2025-06-28 14:51:01] INFO [app.tools.email2:29] this is from email :avanishpatidar555@gmail.com and this is pass :nvjpaqdttwuheizl
+[2025-06-28 14:51:01] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
+[2025-06-28 14:51:04] INFO [app.tools.email2:38] Email sent successfully to avanish.patidar07@gmail.com
+[2025-06-28 14:51:05] INFO [app.tools.email2:50] SMTP server connection closed.
+[2025-06-28 14:51:05] INFO [app.routes.email_route:83] Emails sent successfully for 1 matches.
+[2025-06-28 14:51:34] INFO [app.tools.email2:14] Entering the send email function
+[2025-06-28 14:51:34] INFO [app.tools.email2:29] this is from email :avanishpatidar555@gmail.com and this is pass :nvjpaqdttwuheizl
+[2025-06-28 14:51:34] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
+[2025-06-28 14:51:37] INFO [app.tools.email2:38] Email sent successfully to avanish.patidar07@gmail.com
+[2025-06-28 14:51:38] INFO [app.tools.email2:50] SMTP server connection closed.
+[2025-06-28 14:51:38] INFO [app.routes.schedule_interviews:70] Updated proposed slots for match 685fb3dbbef43794669c7467
+[2025-06-28 14:51:38] INFO [app.routes.schedule_interviews:71] Sent slot selection email to avanish.patidar07@gmail.com for job Full_Stack_Developer_Job_Description.txt
+[2025-06-28 14:51:47] INFO [app.routes.schedule_interviews:106] Candidate confirmed slot for match 685fb3dbbef43794669c7467: 2025-06-28T14:51:00
+[2025-06-28 14:51:47] INFO [app.tools.email2:14] Entering the send email function
+[2025-06-28 14:51:47] INFO [app.tools.email2:29] this is from email :avanishpatidar555@gmail.com and this is pass :nvjpaqdttwuheizl
+[2025-06-28 14:51:47] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
+[2025-06-28 14:51:50] INFO [app.tools.email2:38] Email sent successfully to avanish.patidar07@gmail.com
+[2025-06-28 14:51:51] INFO [app.tools.email2:50] SMTP server connection closed.
+[2025-06-28 14:51:51] INFO [app.routes.schedule_interviews:118] Sent interview confirmation to avanish.patidar07@gmail.com for slot 2025-06-28T14:51:00
+[2025-06-28 15:02:30] INFO [app.routes.upload_jd:45] JD uploaded: Full_Stack_Developer_Job_Description.txt, ID: 685fb6aec0088e38584f80f6
+[2025-06-28 15:02:37] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-06-28 15:02:37] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-06-28 15:02:45] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-28 15:02:45] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
+[2025-06-28 15:02:45] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-06-28 15:02:45] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-06-28 15:02:58] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-28 15:02:58] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
+[2025-06-28 15:02:58] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
+[2025-06-28 15:03:01] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-28 15:03:01] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
+[2025-06-28 15:03:29] INFO [app.routes.email_route:56] Shortlisting candidate: avanishpatidar555@gmail.com for Full_Stack_Developer_Job_Description.txt
+[2025-06-28 15:03:29] INFO [app.tools.email2:14] Entering the send email function
+[2025-06-28 15:03:29] INFO [app.tools.email2:29] this is from email :avanishpatidar555@gmail.com and this is pass :nvjpaqdttwuheizl
+[2025-06-28 15:03:29] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
+[2025-06-28 15:03:32] INFO [app.tools.email2:38] Email sent successfully to avanishpatidar555@gmail.com
+[2025-06-28 15:03:33] INFO [app.tools.email2:50] SMTP server connection closed.
+[2025-06-28 15:03:33] INFO [app.routes.email_route:83] Emails sent successfully for 1 matches.
+[2025-06-28 15:04:16] INFO [app.tools.email2:14] Entering the send email function
+[2025-06-28 15:04:16] INFO [app.tools.email2:29] this is from email :avanishpatidar555@gmail.com and this is pass :nvjpaqdttwuheizl
+[2025-06-28 15:04:16] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
+[2025-06-28 15:04:20] INFO [app.tools.email2:38] Email sent successfully to avanishpatidar555@gmail.com
+[2025-06-28 15:04:20] INFO [app.tools.email2:50] SMTP server connection closed.
+[2025-06-28 15:04:20] INFO [app.routes.schedule_interviews:70] Updated proposed slots for match 685fb6cdc0088e38584f80f7
+[2025-06-28 15:04:20] INFO [app.routes.schedule_interviews:71] Sent slot selection email to avanishpatidar555@gmail.com for job Full_Stack_Developer_Job_Description.txt
+[2025-06-28 15:04:27] INFO [app.routes.schedule_interviews:106] Candidate confirmed slot for match 685fb6cdc0088e38584f80f7: 2025-06-28T15:04:00
+[2025-06-28 15:04:27] INFO [app.tools.email2:14] Entering the send email function
+[2025-06-28 15:04:27] INFO [app.tools.email2:29] this is from email :avanishpatidar555@gmail.com and this is pass :nvjpaqdttwuheizl
+[2025-06-28 15:04:27] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
+[2025-06-28 15:04:31] INFO [app.tools.email2:38] Email sent successfully to avanishpatidar555@gmail.com
+[2025-06-28 15:04:31] INFO [app.tools.email2:50] SMTP server connection closed.
+[2025-06-28 15:04:31] INFO [app.routes.schedule_interviews:118] Sent interview confirmation to avanishpatidar555@gmail.com for slot 2025-06-28T15:04:00
+[2025-06-28 15:04:31] ERROR [app.routes.schedule_interviews:124] Failed to update interview slot for match 685fb6cdc0088e38584f80f7.
+[2025-06-28 15:53:24] INFO [app.routes.upload_jd:45] JD uploaded: AI_Engineer_Job_Description.txt, ID: 685fc29c40a72b27c38918c2
+[2025-06-28 15:53:26] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-06-28 15:53:26] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-06-28 15:53:30] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-28 15:53:30] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
+[2025-06-28 15:53:30] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-06-28 15:53:30] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-06-28 15:53:38] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-28 15:53:38] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
+[2025-06-28 15:53:38] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
+[2025-06-28 15:53:44] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-28 15:53:44] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
+[2025-06-28 15:53:44] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-06-28 15:53:44] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-06-28 15:53:49] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-28 15:53:49] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
+[2025-06-28 15:53:49] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-06-28 15:53:49] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-06-28 15:54:00] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-28 15:54:00] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
+[2025-06-28 15:54:00] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
+[2025-06-28 15:54:05] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-28 15:54:05] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.

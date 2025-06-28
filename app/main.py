@@ -7,6 +7,7 @@ from app.routes.upload_jd import jd_router
 from app.routes.email_route import email_router
 from app.routes.schedule_interviews import interview_router
 from app.routes.matching_route import matching_router
+from app.routes.provider_route import provider_router
 from app.logs.logging_config import setup_logging
 
 def create_app():
@@ -21,6 +22,7 @@ def create_app():
     app.include_router(email_router)
     app.include_router(interview_router)
     app.include_router(matching_router)
+    app.include_router(provider_router)
 
     return app
 

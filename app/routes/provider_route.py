@@ -1,0 +1,157 @@
+import logging
+from fastapi import APIRouter
+from fastapi.responses import JSONResponse
+from bson import ObjectId
+from datetime import datetime
+
+from app.db import matches_collection, resumes_collection, jds_collection
+
+logger = logging.getLogger(__name__)
+provider_router = APIRouter()
+
+@provider_router.get("/api/resumes")
+def get_resumes():
+    """Get all uploaded resumes for provider dashboard"""
+    try:
+        resumes = list(resumes_collection.find())
+        
+        # Convert ObjectId to string and format dates
+        formatted_resumes = []
+        for resume in resumes:
+            formatted_resume = {
+                "_id": str(resume["_id"]),
+                "filename": resume.get("filename", ""),
+                "email": resume.get("email", ""),
+                "mobile": resume.get("mobile", ""),
+                "experience": resume.get("experience", ""),
+                "graduation": resume.get("graduation", ""),
+                "college_name": resume.get("college_name", ""),
+                "preferred_location": resume.get("preferred_location", ""),
+                "uploaded_at": resume.get("uploaded_at", datetime.utcnow()).isoformat() if resume.get("uploaded_at") else ""
+            }
+            formatted_resumes.append(formatted_resume)
+        
+        return JSONResponse(content={"resumes": formatted_resumes})
+    except Exception as e:
+        logger.error(f"Error fetching resumes: {e}")
+        return JSONResponse(status_code=500, content={"error": "Failed to fetch resumes"})
+
+@provider_router.get("/api/matches")
+def get_matches():
+    """Get all matches for provider dashboard"""
+    try:
+        matches = list(matches_collection.find())
+        
+        # Format matches with resume and JD details
+        formatted_matches = []
+        for match in matches:
+            # Get resume details
+            resume = resumes_collection.find_one({"_id": match["resume_id"]})
+            jd = jds_collection.find_one({"_id": match["jd_id"]})
+            
+            if resume and jd:
+                formatted_match = {
+                    "_id": str(match["_id"]),
+                    "resume_id": str(match["resume_id"]),
+                    "jd_id": str(match["jd_id"]),
+                    "score": match["match_result"].get("score", 0),
+                    "explanation": match["match_result"].get("explanation", ""),
+                    "email_status": match.get("email_status", "Pending"),
+                    "interview_status": match.get("interview_status", "NOT_SORT_LISTED_YET"),
+                    "candidate_name": resume.get("filename", "").replace("_resume.pdf", "").replace("_", " ").title(),
+                    "candidate_email": resume.get("email", ""),
+                    "resume_filename": resume.get("filename", ""),
+                    "job_title": jd.get("job_title", jd.get("filename", "")),
+                    "timestamp": match.get("timestamp", 0)
+                }
+                formatted_matches.append(formatted_match)
+        
+        return JSONResponse(content={"matches": formatted_matches})
+    except Exception as e:
+        logger.error(f"Error fetching matches: {e}")
+        return JSONResponse(status_code=500, content={"error": "Failed to fetch matches"})
+
+@provider_router.get("/api/matches/pending-emails")
+def get_pending_email_matches():
+    """Get matches that are pending email"""
+    try:
+        matches = list(matches_collection.find({"email_status": "Pending"}))
+        
+        formatted_matches = []
+        for match in matches:
+            resume = resumes_collection.find_one({"_id": match["resume_id"]})
+            jd = jds_collection.find_one({"_id": match["jd_id"]})
+            
+            if resume and jd:
+                formatted_match = {
+                    "_id": str(match["_id"]),
+                    "candidate_name": resume.get("filename", "").replace("_resume.pdf", "").replace("_", " ").title(),
+                    "email": resume.get("email", ""),
+                    "score": match["match_result"].get("score", 0),
+                    "explanation": match["match_result"].get("explanation", ""),
+                    "resume_filename": resume.get("filename", ""),
+                    "email_status": match.get("email_status", "Pending")
+                }
+                formatted_matches.append(formatted_match)
+        
+        return JSONResponse(content={"matches": formatted_matches})
+    except Exception as e:
+        logger.error(f"Error fetching pending email matches: {e}")
+        return JSONResponse(status_code=500, content={"error": "Failed to fetch matches"})
+
+@provider_router.get("/api/matches/sent-emails")  
+def get_sent_email_matches():
+    """Get matches where emails have been sent"""
+    try:
+        matches = list(matches_collection.find({"email_status": "Sent"}))
+        
+        formatted_matches = []
+        for match in matches:
+            resume = resumes_collection.find_one({"_id": match["resume_id"]})
+            jd = jds_collection.find_one({"_id": match["jd_id"]})
+            
+            if resume and jd:
+                formatted_match = {
+                    "_id": str(match["_id"]),
+                    "candidate_name": resume.get("filename", "").replace("_resume.pdf", "").replace("_", " ").title(),
+                    "email": resume.get("email", ""),
+                    "score": match["match_result"].get("score", 0),
+                    "resume_filename": resume.get("filename", ""),
+                    "email_status": match.get("email_status", "Sent")
+                }
+                formatted_matches.append(formatted_match)
+        
+        return JSONResponse(content={"matches": formatted_matches})
+    except Exception as e:
+        logger.error(f"Error fetching sent email matches: {e}")
+        return JSONResponse(status_code=500, content={"error": "Failed to fetch matches"})
+
+@provider_router.get("/api/match/{match_id}/details")
+def get_match_details(match_id: str):
+    """Get detailed match information for slot selection"""
+    try:
+        match = matches_collection.find_one({"_id": ObjectId(match_id)})
+        if not match:
+            return JSONResponse(status_code=404, content={"error": "Match not found"})
+            
+        resume = resumes_collection.find_one({"_id": match["resume_id"]})
+        jd = jds_collection.find_one({"_id": match["jd_id"]})
+        
+        if not resume or not jd:
+            return JSONResponse(status_code=404, content={"error": "Resume or JD not found"})
+            
+        match_details = {
+            "_id": str(match["_id"]),
+            "candidate_name": resume.get("filename", "").replace("_resume.pdf", "").replace("_", " ").title(),
+            "candidate_email": resume.get("email", ""),
+            "company_name": "HiringAnt Company",  # You can make this configurable
+            "job_title": jd.get("job_title", jd.get("filename", "")),
+            "interviewer_email": "hr@company.com",  # You can make this configurable
+            "interview_details": match.get("interview_details", {}),
+            "interview_status": match.get("interview_status", "NOT_SORT_LISTED_YET")
+        }
+        
+        return JSONResponse(content=match_details)
+    except Exception as e:
+        logger.error(f"Error fetching match details: {e}")
+        return JSONResponse(status_code=500, content={"error": "Failed to fetch match details"})

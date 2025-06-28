@@ -47,8 +47,8 @@ async def handle_schedule_interviews(request: Request):
             job_title = jd.get("job_title", jd.get("filename", "Unknown"))
             candidate_email = resume.get("email")
 
-            # Email to candidate
-            confirm_link = f"{CONFIG['host_url']}/confirm-slot/{match_id}"
+            frontend_url = "http://localhost:5173" 
+            confirm_link = f"{frontend_url}/confirm-slot/{match_id}"
             subject = CONFIG["email_templates"]["slot_selection"]["subject"].format(job=job_title)
             body = CONFIG["email_templates"]["slot_selection"]["body"].format(
                 job=job_title,
@@ -63,7 +63,8 @@ async def handle_schedule_interviews(request: Request):
                         "interview_status": "SLOT_PROPOSED",
                         "interview_details": {
                             "proposed_slots": slot_objects
-                        }
+                        },
+                        "sender_email": from_email  # Store sender email for confirmation
                     }}
                 )
                 logger.info(f"Updated proposed slots for match {match_id}")
@@ -110,7 +111,9 @@ async def handle_confirm_slot(match_id: str, request: Request):
             slot=selected_slot
         )
 
-        success = send_email(CONFIG["default_sender_email"], candidate_email, subject, body)
+        # Use the original sender email from the interview details or default
+        sender_email = match.get("sender_email", CONFIG["default_sender_email"])
+        success = send_email(sender_email, candidate_email, subject, body)
         if success:
             logger.info(f"Sent interview confirmation to {candidate_email} for slot {selected_slot}")
             return PlainTextResponse("Your slot has been confirmed. A confirmation email has been sent.", status_code=200)

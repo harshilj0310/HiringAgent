@@ -96,3 +96,9 @@ async def email_form(request: Request):
 @frontend_router.get("/trigger-match", response_class=HTMLResponse)
 async def trigger_match_page(request: Request):
     return templates.TemplateResponse("trigger_match.html", {"request": request})
+
+@frontend_router.get("/student-portal", response_class=HTMLResponse)
+async def student_analysis_page(request: Request):
+    """Serve the student portal page for resume analysis"""
+    logger.info("Rendering student analysis portal page.")
+    return templates.TemplateResponse("student_analysis.html", {"request": request})

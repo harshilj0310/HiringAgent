@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Resume Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 50px;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .option-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .option-card:hover {
+            border-color: #4f46e5;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.1);
+        }
+        
+        .option-card.selected {
+            border-color: #4f46e5;
+            background: #f0f9ff;
+        }
+        
+        .option-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+        }
+        
+        .option-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+        
+        .option-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+        
+        .form-section {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #374151;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+        
+        .file-upload {
+            border: 2px dashed #d1d5db;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .file-upload:hover {
+            border-color: #4f46e5;
+            background: #f9fafb;
+        }
+        
+        .file-upload.dragover {
+            border-color: #4f46e5;
+            background: #f0f9ff;
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            color: #9ca3af;
+            margin-bottom: 16px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .job-list {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .job-item {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .job-item:hover {
+            border-color: #4f46e5;
+        }
+        
+        .job-item.selected {
+            border-color: #4f46e5;
+            background: #f0f9ff;
+        }
+        
+        .job-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .job-meta {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f4f6;
+            border-top: 5px solid #4f46e5;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .results {
+            display: none;
+            margin-top: 30px;
+        }
+        
+        .score-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid #4f46e5;
+        }
+        
+        .score-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .score {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4f46e5;
+        }
+        
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .status.qualified {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .status.not-qualified {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Resume Analysis Portal</h1>
+            <p>Get instant AI-powered matching scores for your resume against available job positions</p>
+        </div>
+        
+        <div class="content">
+            <div class="options">
+                <div class="option-card" onclick="selectOption('all')">
+                    <div class="option-icon">🎯</div>
+                    <h3>Compare Against All Jobs</h3>
+                    <p>Get your resume scored against all available job positions and see which roles suit you best</p>
+                </div>
+                
+                <div class="option-card" onclick="selectOption('specific')">
+                    <div class="option-icon">🎪</div>
+                    <h3>Compare Against Specific Job</h3>
+                    <p>Choose a specific job position and get detailed analysis of how well you match</p>
+                </div>
+            </div>
+            
+            <!-- Form for comparing against all jobs -->
+            <div id="all-jobs-form" class="form-section">
+                <h3>📊 Analyze Against All Available Positions</h3>
+                <form id="compareAllForm" onsubmit="submitCompareAll(event)">
+                    <div class="form-group">
+                        <label>Upload Your Resume (PDF, DOC, DOCX)</label>
+                        <div class="file-upload" onclick="document.getElementById('resume-all').click()">
+                            <div class="upload-icon">📄</div>
+                            <p><strong>Click to upload</strong> or drag and drop your resume</p>
+                            <p>Maximum file size: 5MB</p>
+                        </div>
+                        <input type="file" id="resume-all" name="resume" accept=".pdf,.doc,.docx" style="display: none;" required onchange="updateFileName('resume-all', 'filename-all')">
+                        <div id="filename-all" style="margin-top: 10px; color: #4f46e5; font-weight: 500;"></div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email-all">Email Address</label>
+                            <input type="email" id="email-all" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mobile-all">Mobile Number</label>
+                            <input type="tel" id="mobile-all" name="mobile" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="experience-all">Experience (e.g., "3+ years")</label>
+                            <input type="text" id="experience-all" name="experience" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="graduation-all">Graduation Year</label>
+                            <input type="text" id="graduation-all" name="graduation" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="college-all">College/University Name</label>
+                            <input type="text" id="college-all" name="college_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="location-all">Preferred Location</label>
+                            <input type="text" id="location-all" name="preferred_location" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn">
+                        🚀 Analyze Against All Jobs
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Form for comparing against specific job -->
+            <div id="specific-job-form" class="form-section">
+                <h3>🎪 Analyze Against Specific Position</h3>
+                
+                <div class="form-group">
+                    <label>Select Job Position</label>
+                    <button type="button" class="btn" onclick="loadAvailableJobs()" style="margin-bottom: 20px;">
+                        📋 Load Available Jobs
+                    </button>
+                    <div id="job-list" class="job-list"></div>
+                </div>
+                
+                <form id="compareSpecificForm" onsubmit="submitCompareSpecific(event)">
+                    <input type="hidden" id="selected-job-id" name="jd_id">
+                    
+                    <div class="form-group">
+                        <label>Upload Your Resume (PDF, DOC, DOCX)</label>
+                        <div class="file-upload" onclick="document.getElementById('resume-specific').click()">
+                            <div class="upload-icon">📄</div>
+                            <p><strong>Click to upload</strong> or drag and drop your resume</p>
+                            <p>Maximum file size: 5MB</p>
+                        </div>
+                        <input type="file" id="resume-specific" name="resume" accept=".pdf,.doc,.docx" style="display: none;" required onchange="updateFileName('resume-specific', 'filename-specific')">
+                        <div id="filename-specific" style="margin-top: 10px; color: #4f46e5; font-weight: 500;"></div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email-specific">Email Address</label>
+                            <input type="email" id="email-specific" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mobile-specific">Mobile Number</label>
+                            <input type="tel" id="mobile-specific" name="mobile" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="experience-specific">Experience (e.g., "3+ years")</label>
+                            <input type="text" id="experience-specific" name="experience" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="graduation-specific">Graduation Year</label>
+                            <input type="text" id="graduation-specific" name="graduation" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="college-specific">College/University Name</label>
+                            <input type="text" id="college-specific" name="college_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="location-specific">Preferred Location</label>
+                            <input type="text" id="location-specific" name="preferred_location" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn" id="analyze-specific-btn" disabled>
+                        🎯 Analyze Against Selected Job
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Loading state -->
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <h3>🤖 AI is analyzing your resume...</h3>
+                <p>This may take a few moments while we process and score your resume</p>
+            </div>
+            
+            <!-- Results section -->
+            <div id="results" class="results"></div>
+        </div>
+    </div>
+
+    <script>
+        let selectedOption = null;
+        let selectedJobId = null;
+        
+        function selectOption(option) {
+            selectedOption = option;
+            
+            // Update UI
+            document.querySelectorAll('.option-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.target.closest('.option-card').classList.add('selected');
+            
+            // Show appropriate form
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            if (option === 'all') {
+                document.getElementById('all-jobs-form').classList.add('active');
+            } else {
+                document.getElementById('specific-job-form').classList.add('active');
+            }
+            
+            // Hide results
+            document.getElementById('results').style.display = 'none';
+        }
+        
+        function updateFileName(inputId, displayId) {
+            const input = document.getElementById(inputId);
+            const display = document.getElementById(displayId);
+            if (input.files.length > 0) {
+                display.textContent = `Selected: ${input.files[0].name}`;
+            }
+        }
+        
+        async function loadAvailableJobs() {
+            try {
+                const response = await fetch('/student/available-jobs');
+                const data = await response.json();
+                
+                const jobList = document.getElementById('job-list');
+                jobList.innerHTML = '';
+                
+                data.jobs.forEach(job => {
+                    const jobItem = document.createElement('div');
+                    jobItem.className = 'job-item';
+                    jobItem.onclick = () => selectJob(job.jd_id, jobItem);
+                    jobItem.innerHTML = `
+                        <div class="job-title">${job.title}</div>
+                        <div class="job-meta">Filename: ${job.filename} | Size: ${job.size_kb || 'Unknown'} KB</div>
+                    `;
+                    jobList.appendChild(jobItem);
+                });
+                
+            } catch (error) {
+                alert('Error loading jobs: ' + error.message);
+            }
+        }
+        
+        function selectJob(jobId, element) {
+            selectedJobId = jobId;
+            document.getElementById('selected-job-id').value = jobId;
+            
+            // Update UI
+            document.querySelectorAll('.job-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            
+            // Enable submit button
+            document.getElementById('analyze-specific-btn').disabled = false;
+        }
+        
+        async function submitCompareAll(event) {
+            event.preventDefault();
+            showLoading();
+            
+            const formData = new FormData(event.target);
+            
+            try {
+                const response = await fetch('/student/compare-all-jobs', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                hideLoading();
+                
+                if (response.ok) {
+                    showResults(data, 'all');
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (error) {
+                hideLoading();
+                alert('Error: ' + error.message);
+            }
+        }
+        
+        async function submitCompareSpecific(event) {
+            event.preventDefault();
+            
+            if (!selectedJobId) {
+                alert('Please select a job position first');
+                return;
+            }
+            
+            showLoading();
+            
+            const formData = new FormData(event.target);
+            
+            try {
+                const response = await fetch(`/student/compare-specific-job/${selectedJobId}`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                hideLoading();
+                
+                if (response.ok) {
+                    showResults(data, 'specific');
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (error) {
+                hideLoading();
+                alert('Error: ' + error.message);
+            }
+        }
+        
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+        }
+        
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+        }
+        
+        function showResults(data, type) {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.style.display = 'block';
+            
+            if (type === 'all') {
+                resultsDiv.innerHTML = `
+                    <h3>🎯 Analysis Results - All Positions</h3>
+                    <div style="background: #f0f9ff; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                        <h4>📊 Summary</h4>
+                        <p><strong>Total Jobs Analyzed:</strong> ${data.total_jobs_analyzed}</p>
+                        <p><strong>Qualified Positions:</strong> ${data.summary.qualified_positions}</p>
+                        <p><strong>Best Match Score:</strong> ${data.summary.best_match_score}%</p>
+                        <p><strong>Average Score:</strong> ${Math.round(data.summary.average_score)}%</p>
+                        <p><strong>Threshold:</strong> ${data.threshold}%</p>
+                    </div>
+                    
+                    <div class="job-list">
+                        ${data.matches.map(match => `
+                            <div class="score-card">
+                                <div class="score-header">
+                                    <div>
+                                        <h4>${match.job_title}</h4>
+                                        <p style="color: #64748b;">${match.job}</p>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <div class="score">${match.score}%</div>
+                                        <div class="status ${match.qualified ? 'qualified' : 'not-qualified'}">
+                                            ${match.qualified ? '✅ Qualified' : '❌ Not Qualified'}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="margin-top: 15px;">
+                                    <strong>AI Analysis:</strong>
+                                    <p style="margin-top: 5px; line-height: 1.6;">${match.explanation}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                resultsDiv.innerHTML = `
+                    <h3>🎪 Analysis Results - Specific Position</h3>
+                    <div class="score-card">
+                        <div class="score-header">
+                            <div>
+                                <h4>${data.job_details.job_title}</h4>
+                                <p style="color: #64748b;">${data.job_details.filename}</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <div class="score">${data.analysis.score}%</div>
+                                <div class="status ${data.analysis.qualified ? 'qualified' : 'not-qualified'}">
+                                    ${data.analysis.status}
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <strong>AI Analysis:</strong>
+                            <p style="margin-top: 5px; line-height: 1.6;">${data.analysis.explanation}</p>
+                        </div>
+                        <div style="margin-top: 20px; padding: 15px; background: #f8fafc; border-radius: 8px;">
+                            <strong>Next Steps:</strong>
+                            <p style="margin-top: 5px;">
+                                ${data.analysis.qualified ? 
+                                    'Congratulations! You meet the requirements. The HR team may contact you for the next steps.' : 
+                                    'Consider improving the skills mentioned in the feedback and apply again.'
+                                }
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Scroll to results
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

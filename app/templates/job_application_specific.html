@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for {{ job.title }} - Job Application</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .job-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .job-meta {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .job-description {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+        }
+
+        .job-description h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .job-description pre {
+            white-space: pre-wrap;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .application-form {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #e74c3c;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea,
+        input[type="file"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-input-label {
+            display: block;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-input-label:hover {
+            background: linear-gradient(135deg, #2980b9, #3498db);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .result {
+            display: none;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .job-title {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="back-btn" onclick="goBack()">← Back to All Jobs</button>
+            <div class="job-title">{{ job.title }}</div>
+            <div class="job-meta">{{ job.filename }} • Posted {{ job.uploaded_at[:10] if job.uploaded_at else 'Recently' }}</div>
+        </div>
+
+        <div class="content">
+            {% if job.content %}
+            <div class="job-description">
+                <h3>📋 Job Description</h3>
+                <pre>{{ job.content }}</pre>
+            </div>
+            {% endif %}
+
+            <div class="application-form">
+                <h3 style="color: #2c3e50; margin-bottom: 25px;">🚀 Apply for This Position</h3>
+                
+                <form id="applicationForm" enctype="multipart/form-data">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student_name">Full Name *</label>
+                            <input type="text" id="student_name" name="student_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="experience">Years of Experience *</label>
+                            <input type="text" id="experience" name="experience" placeholder="e.g., 2 years" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="education">Education Background *</label>
+                        <input type="text" id="education" name="education" placeholder="e.g., Bachelor's in Computer Science" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skills">Key Skills *</label>
+                        <textarea id="skills" name="skills" placeholder="List your relevant skills (e.g., JavaScript, React, Python, etc.)" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="resume">Upload Resume * (PDF, DOC, DOCX - Max 5MB)</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="resume" name="resume" class="file-input" accept=".pdf,.doc,.docx" required>
+                            <label for="resume" class="file-input-label">
+                                📄 Choose Resume File
+                            </label>
+                        </div>
+                        <small id="fileName" style="color: #666; margin-top: 5px; display: block;"></small>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        🎯 Apply & Get Instant AI Score
+                    </button>
+                </form>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Processing your application with AI...</p>
+                </div>
+
+                <div class="result" id="result"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            window.location.href = '/job-application/';
+        }
+
+        // File input handling
+        document.getElementById('resume').addEventListener('change', function(e) {
+            const fileName = document.getElementById('fileName');
+            const file = e.target.files[0];
+            const label = document.querySelector('.file-input-label');
+            
+            if (file) {
+                fileName.textContent = `Selected: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+                label.textContent = `✅ ${file.name}`;
+                label.style.background = 'linear-gradient(135deg, #27ae60, #2ecc71)';
+            } else {
+                fileName.textContent = '';
+                label.textContent = '📄 Choose Resume File';
+                label.style.background = 'linear-gradient(135deg, #3498db, #2980b9)';
+            }
+        });
+
+        // Form submission
+        document.getElementById('applicationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const submitBtn = document.getElementById('submitBtn');
+            const loading = document.getElementById('loading');
+            const result = document.getElementById('result');
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Processing...';
+            loading.style.display = 'block';
+            result.style.display = 'none';
+            
+            try {
+                const response = await fetch(`/job-application/apply/{{ job.id }}`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Success
+                    result.className = 'result';
+                    result.innerHTML = `
+                        <h4>🎉 Application Submitted Successfully!</h4>
+                        <div style="margin: 15px 0;">
+                            <strong>AI Match Score: ${data.match_result.score}%</strong>
+                            <div style="background: #fff; padding: 10px; border-radius: 5px; margin: 10px 0;">
+                                <strong>Status:</strong> ${data.qualification_status}
+                                ${data.qualification_status === 'Qualified' ? '✅' : '❌'}
+                            </div>
+                            <div style="background: #fff; padding: 10px; border-radius: 5px; margin: 10px 0;">
+                                <strong>AI Analysis:</strong><br>
+                                ${data.match_result.explanation}
+                            </div>
+                        </div>
+                        <p><strong>Application ID:</strong> ${data.resume_id}</p>
+                        <p>We'll contact you at <strong>${data.student_info.email}</strong> with next steps.</p>
+                    `;
+                } else {
+                    // Error
+                    result.className = 'result error';
+                    result.innerHTML = `
+                        <h4>❌ Application Failed</h4>
+                        <p>${data.error || 'Please try again later.'}</p>
+                    `;
+                }
+                
+                result.style.display = 'block';
+                
+            } catch (error) {
+                result.className = 'result error';
+                result.innerHTML = `
+                    <h4>❌ Network Error</h4>
+                    <p>Please check your connection and try again.</p>
+                `;
+                result.style.display = 'block';
+            }
+            
+            // Reset button state
+            loading.style.display = 'none';
+            submitBtn.disabled = false;
+            submitBtn.textContent = '🎯 Apply & Get Instant AI Score';
+        });
+    </script>
+</body>
+</html>

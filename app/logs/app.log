@@ -1,0 +1,441 @@
+[2025-06-30 22:11:41] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-06-30 22:11:47] INFO [app.routes.frontend_route:32] Rendering provider form.
+[2025-06-30 22:14:08] ERROR [app.routes.upload_resume:77] Error during resume upload.
+Traceback (most recent call last):
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/app/routes/upload_resume.py", line 45, in upload_resume
+    file_id = fs.put(file_data, filename=filename, content_type=resume.content_type)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 157, in put
+    return grid_file._id
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1429, in __exit__
+    self.close()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1314, in close
+    self._flush()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1294, in _flush
+    self._flush_buffer(force=True)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1287, in _flush_buffer
+    self._flush_data(self._buffer.getvalue(), force=force)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1251, in _flush_data
+    self._ensure_indexes()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1182, in _ensure_indexes
+    self._create_index(self._coll.files, _F_INDEX, False)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1167, in _create_index
+    doc = collection.find_one(projection={"_id": 1}, session=self._session)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/collection.py", line 1755, in find_one
+    for result in cursor.limit(-1):
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1284, in __next__
+    return self.next()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1260, in next
+    if len(self._data) or self._refresh():
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1208, in _refresh
+    self._send_message(q)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1102, in _send_message
+    response = client._run_operation(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
+    return func(self, *args, **kwargs)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1917, in _run_operation
+    return self._retryable_read(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2026, in _retryable_read
+    return self._retry_internal(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
+    return func(self, *args, **kwargs)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1982, in _retry_internal
+    return _ClientConnectionRetryable(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2730, in run
+    return self._read() if self._is_read else self._write()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2875, in _read
+    self._server = self._get_server()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2823, in _get_server
+    return self._client._select_server(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1812, in _select_server
+    server = topology.select_server(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 409, in select_server
+    server = self._select_server(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 387, in _select_server
+    servers = self.select_servers(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 294, in select_servers
+    server_descriptions = self._select_servers_loop(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 344, in _select_servers_loop
+    raise ServerSelectionTimeoutError(
+pymongo.errors.ServerSelectionTimeoutError: localhost:27017: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 30s, Topology Description: <TopologyDescription id: 6862bdd0a6dfd62af5b35e99, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+[2025-06-30 22:15:22] ERROR [app.routes.upload_resume:77] Error during resume upload.
+Traceback (most recent call last):
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/app/routes/upload_resume.py", line 45, in upload_resume
+    file_id = fs.put(file_data, filename=filename, content_type=resume.content_type)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 157, in put
+    return grid_file._id
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1429, in __exit__
+    self.close()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1314, in close
+    self._flush()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1294, in _flush
+    self._flush_buffer(force=True)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1287, in _flush_buffer
+    self._flush_data(self._buffer.getvalue(), force=force)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1251, in _flush_data
+    self._ensure_indexes()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1182, in _ensure_indexes
+    self._create_index(self._coll.files, _F_INDEX, False)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1167, in _create_index
+    doc = collection.find_one(projection={"_id": 1}, session=self._session)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/collection.py", line 1755, in find_one
+    for result in cursor.limit(-1):
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1284, in __next__
+    return self.next()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1260, in next
+    if len(self._data) or self._refresh():
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1208, in _refresh
+    self._send_message(q)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1102, in _send_message
+    response = client._run_operation(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
+    return func(self, *args, **kwargs)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1917, in _run_operation
+    return self._retryable_read(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2026, in _retryable_read
+    return self._retry_internal(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
+    return func(self, *args, **kwargs)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1982, in _retry_internal
+    return _ClientConnectionRetryable(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2730, in run
+    return self._read() if self._is_read else self._write()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2875, in _read
+    self._server = self._get_server()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2823, in _get_server
+    return self._client._select_server(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1812, in _select_server
+    server = topology.select_server(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 409, in select_server
+    server = self._select_server(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 387, in _select_server
+    servers = self.select_servers(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 294, in select_servers
+    server_descriptions = self._select_servers_loop(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 344, in _select_servers_loop
+    raise ServerSelectionTimeoutError(
+pymongo.errors.ServerSelectionTimeoutError: localhost:27017: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 30s, Topology Description: <TopologyDescription id: 6862bdd0a6dfd62af5b35e99, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+[2025-06-30 22:16:01] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-06-30 22:35:58] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-06-30 22:36:03] INFO [app.routes.frontend_route:26] Rendering student form.
+[2025-06-30 22:36:50] ERROR [app.routes.upload_resume:77] Error during resume upload.
+Traceback (most recent call last):
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/app/routes/upload_resume.py", line 45, in upload_resume
+    file_id = fs.put(file_data, filename=filename, content_type=resume.content_type)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 157, in put
+    return grid_file._id
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1429, in __exit__
+    self.close()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1314, in close
+    self._flush()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1294, in _flush
+    self._flush_buffer(force=True)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1287, in _flush_buffer
+    self._flush_data(self._buffer.getvalue(), force=force)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1251, in _flush_data
+    self._ensure_indexes()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1182, in _ensure_indexes
+    self._create_index(self._coll.files, _F_INDEX, False)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1167, in _create_index
+    doc = collection.find_one(projection={"_id": 1}, session=self._session)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/collection.py", line 1755, in find_one
+    for result in cursor.limit(-1):
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1284, in __next__
+    return self.next()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1260, in next
+    if len(self._data) or self._refresh():
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1208, in _refresh
+    self._send_message(q)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1102, in _send_message
+    response = client._run_operation(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
+    return func(self, *args, **kwargs)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1917, in _run_operation
+    return self._retryable_read(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2026, in _retryable_read
+    return self._retry_internal(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
+    return func(self, *args, **kwargs)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1982, in _retry_internal
+    return _ClientConnectionRetryable(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2730, in run
+    return self._read() if self._is_read else self._write()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2875, in _read
+    self._server = self._get_server()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2823, in _get_server
+    return self._client._select_server(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1812, in _select_server
+    server = topology.select_server(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 409, in select_server
+    server = self._select_server(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 387, in _select_server
+    servers = self.select_servers(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 294, in select_servers
+    server_descriptions = self._select_servers_loop(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 344, in _select_servers_loop
+    raise ServerSelectionTimeoutError(
+pymongo.errors.ServerSelectionTimeoutError: localhost:27017: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 30s, Topology Description: <TopologyDescription id: 6862c3f2dc91c5e5bbb62916, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+[2025-06-30 22:37:20] ERROR [app.routes.upload_resume:77] Error during resume upload.
+Traceback (most recent call last):
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/app/routes/upload_resume.py", line 45, in upload_resume
+    file_id = fs.put(file_data, filename=filename, content_type=resume.content_type)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 157, in put
+    return grid_file._id
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1429, in __exit__
+    self.close()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1314, in close
+    self._flush()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1294, in _flush
+    self._flush_buffer(force=True)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1287, in _flush_buffer
+    self._flush_data(self._buffer.getvalue(), force=force)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1251, in _flush_data
+    self._ensure_indexes()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1182, in _ensure_indexes
+    self._create_index(self._coll.files, _F_INDEX, False)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1167, in _create_index
+    doc = collection.find_one(projection={"_id": 1}, session=self._session)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/collection.py", line 1755, in find_one
+    for result in cursor.limit(-1):
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1284, in __next__
+    return self.next()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1260, in next
+    if len(self._data) or self._refresh():
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1208, in _refresh
+    self._send_message(q)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1102, in _send_message
+    response = client._run_operation(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
+    return func(self, *args, **kwargs)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1917, in _run_operation
+    return self._retryable_read(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2026, in _retryable_read
+    return self._retry_internal(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
+    return func(self, *args, **kwargs)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1982, in _retry_internal
+    return _ClientConnectionRetryable(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2730, in run
+    return self._read() if self._is_read else self._write()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2875, in _read
+    self._server = self._get_server()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2823, in _get_server
+    return self._client._select_server(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1812, in _select_server
+    server = topology.select_server(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 409, in select_server
+    server = self._select_server(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 387, in _select_server
+    servers = self.select_servers(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 294, in select_servers
+    server_descriptions = self._select_servers_loop(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 344, in _select_servers_loop
+    raise ServerSelectionTimeoutError(
+pymongo.errors.ServerSelectionTimeoutError: localhost:27017: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 30s, Topology Description: <TopologyDescription id: 6862c3f2dc91c5e5bbb62916, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+[2025-06-30 22:39:09] ERROR [app.routes.upload_resume:77] Error during resume upload.
+Traceback (most recent call last):
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/app/routes/upload_resume.py", line 45, in upload_resume
+    file_id = fs.put(file_data, filename=filename, content_type=resume.content_type)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 157, in put
+    return grid_file._id
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1429, in __exit__
+    self.close()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1314, in close
+    self._flush()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1294, in _flush
+    self._flush_buffer(force=True)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1287, in _flush_buffer
+    self._flush_data(self._buffer.getvalue(), force=force)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1251, in _flush_data
+    self._ensure_indexes()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1182, in _ensure_indexes
+    self._create_index(self._coll.files, _F_INDEX, False)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1167, in _create_index
+    doc = collection.find_one(projection={"_id": 1}, session=self._session)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/collection.py", line 1755, in find_one
+    for result in cursor.limit(-1):
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1284, in __next__
+    return self.next()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1260, in next
+    if len(self._data) or self._refresh():
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1208, in _refresh
+    self._send_message(q)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1102, in _send_message
+    response = client._run_operation(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
+    return func(self, *args, **kwargs)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1917, in _run_operation
+    return self._retryable_read(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2026, in _retryable_read
+    return self._retry_internal(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
+    return func(self, *args, **kwargs)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1982, in _retry_internal
+    return _ClientConnectionRetryable(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2730, in run
+    return self._read() if self._is_read else self._write()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2877, in _read
+    with self._client._conn_from_server(self._read_pref, self._server, self._session) as (
+  File "/Users/himanshuchauhan/.pyenv/versions/3.9.19/lib/python3.9/contextlib.py", line 119, in __enter__
+    return next(self.gen)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1846, in _conn_from_server
+    with self._checkout(server, session) as conn:
+  File "/Users/himanshuchauhan/.pyenv/versions/3.9.19/lib/python3.9/contextlib.py", line 119, in __enter__
+    return next(self.gen)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1756, in _checkout
+    with server.checkout(handler=err_handler) as conn:
+  File "/Users/himanshuchauhan/.pyenv/versions/3.9.19/lib/python3.9/contextlib.py", line 119, in __enter__
+    return next(self.gen)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 1119, in checkout
+    conn = self._get_conn(checkout_started_time, handler=handler)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 1281, in _get_conn
+    conn = self.connect(handler=handler)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 1073, in connect
+    conn.authenticate()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 526, in authenticate
+    auth.authenticate(creds, self, reauthenticate=reauthenticate)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/auth.py", line 450, in authenticate
+    auth_func(credentials, conn)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/auth.py", line 355, in _authenticate_default
+    return _authenticate_scram(credentials, conn, "SCRAM-SHA-1")
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/auth.py", line 96, in _authenticate_scram
+    res = conn.command(source, cmd)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/helpers.py", line 47, in inner
+    return func(*args, **kwargs)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 414, in command
+    return command(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/network.py", line 212, in command
+    helpers_shared._check_command_response(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/helpers_shared.py", line 250, in _check_command_response
+    raise OperationFailure(errmsg, code, response, max_wire_version)
+pymongo.errors.OperationFailure: Authentication failed., full error: {'ok': 0.0, 'errmsg': 'Authentication failed.', 'code': 18, 'codeName': 'AuthenticationFailed'}
+[2025-06-30 22:39:13] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-06-30 22:39:15] INFO [app.routes.frontend_route:32] Rendering provider form.
+[2025-06-30 22:39:20] INFO [app.routes.frontend_route:26] Rendering student form.
+[2025-06-30 22:39:34] ERROR [app.routes.upload_resume:77] Error during resume upload.
+Traceback (most recent call last):
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/app/routes/upload_resume.py", line 45, in upload_resume
+    file_id = fs.put(file_data, filename=filename, content_type=resume.content_type)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 157, in put
+    return grid_file._id
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1429, in __exit__
+    self.close()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1314, in close
+    self._flush()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1294, in _flush
+    self._flush_buffer(force=True)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1287, in _flush_buffer
+    self._flush_data(self._buffer.getvalue(), force=force)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1251, in _flush_data
+    self._ensure_indexes()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1182, in _ensure_indexes
+    self._create_index(self._coll.files, _F_INDEX, False)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1167, in _create_index
+    doc = collection.find_one(projection={"_id": 1}, session=self._session)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/collection.py", line 1755, in find_one
+    for result in cursor.limit(-1):
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1284, in __next__
+    return self.next()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1260, in next
+    if len(self._data) or self._refresh():
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1208, in _refresh
+    self._send_message(q)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1102, in _send_message
+    response = client._run_operation(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
+    return func(self, *args, **kwargs)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1917, in _run_operation
+    return self._retryable_read(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2026, in _retryable_read
+    return self._retry_internal(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
+    return func(self, *args, **kwargs)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1982, in _retry_internal
+    return _ClientConnectionRetryable(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2730, in run
+    return self._read() if self._is_read else self._write()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2877, in _read
+    with self._client._conn_from_server(self._read_pref, self._server, self._session) as (
+  File "/Users/himanshuchauhan/.pyenv/versions/3.9.19/lib/python3.9/contextlib.py", line 119, in __enter__
+    return next(self.gen)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1846, in _conn_from_server
+    with self._checkout(server, session) as conn:
+  File "/Users/himanshuchauhan/.pyenv/versions/3.9.19/lib/python3.9/contextlib.py", line 119, in __enter__
+    return next(self.gen)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1756, in _checkout
+    with server.checkout(handler=err_handler) as conn:
+  File "/Users/himanshuchauhan/.pyenv/versions/3.9.19/lib/python3.9/contextlib.py", line 119, in __enter__
+    return next(self.gen)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 1119, in checkout
+    conn = self._get_conn(checkout_started_time, handler=handler)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 1281, in _get_conn
+    conn = self.connect(handler=handler)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 1073, in connect
+    conn.authenticate()
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 526, in authenticate
+    auth.authenticate(creds, self, reauthenticate=reauthenticate)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/auth.py", line 450, in authenticate
+    auth_func(credentials, conn)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/auth.py", line 355, in _authenticate_default
+    return _authenticate_scram(credentials, conn, "SCRAM-SHA-1")
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/auth.py", line 96, in _authenticate_scram
+    res = conn.command(source, cmd)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/helpers.py", line 47, in inner
+    return func(*args, **kwargs)
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 414, in command
+    return command(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/network.py", line 212, in command
+    helpers_shared._check_command_response(
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/helpers_shared.py", line 250, in _check_command_response
+    raise OperationFailure(errmsg, code, response, max_wire_version)
+pymongo.errors.OperationFailure: Authentication failed., full error: {'ok': 0.0, 'errmsg': 'Authentication failed.', 'code': 18, 'codeName': 'AuthenticationFailed'}
+[2025-06-30 22:41:51] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-06-30 22:49:04] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-06-30 22:49:09] INFO [app.routes.frontend_route:26] Rendering student form.
+[2025-06-30 22:49:45] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-06-30 22:49:47] INFO [app.routes.frontend_route:32] Rendering provider form.
+[2025-06-30 22:53:00] INFO [app.routes.upload_jd:45] JD uploaded: jd.txt, ID: 6862c7f4f08724201ef534b3
+[2025-06-30 22:54:31] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-06-30 22:54:49] INFO [app.routes.upload_jd:45] JD uploaded: jd.txt, ID: 6862c861f08724201ef534b6
+[2025-06-30 22:59:24] INFO [app.routes.upload_jd:45] JD uploaded: jd.txt, ID: 6862c974f08724201ef534b9
+[2025-06-30 23:00:11] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-06-30 23:00:11] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-06-30 23:00:17] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-30 23:00:17] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
+[2025-06-30 23:00:17] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-06-30 23:00:17] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-06-30 23:00:31] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-30 23:00:31] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
+[2025-06-30 23:00:31] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
+[2025-06-30 23:00:34] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-30 23:00:34] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
+[2025-06-30 23:00:34] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-06-30 23:00:34] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-06-30 23:00:38] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-30 23:00:38] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
+[2025-06-30 23:00:38] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-06-30 23:00:38] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-06-30 23:00:51] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-30 23:00:51] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
+[2025-06-30 23:00:51] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
+[2025-06-30 23:00:54] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-06-30 23:00:54] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
+[2025-06-30 23:15:29] INFO [app.routes.email_route:56] Shortlisting candidate: john.smith@email.com for jd.txt
+[2025-06-30 23:15:29] INFO [app.tools.email2:14] Entering the send email function
+[2025-06-30 23:15:29] INFO [app.tools.email2:29] this is from email :hr@ischoolconnect.com and this is pass :odvlutgujuuokeax
+[2025-06-30 23:15:29] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
+[2025-06-30 23:15:32] ERROR [app.tools.email2:41] Authentication failed: Check email credentials.
+Traceback (most recent call last):
+  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/app/tools/email2.py", line 36, in send_email
+    server.login(from_email, from_password)
+  File "/Users/himanshuchauhan/.pyenv/versions/3.9.19/lib/python3.9/smtplib.py", line 750, in login
+    raise last_exception
+  File "/Users/himanshuchauhan/.pyenv/versions/3.9.19/lib/python3.9/smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+  File "/Users/himanshuchauhan/.pyenv/versions/3.9.19/lib/python3.9/smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials d9443c01a7336-23acb3c85c9sm85644745ad.234 - gsmtp')
+[2025-06-30 23:15:33] INFO [app.tools.email2:50] SMTP server connection closed.
+[2025-06-30 23:15:33] WARNING [app.routes.email_route:69] Email sending failed for john.smith@email.com, DB not updated.
+[2025-06-30 23:15:33] INFO [app.routes.email_route:83] Emails sent successfully for 1 matches.
+[2025-06-30 23:15:39] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-06-30 23:49:15] INFO [app.routes.student_resume_upload:26] Rendering student resume upload page

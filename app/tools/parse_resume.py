@@ -63,7 +63,7 @@ def extract_text_from_pdf(pdf_path: str) -> str:
         logger.error(f"❌ Error reading PDF: {e}")
         raise ValueError("Unable to extract text from PDF.")
 
-def parse_resume(input_data: bytes | str) -> dict:
+def parse_resume(input_data) -> dict:
     logger.info("Entering the resume parser function")
     try:
         if isinstance(input_data, bytes):

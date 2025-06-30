@@ -4,12 +4,14 @@ from fastapi.responses import PlainTextResponse
 from bson import ObjectId
 from datetime import datetime
 
-from app.db import matches_collection, resumes_collection, jds_collection
+from app.db import matches_collection, jds_collection
 from app.config import CONFIG
 from app.tools.email2 import send_email
+from app.connectors.factory import get_resume_connector
 
 logger = logging.getLogger(__name__)
 interview_router = APIRouter()
+resume_connector = get_resume_connector()
 
 @interview_router.post("/schedule-interviews")
 async def handle_schedule_interviews(request: Request):
@@ -19,58 +21,71 @@ async def handle_schedule_interviews(request: Request):
         logger.error("Missing from_email in schedule request.")
         return PlainTextResponse("Missing from_email", status_code=400)
 
-    for key in form:
-        if key.startswith("match_"):
-            match_id = key.split("_")[1]
-            slots = form.getlist(f"slots_{match_id}")
-            slot_objects = []
+    match_ids = [
+        ObjectId(key.split("_")[1])
+        for key in form.keys()
+        if key.startswith("match_")
+    ]
 
-            for slot_str in slots:
-                try:
-                    dt = datetime.strptime(slot_str, "%Y-%m-%dT%H:%M")
-                    slot_objects.append(dt.isoformat())
-                except Exception as e:
-                    logger.warning(f"Invalid datetime format '{slot_str}' for match {match_id}: {e}")
-                    continue
+    matches = list(matches_collection.find({"_id": {"$in": match_ids}}))
+    match_by_id = {str(m["_id"]): m for m in matches}
 
-            match = matches_collection.find_one({"_id": ObjectId(match_id)})
-            if not match:
-                logger.warning(f"Match not found for ID: {match_id}")
+    # Batch fetch resumes using connector
+    resume_ids = [m["resume_id"] for m in matches]
+    resumes = resume_connector.get_resumes_by_ids(resume_ids)
+    resumes_by_id = {r["_id"]: r for r in resumes}
+
+    # Batch fetch JDs
+    jd_ids = [m["jd_id"] for m in matches]
+    jds = list(jds_collection.find({"_id": {"$in": jd_ids}}))
+    jds_by_id = {j["_id"]: j for j in jds}
+
+    for match_id_obj in match_ids:
+        match_id_str = str(match_id_obj)
+        match = match_by_id.get(match_id_str)
+        if not match:
+            logger.warning(f"Match not found for ID: {match_id_str}")
+            continue
+
+        slots = form.getlist(f"slots_{match_id_str}")
+        slot_objects = []
+        for slot_str in slots:
+            try:
+                dt = datetime.strptime(slot_str, "%Y-%m-%dT%H:%M")
+                slot_objects.append(dt.isoformat())
+            except Exception as e:
+                logger.warning(f"Invalid datetime format '{slot_str}' for match {match_id_str}: {e}")
                 continue
 
-            resume = resumes_collection.find_one({"_id": match["resume_id"]})
-            jd = jds_collection.find_one({"_id": match["jd_id"]})
-            if not resume or not jd:
-                logger.error(f"Missing resume or JD for match {match_id}")
-                continue
+        resume = resumes_by_id.get(match["resume_id"])
+        jd = jds_by_id.get(match["jd_id"])
 
-            job_title = jd.get("job_title", jd.get("filename", "Unknown"))
-            candidate_email = resume.get("email")
+        if not resume or not jd:
+            logger.error(f"Missing resume or JD for match {match_id_str}")
+            continue
 
-            frontend_url = "http://localhost:5173" 
-            confirm_link = f"{frontend_url}/confirm-slot/{match_id}"
-            subject = CONFIG["email_templates"]["slot_selection"]["subject"].format(job=job_title)
-            body = CONFIG["email_templates"]["slot_selection"]["body"].format(
-                job=job_title,
-                confirm_link=confirm_link
+        job_title = jd.get("job_title", jd.get("filename", "Unknown"))
+        candidate_email = resume.get("email")
+        backend_url = "http://localhost:8000"
+        confirm_link = f"{backend_url}/confirm-slot/{match_id_str}"
+
+        subject = CONFIG["email_templates"]["slot_selection"]["subject"].format(job=job_title)
+        body = CONFIG["email_templates"]["slot_selection"]["body"].format(job=job_title, confirm_link=confirm_link)
+
+        success = send_email(from_email, candidate_email, subject, body)
+        if success:
+            matches_collection.update_one(
+                {"_id": match["_id"]},
+                {"$set": {
+                    "interview_status": "SLOT_PROPOSED",
+                    "interview_details": {"proposed_slots": slot_objects},
+                    "sender_email": from_email
+                }}
             )
-
-            success = send_email(from_email, candidate_email, subject, body)
-            if success:
-                matches_collection.update_one(
-                    {"_id": ObjectId(match_id)},
-                    {"$set": {
-                        "interview_status": "SLOT_PROPOSED",
-                        "interview_details": {
-                            "proposed_slots": slot_objects
-                        },
-                        "sender_email": from_email  # Store sender email for confirmation
-                    }}
-                )
-                logger.info(f"Updated proposed slots for match {match_id}")
-                logger.info(f"Sent slot selection email to {candidate_email} for job {job_title}")
-            else:
-                logger.warning(f"Email failed to send to {candidate_email}. DB not updated.")
+            logger.info(f"Updated proposed slots for match {match_id_str}")
+            logger.info(f"Sent slot selection email to {candidate_email} for job {job_title}")
+        else:
+            logger.warning(f"Email failed to send to {candidate_email}. DB not updated.")
 
     return PlainTextResponse("Slots shared with candidates (if email succeeded).", status_code=200)
 
@@ -88,14 +103,14 @@ async def handle_confirm_slot(match_id: str, request: Request):
         logger.error("No slot selected by candidate.")
         return PlainTextResponse("No slot selected.", status_code=400)
 
-    resume = resumes_collection.find_one({"_id": match["resume_id"]})
+    # ✅ Fetch resume via connector
+    resume = resume_connector.get_resume_by_id(match["resume_id"])
     jd = jds_collection.find_one({"_id": match["jd_id"]})
     job_title = jd.get("job_title", jd.get("filename", "Unknown"))
     candidate_email = resume.get("email")
 
-    # Perform DB update and verify success
     update_result = matches_collection.update_one(
-        {"_id": ObjectId(match_id), "interview_status": "SLOT_PROPOSED"},  # precondition
+        {"_id": ObjectId(match_id), "interview_status": "SLOT_PROPOSED"},
         {"$set": {
             "interview_status": "SCHEDULED",
             "interview_details.confirmed_slot": selected_slot
@@ -104,14 +119,9 @@ async def handle_confirm_slot(match_id: str, request: Request):
 
     if update_result.modified_count == 1:
         logger.info(f"Candidate confirmed slot for match {match_id}: {selected_slot}")
-
         subject = CONFIG["email_templates"]["interview_confirmation"]["subject"].format(job=job_title)
-        body = CONFIG["email_templates"]["interview_confirmation"]["body"].format(
-            job=job_title,
-            slot=selected_slot
-        )
+        body = CONFIG["email_templates"]["interview_confirmation"]["body"].format(job=job_title, slot=selected_slot)
 
-        # Use the original sender email from the interview details or default
         sender_email = match.get("sender_email", CONFIG["default_sender_email"])
         success = send_email(sender_email, candidate_email, subject, body)
         if success:

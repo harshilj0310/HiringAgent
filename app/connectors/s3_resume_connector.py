@@ -1,7 +1,7 @@
-from app.connectors.base_resume_connector import ResumeConnector
+from app.connectors.base import BaseResumeConnector
 import boto3, json
 
-class S3ResumeConnector(ResumeConnector):
+class S3ResumeConnector(BaseResumeConnector):
     def __init__(self, bucket_name):
         self.s3 = boto3.client("s3")
         self.bucket = bucket_name

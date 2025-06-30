@@ -3,11 +3,13 @@ from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse, PlainTextResponse
 from fastapi.templating import Jinja2Templates
 from bson import ObjectId
-from app.db import matches_collection, resumes_collection, jds_collection
+from app.db import matches_collection, jds_collection
+from app.connectors.factory import get_resume_connector
 
 logger = logging.getLogger(__name__)
 frontend_router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
+resume_connector = get_resume_connector()
 
 @frontend_router.get("/", response_class=HTMLResponse)
 async def index(request: Request):
@@ -37,10 +39,14 @@ async def provider_form(request: Request):
 async def schedule_interviews_page(request: Request):
     logger.info("Rendering schedule interviews page.")
     pending_matches = list(matches_collection.find({"interview_status": "PENDING"}))
-    matches_display = []
 
+    resume_ids = [str(match["resume_id"]) for match in pending_matches]
+    resumes = resume_connector.get_resumes_by_ids(resume_ids)
+    resume_map = {res["_id"]: res for res in resumes}
+
+    matches_display = []
     for match in pending_matches:
-        resume = resumes_collection.find_one({"_id": match["resume_id"]})
+        resume = resume_map.get(match["resume_id"])
         jd = jds_collection.find_one({"_id": match["jd_id"]})
         matches_display.append({
             "id": str(match["_id"]),
@@ -61,10 +67,11 @@ async def confirm_slot_page(request: Request, match_id: str):
         return PlainTextResponse("Invalid match or no proposed slots found.", status_code=404)
 
     slots = match["interview_details"].get("proposed_slots", [])
-    resume = resumes_collection.find_one({"_id": match["resume_id"]})
+    resume_list = resume_connector.get_resumes_by_ids([str(match["resume_id"])] or [])
+    resume = resume_list[0] if resume_list else None
     jd = jds_collection.find_one({"_id": match["jd_id"]})
-    job_title = jd.get("job_title", jd.get("filename", "Unknown"))
-    candidate_email = resume.get("email")
+    job_title = jd.get("job_title", jd.get("filename", "Unknown")) if jd else "Unknown"
+    candidate_email = resume.get("email") if resume else "Unknown"
 
     return templates.TemplateResponse("confirm_slot.html", {
         "request": request,
@@ -79,9 +86,13 @@ async def email_form(request: Request):
     logger.info("Rendering email form page.")
     pending_matches = list(matches_collection.find({"email_status": "Pending"}))
 
+    resume_ids = [str(match["resume_id"]) for match in pending_matches]
+    resumes = resume_connector.get_resumes_by_ids(resume_ids)
+    resume_map = {res["_id"]: res for res in resumes}
+
     matches_display = []
     for match in pending_matches:
-        resume = resumes_collection.find_one({"_id": match["resume_id"]})
+        resume = resume_map.get(match["resume_id"])
         jd = jds_collection.find_one({"_id": match["jd_id"]})
         matches_display.append({
             "id": str(match["_id"]),
@@ -92,6 +103,7 @@ async def email_form(request: Request):
         })
 
     return templates.TemplateResponse("send_emails.html", {"request": request, "matches": matches_display})
+
 
 @frontend_router.get("/trigger-match", response_class=HTMLResponse)
 async def trigger_match_page(request: Request):

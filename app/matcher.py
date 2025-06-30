@@ -5,8 +5,10 @@ import time
 from bson.objectid import ObjectId
 
 from app.utils import process_matching_single
-from app.db import jds_collection, matches_collection, fs, resumes_collection
+from app.db import jds_collection, matches_collection, fs
+from app.connectors.factory import get_resume_connector
 
+resume_connector = get_resume_connector()
 matched_hashes = set()
 
 def generate_resume_hash(resume):
@@ -35,7 +37,7 @@ def get_file_content(file_id):
 
 
 def perform_resume_jd_matching():
-    resumes = list(resumes_collection.find())
+    resumes = resume_connector.get_all_resumes()
     jds = list(jds_collection.find())
 
     for resume in resumes:
@@ -52,7 +54,7 @@ def perform_resume_jd_matching():
             jd_input = None
 
             if "file_id" in resume:
-                resume_content = get_file_content(resume["file_id"])
+                resume_content = resume_connector.get_resume_file(resume["file_id"])
                 if resume_content:
                     resume_input = (resume.get("filename", "resume.pdf"), resume_content)
 

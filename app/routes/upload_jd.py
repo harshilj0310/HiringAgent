@@ -44,9 +44,7 @@ async def upload_jd(jd: UploadFile = File(...)):
 
         logger.info(f"JD uploaded: {filename}, ID: {response_metadata['_id']}")
         return JSONResponse(status_code=201, content={
-            "message": "JD uploaded and stored in DB successfully",
-            "jd_id": response_metadata["_id"],
-            "metadata": response_metadata
+            "message": "JD uploaded and stored in DB successfully"
         })
 
     except Exception as e:

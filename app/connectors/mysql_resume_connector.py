@@ -1,8 +1,8 @@
-from app.connectors.base_resume_connector import ResumeConnector
+from app.connectors.base import BaseResumeConnector
 from sqlalchemy import create_engine, text
 import os
 
-class MySQLResumeConnector(ResumeConnector):
+class MySQLResumeConnector(BaseResumeConnector):
     def __init__(self):
         self.engine = create_engine(os.getenv("MYSQL_URI"))
 

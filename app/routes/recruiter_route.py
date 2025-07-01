@@ -7,11 +7,11 @@ from datetime import datetime
 from app.db import matches_collection, resumes_collection, jds_collection
 
 logger = logging.getLogger(__name__)
-provider_router = APIRouter()
+recruiter_router = APIRouter()
 
-@provider_router.get("/api/resumes")
+@recruiter_router.get("/api/resumes")
 def get_resumes():
-    """Get all uploaded resumes for provider dashboard"""
+    """Get all uploaded resumes for recruiter dashboard"""
     try:
         resumes = list(resumes_collection.find())
         
@@ -36,9 +36,9 @@ def get_resumes():
         logger.error(f"Error fetching resumes: {e}")
         return JSONResponse(status_code=500, content={"error": "Failed to fetch resumes"})
 
-@provider_router.get("/api/matches")
+@recruiter_router.get("/api/matches")
 def get_matches():
-    """Get all matches for provider dashboard"""
+    """Get all matches for recruiter dashboard"""
     try:
         matches = list(matches_collection.find())
         
@@ -71,7 +71,7 @@ def get_matches():
         logger.error(f"Error fetching matches: {e}")
         return JSONResponse(status_code=500, content={"error": "Failed to fetch matches"})
 
-@provider_router.get("/api/matches/pending-emails")
+@recruiter_router.get("/api/matches/pending-emails")
 def get_pending_email_matches():
     """Get matches that are pending email"""
     try:
@@ -99,7 +99,7 @@ def get_pending_email_matches():
         logger.error(f"Error fetching pending email matches: {e}")
         return JSONResponse(status_code=500, content={"error": "Failed to fetch matches"})
 
-@provider_router.get("/api/matches/sent-emails")  
+@recruiter_router.get("/api/matches/sent-emails")  
 def get_sent_email_matches():
     """Get matches where emails have been sent"""
     try:
@@ -126,7 +126,7 @@ def get_sent_email_matches():
         logger.error(f"Error fetching sent email matches: {e}")
         return JSONResponse(status_code=500, content={"error": "Failed to fetch matches"})
 
-@provider_router.get("/api/match/{match_id}/details")
+@recruiter_router.get("/api/match/{match_id}/details")
 def get_match_details(match_id: str):
     """Get detailed match information for slot selection"""
     try:

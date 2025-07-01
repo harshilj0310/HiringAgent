@@ -13,14 +13,14 @@ from app.utils import process_matching_single
 from app.tools.parse_resume import parse_resume
 
 logger = logging.getLogger(__name__)
-student_router = APIRouter()
+job_aspirant_router = APIRouter()
 
 MAX_FILE_SIZE = 5 * 1024 * 1024  # 5 MB
 
-@student_router.get("/student/available-jobs")
+@job_aspirant_router.get("/job-aspirant/available-jobs")
 async def get_available_jobs():
     """
-    Get list of all available job descriptions for students to choose from
+    Get list of all available job descriptions for job aspirants to choose from
     """
     try:
         jobs = list(jds_collection.find(
@@ -56,10 +56,10 @@ async def get_available_jobs():
         return JSONResponse(status_code=500, content={"error": f"Failed to fetch jobs: {str(e)}"})
 
 
-@student_router.post("/student/apply-all-jobs")
-async def student_apply_all_jobs(
+@job_aspirant_router.post("/job-aspirant/apply-all-jobs")
+async def job_aspirant_apply_all_jobs(
     resume: UploadFile = File(...),
-    student_name: str = Form(...),
+    job_aspirant_name: str = Form(...),
     email: str = Form(...),
     mobile: str = Form(...),
     experience: str = Form(...),
@@ -68,10 +68,10 @@ async def student_apply_all_jobs(
     preferred_location: str = Form(...)
 ):
     """
-    Student applies to all available jobs with resume upload.
+    Job aspirant applies to all available jobs with resume upload.
     This creates formal job applications that enter the hiring pipeline.
     """
-    logger.info(f"Student {student_name} applying to all available jobs")
+    logger.info(f"Job aspirant {job_aspirant_name} applying to all available jobs")
     
     # Validate file
     if not resume.filename:
@@ -94,7 +94,7 @@ async def student_apply_all_jobs(
         # Store resume metadata with application info
         resume_doc = {
             "filename": filename,
-            "student_name": student_name,
+            "job_aspirant_name": job_aspirant_name,
             "email": email,
             "mobile": mobile,
             "experience": experience,
@@ -156,30 +156,30 @@ async def student_apply_all_jobs(
         # Sort by score descending
         match_results.sort(key=lambda x: x.get("score", 0), reverse=True)
         
-        logger.info(f"Student {student_name} applied to {len(match_results)} jobs")
+        logger.info(f"Job aspirant {job_aspirant_name} applied to {len(match_results)} jobs")
         return JSONResponse(content={
             "status": "success",
             "message": f"Successfully applied to {len(match_results)} positions",
             "resume_id": str(resume_id),
             "applications_created": len(match_results),
             "matches": match_results,
-            "student_info": {
-                "name": student_name,
+            "job_aspirant_info": {
+                "name": job_aspirant_name,
                 "email": email,
                 "mobile": mobile
             }
         })
         
     except Exception as e:
-        logger.error(f"Error in student apply all jobs: {e}")
+        logger.error(f"Error in job aspirant apply all jobs: {e}")
         return JSONResponse(status_code=500, content={"error": "Application failed. Please try again."})
 
 
-@student_router.post("/student/apply-specific-job/{jd_id}")
-async def student_apply_specific_job(
+@job_aspirant_router.post("/job-aspirant/apply-specific-job/{jd_id}")
+async def job_aspirant_apply_specific_job(
     jd_id: str,
     resume: UploadFile = File(...),
-    student_name: str = Form(...),
+    job_aspirant_name: str = Form(...),
     email: str = Form(...),
     mobile: str = Form(...),
     experience: str = Form(...),
@@ -188,10 +188,10 @@ async def student_apply_specific_job(
     preferred_location: str = Form(...)
 ):
     """
-    Student applies to a specific job with resume upload.
+    Job aspirant applies to a specific job with resume upload.
     This creates a formal job application that enters the hiring pipeline.
     """
-    logger.info(f"Student {student_name} applying to specific job {jd_id}")
+    logger.info(f"Job aspirant {job_aspirant_name} applying to specific job {jd_id}")
     
     # Validate file
     if not resume.filename:
@@ -219,7 +219,7 @@ async def student_apply_specific_job(
         # Store resume metadata with application info
         resume_doc = {
             "filename": filename,
-            "student_name": student_name,
+            "job_aspirant_name": job_aspirant_name,
             "email": email,
             "mobile": mobile,
             "experience": experience,
@@ -291,8 +291,8 @@ async def student_apply_specific_job(
                 "qualified": qualified,
                 "status": "QUALIFIED" if qualified else "NOT_QUALIFIED"
             },
-            "student_info": {
-                "name": student_name,
+            "job_aspirant_info": {
+                "name": job_aspirant_name,
                 "email": email,
                 "mobile": mobile
             },
@@ -303,9 +303,9 @@ async def student_apply_specific_job(
             }
         }
         
-        logger.info(f"Student {student_name} applied to specific job: {score}% match for {jd.get('filename')}")
+        logger.info(f"Job aspirant {job_aspirant_name} applied to specific job: {score}% match for {jd.get('filename')}")
         return JSONResponse(content=response)
         
     except Exception as e:
-        logger.exception(f"❌ Error in student apply specific job: {e}")
+        logger.exception(f"❌ Error in job aspirant apply specific job: {e}")
         return JSONResponse(status_code=500, content={"error": f"Application failed: {str(e)}"})

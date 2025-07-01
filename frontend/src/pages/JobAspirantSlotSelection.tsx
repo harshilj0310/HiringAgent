@@ -29,7 +29,7 @@ interface InterviewDetails {
   interviewer_email: string;
 }
 
-export default function StudentSlotSelection() {
+export default function JobAspirantSlotSelection() {
   const { matchId } = useParams<{ matchId: string }>();
   const [searchParams] = useSearchParams();
   const [selectedSlot, setSelectedSlot] = useState("");

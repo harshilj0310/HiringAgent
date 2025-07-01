@@ -48,17 +48,17 @@ The frontend will be available at `http://localhost:5173`
 | **Resume Management**    | POST   | `/upload-resume`                        | Upload resume with candidate information         |
 | **Job Description**      | POST   | `/upload-jd`                            | Upload job description file                      |
 | **AI Matching**          | POST   | `/trigger-matching`                     | Trigger AI matching process                      |
-| **Provider Dashboard**   | GET    | `/api/resumes`                          | Get all uploaded resumes                         |
-| **Provider Dashboard**   | GET    | `/api/matches`                          | Get all matches with details                     |
-| **Provider Dashboard**   | GET    | `/api/matches/pending-emails`           | Get matches pending email                        |
-| **Provider Dashboard**   | GET    | `/api/matches/sent-emails`              | Get matches with sent emails                     |
-| **Provider Dashboard**   | GET    | `/api/match/{match_id}/details`         | Get detailed match information                   |
+| **Recruiter Dashboard**   | GET    | `/api/resumes`                          | Get all uploaded resumes                         |
+| **Recruiter Dashboard**   | GET    | `/api/matches`                          | Get all matches with details                     |
+| **Recruiter Dashboard**   | GET    | `/api/matches/pending-emails`           | Get matches pending email                        |
+| **Recruiter Dashboard**   | GET    | `/api/matches/sent-emails`              | Get matches with sent emails                     |
+| **Recruiter Dashboard**   | GET    | `/api/match/{match_id}/details`         | Get detailed match information                   |
 | **Email Management**     | POST   | `/send-mails`                           | Send shortlist/rejection emails                  |
 | **Interview Scheduling** | POST   | `/schedule-interviews`                  | Schedule interview slots                         |
 | **Interview Scheduling** | POST   | `/confirm-slot/{match_id}`              | Confirm interview slot                           |
-| **Student Portal**       | GET    | `/student/available-jobs`               | Get available job listings                       |
-| **Student Portal**       | POST   | `/student/apply-all-jobs`               | Apply to all available jobs (formal application) |
-| **Student Portal**       | POST   | `/student/apply-specific-job/{jd_id}`   | Apply to specific job (formal application)       |
+| **Job Aspirant Portal**       | GET    | `/job-aspirant/available-jobs`               | Get available job listings                       |
+| **Job Aspirant Portal**       | POST   | `/job-aspirant/apply-all-jobs`               | Apply to all available jobs (formal application) |
+| **Job Aspirant Portal**       | POST   | `/job-aspirant/apply-specific-job/{jd_id}`   | Apply to specific job (formal application)       |
 
 ### Detailed API Documentation
 
@@ -80,7 +80,7 @@ The frontend will be available at `http://localhost:5173`
 | ------------------- | ------ | ------------------------------------------- | ------- | -------------------------------------------------------- |
 | `/trigger-matching` | POST   | Trigger AI matching between resumes and JDs | None    | `{"status": "success", "message": "Matching completed"}` |
 
-#### Provider Dashboard APIs
+#### Recruiter Dashboard APIs
 
 | Endpoint                        | Method | Description                  | Response                                                                                                                                                                                                                                                                          |
 | ------------------------------- | ------ | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -103,11 +103,11 @@ The frontend will be available at `http://localhost:5173`
 | `/schedule-interviews`     | POST   | Schedule interview slots | **Form Data:**<br/>• `from_email` (string)<br/>• `match_{match_id}`: Selected match<br/>• `slots_{match_id}`: Time slots | `"Slots shared with candidates."` |
 | `/confirm-slot/{match_id}` | POST   | Confirm interview slot   | **Form Data:**<br/>• `selected_slot` (string)                                                                            | `"Your slot has been confirmed."` |
 
-#### Student Portal APIs
+#### Job Aspirant Portal APIs
 
 | Endpoint                                | Method | Description                                      | Request                                                                                                                                                                                                       | Response                                                                                                                                                                                |
 | --------------------------------------- | ------ | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/student/available-jobs`               | GET    | Get available job listings                       | None                                                                                                                                                                                                          | `{"message": "Available job positions", "total_jobs": 5, "jobs": [{"jd_id": "string", "title": "Software Developer", "filename": "string", "uploaded_at": "string", "size_kb": 25.6}]}` |
-| `/student/apply-all-jobs`               | POST   | Apply to all available jobs (formal application) | **Form Data:**<br/>• `resume` (file)<br/>• `student_name` (string)<br/>• `email` (string)<br/>• `mobile` (string)<br/>• `experience` (string)<br/>• `graduation` (string)<br/>• `college_name` (string)<br/>• `preferred_location` (string)               | `{"status": "success", "message": "Applied to 5 positions", "resume_id": "string", "applications_created": 5, "matches": [...], "student_info": {...}}`                                 |
-| `/student/apply-specific-job/{jd_id}`   | POST   | Apply to specific job (formal application)       | **Form Data:**<br/>• `resume` (file)<br/>• `student_name` (string)<br/>• `email` (string)<br/>• `mobile` (string)<br/>• `experience` (string)<br/>• `graduation` (string)<br/>• `college_name` (string)<br/>• `preferred_location` (string)               | `{"status": "success", "message": "Applied to position", "match_analysis": {"score": 85, "qualified": true}, "application_created": true, "next_steps": {...}}`                         |
+| `/job-aspirant/available-jobs`               | GET    | Get available job listings                       | None                                                                                                                                                                                                          | `{"message": "Available job positions", "total_jobs": 5, "jobs": [{"jd_id": "string", "title": "Software Developer", "filename": "string", "uploaded_at": "string", "size_kb": 25.6}]}` |
+| `/job-aspirant/apply-all-jobs`               | POST   | Apply to all available jobs (formal application) | **Form Data:**<br/>• `resume` (file)<br/>• `job_aspirant_name` (string)<br/>• `email` (string)<br/>• `mobile` (string)<br/>• `experience` (string)<br/>• `graduation` (string)<br/>• `college_name` (string)<br/>• `preferred_location` (string)               | `{"status": "success", "message": "Applied to 5 positions", "resume_id": "string", "applications_created": 5, "matches": [...], "job_aspirant_info": {...}}`                                 |
+| `/job-aspirant/apply-specific-job/{jd_id}`   | POST   | Apply to specific job (formal application)       | **Form Data:**<br/>• `resume` (file)<br/>• `job_aspirant_name` (string)<br/>• `email` (string)<br/>• `mobile` (string)<br/>• `experience` (string)<br/>• `graduation` (string)<br/>• `college_name` (string)<br/>• `preferred_location` (string)               | `{"status": "success", "message": "Applied to position", "match_analysis": {"score": 85, "qualified": true}, "application_created": true, "next_steps": {...}}`                         |
 

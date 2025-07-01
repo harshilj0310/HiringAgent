@@ -1,11 +1,11 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
-import StudentForm from './pages/StudentForm';
-import ProviderForm from './pages/ProviderForm';
-import ProviderDashboard from './pages/ProviderDashboard';
-import ProviderSendEmails from './pages/ProviderSendEmails';
-import ProviderScheduleInterviews from './pages/ProviderScheduleInterviews';
-import StudentSlotSelection from './pages/StudentSlotSelection';
+import JobAspirantForm from './pages/JobAspirantForm';
+import RecruiterForm from './pages/RecruiterForm';
+import RecruiterDashboard from './pages/RecruiterDashboard';
+import RecruiterSendEmails from './pages/RecruiterSendEmails';
+import RecruiterScheduleInterviews from './pages/RecruiterScheduleInterviews';
+import JobAspirantSlotSelection from './pages/JobAspirantSlotSelection';
 
 function App() {
   return (
@@ -13,12 +13,12 @@ function App() {
       <div className="App">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/student" element={<StudentForm />} />
-          <Route path="/provider" element={<ProviderForm />} />
-          <Route path="/provider-dashboard" element={<ProviderDashboard />} />
-          <Route path="/provider-send-emails" element={<ProviderSendEmails />} />
-          <Route path="/provider-schedule-interviews" element={<ProviderScheduleInterviews />} />
-          <Route path="/confirm-slot/:matchId" element={<StudentSlotSelection />} />
+          <Route path="/job-aspirant" element={<JobAspirantForm />} />
+          <Route path="/recruiter" element={<RecruiterForm />} />
+          <Route path="/recruiter-dashboard" element={<RecruiterDashboard />} />
+          <Route path="/recruiter-send-emails" element={<RecruiterSendEmails />} />
+          <Route path="/recruiter-schedule-interviews" element={<RecruiterScheduleInterviews />} />
+          <Route path="/confirm-slot/:matchId" element={<JobAspirantSlotSelection />} />
         </Routes>
       </div>
     </Router>

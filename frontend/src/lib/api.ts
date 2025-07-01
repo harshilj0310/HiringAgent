@@ -11,6 +11,10 @@ export const API_ENDPOINTS = {
   GET_MATCHES: '/api/matches',
   GET_PENDING_EMAIL_MATCHES: '/api/matches/pending-emails',
   GET_SENT_EMAIL_MATCHES: '/api/matches/sent-emails',
+  // Job Aspirant endpoints
+  GET_AVAILABLE_JOBS: '/job-aspirant/available-jobs',
+  APPLY_ALL_JOBS: '/job-aspirant/apply-all-jobs',
+  APPLY_SPECIFIC_JOB: '/job-aspirant/apply-specific-job',
 } as const;
 
 

@@ -3,7 +3,7 @@ from pymongo import MongoClient
 import os
 import gridfs
 
-MONGO_URI = os.getenv("MONGO_URI", "mongodb://admin:admin123@localhost:27017/")
+MONGO_URI = os.getenv("MONGO_URI", "mongodb://admin:admin123@localhost:27017/?authSource=admin")
 client = MongoClient(MONGO_URI)
 db = client["resume_jd_db"]
 

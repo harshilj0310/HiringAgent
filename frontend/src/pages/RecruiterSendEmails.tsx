@@ -26,7 +26,7 @@ interface Match {
   email_status: string;
 }
 
-export default function ProviderSendEmails() {
+export default function RecruiterSendEmails() {
   const navigate = useNavigate();
   const [fromEmail, setFromEmail] = useState("");
   const [selectedMatches, setSelectedMatches] = useState<Set<string>>(new Set());
@@ -120,7 +120,7 @@ export default function ProviderSendEmails() {
       
       // Reset form after success
       setTimeout(() => {
-        navigate("/provider-dashboard");
+        navigate("/recruiter-dashboard");
       }, 3000);
       
     } catch (error: any) {
@@ -145,7 +145,7 @@ export default function ProviderSendEmails() {
             <div className="flex items-center space-x-4">
               <Button
                 variant="ghost"
-                onClick={() => navigate("/provider-dashboard")}
+                onClick={() => navigate("/recruiter-dashboard")}
                 className="text-gray-400 hover:text-white hover:bg-white/10"
               >
                 <ArrowLeft className="mr-2 h-4 w-4" />

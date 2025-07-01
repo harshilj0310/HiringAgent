@@ -54,16 +54,16 @@ export default function Home() {
 
               {/* Role Selection Cards */}
               <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                {/* Student Card */}
+                {/* Job Aspirants Card */}
                 <div 
-                  onClick={() => navigate("/student")}
+                  onClick={() => navigate("/job-aspirant")}
                   className="group glass-effect rounded-2xl p-8 cursor-pointer glow-hover transition-all duration-300"
                 >
                   <div className="flex flex-col items-center text-center">
                     <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                       <GraduationCap className="h-8 w-8 text-white" />
                     </div>
-                    <h3 className="text-2xl font-semibold text-white mb-4">For Students</h3>
+                    <h3 className="text-2xl font-semibold text-white mb-4">For Job Aspirants</h3>
                     <p className="text-gray-400 mb-6 leading-relaxed">
                       Upload your resume and get matched with relevant job opportunities. 
                       Let AI showcase your skills to potential employers.
@@ -78,16 +78,16 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Employer Card */}
+                {/* Recruiters Card */}
                 <div 
-                  onClick={() => navigate("/provider")}
+                  onClick={() => navigate("/recruiter")}
                   className="group glass-effect rounded-2xl p-8 cursor-pointer glow-hover transition-all duration-300"
                 >
                   <div className="flex flex-col items-center text-center">
                     <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                       <Building2 className="h-8 w-8 text-white" />
                     </div>
-                    <h3 className="text-2xl font-semibold text-white mb-4">For Employers</h3>
+                    <h3 className="text-2xl font-semibold text-white mb-4">For Recruiters</h3>
                     <p className="text-gray-400 mb-6 leading-relaxed">
                       Post job descriptions and discover the best-matched candidates. 
                       Streamline your recruitment with intelligent filtering.

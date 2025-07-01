@@ -1,101 +1,113 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-</head>
-<body>
-  <h1>Resume-JD Matching API</h1>
+# HiringAnt - AI-Powered Resume Shortlisting Platform
 
-  <h2>Overview</h2>
-  <p>API to parse resumes and job descriptions, match them by skills and experience, and optionally send email notifications based on a configurable threshold.</p>
+An intelligent hiring platform that uses AI to match resumes with job descriptions, automate candidate shortlisting, and streamline the interview scheduling process.
 
-  <h2>Setup</h2>
-  <ol>
-    <li>Clone repo and create virtual environment:
-      <pre><code>git clone &lt;repo-url&gt;
-cd project-root
-python3 -m venv venv
-source venv/bin/activate  &lt;!-- Windows: venv\Scripts\activate --&gt;
-</code></pre>
-    </li>
-    <li>Install dependencies:
-      <pre><code>pip install -r requirements.txt</code></pre>
-    </li>
-    <li>Create <code>.env</code> file with:
-      <pre><code>EMAIL_PASSWORD=your_email_password</code></pre>
-    </li>
-    <li>Run the app:
-      <pre><code>python3 run.py</code></pre>
-    </li>
-  </ol>
+### Backend Setup
 
-  <h2>API Endpoints</h2>
+1. SETUP:
+```bash
+git clone <repo-url>
+cd hiring-agent
 
-  <h3>1. POST /match</h3>
-  <p>Match resumes against job descriptions and calculate a similarity score. This API does <strong>not send emails</strong> by itself but can optionally trigger email sending if configured.</p>
+python3 -m venv env
+source env/bin/activate  # On Windows: env\Scripts\activate
 
-  <p><strong>Form Data:</strong></p>
-  <ul>
-    <li><code>resumes</code>: One or more resume files (PDF)</li>
-    <li><code>jds</code>: One or more job description files (TXT)</li>
-    <li><code>from_email</code>: Sender’s email address</li>
-  </ul>
+pip install -r requirements.txt
+```
 
-  <p><strong>Returns:</strong> JSON list of match results including:</p>
-  <ul>
-    <li><code>email</code>: Candidate’s email</li>
-    <li><code>score</code>: Matching percentage</li>
-    <li><code>job</code>: Job file name</li>
-    <li><code>resume</code>: Resume file name</li>
-    <li><code>explanation</code>: Explanation of match</li>
-  </ul>
+2. Create `.env` file with required environment variables:
+```bash
+EMAIL_PASSWORD=your_email_password
+MONGODB_URI=mongodb://localhost:27017/hiring_agent
+OPENAI_API_KEY=your_openai_api_key
+```
 
-  <p><strong>Example curl:</strong></p>
-  <pre><code>curl -X POST http://127.0.0.1:5000/match \
-  -F "resumes=@resume.pdf" -F "jds=@job.txt"</code></pre>
+3. Start:
+```bash
+python run.py
+```
 
-  <h3>2. POST /send-mails</h3>
-  <p>This endpoint sends emails based on match results (e.g., from the <code>/match</code> endpoint). Emails are sent only if <code>proceed: true</code> is included.</p>
+The backend will be available at `http://localhost:8000`
 
-  <p><strong>Request JSON:</strong></p>
-  <ul>
-    <li><code>matches</code>: List of match result objects (with keys: email, job, resume, score, explanation)</li>
-    <li><code>from_email</code>: Sender’s email address</li>
-    <li><code>proceed</code>: Boolean to confirm sending emails</li>
-  </ul>
+### Frontend Setup
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-  <p><strong>Logic:</strong></p>
-  <ul>
-    <li>If <code>score >= threshold</code>: Sends <strong>shortlisting email</strong></li>
-    <li>If <code>score &lt; threshold</code>: Sends <strong>rejection email</strong></li>
-  </ul>
+The frontend will be available at `http://localhost:5173`
 
-  <p><strong>Example curl:</strong></p>
-  <pre><code>curl -X POST http://127.0.0.1:5000/send-mails \
-  -H "Content-Type: application/json" \
-  -d '{
-    "matches": [
-      {
-        "email": "candidate@example.com",
-        "explanation": "Good Python and ML experience",
-        "job": "Data_Scientist.txt",
-        "resume": "resume.pdf",
-        "score": 85
-      }
-    ],
-    "from_email": "you@example.com",
-    "proceed": true
-  }'</code></pre>
 
-  <h2>Config & Logs</h2>
-  <p>Settings like score threshold and email templates are stored in <code>config.yaml</code>.</p>
-  <p>Application logs are saved to <code>logs/app.log</code>.</p>
+## API Endpoints
 
-  <h2>Notes</h2>
-  <ul>
-    <li>Uses Gmail SMTP server by default (smtp.gmail.com:587)</li>
-    <li>Emails are only sent if <code>EMAIL_PASSWORD</code> is set in the <code>.env</code> file</li>
-    <li>For production, use a production-grade WSGI server instead of Flask’s built-in dev server</li>
-  </ul>
-</body>
-</html>
+### Endpoints Overview
+
+| Category                 | Method | Endpoint                                | Description                                      |
+| ------------------------ | ------ | --------------------------------------- | ------------------------------------------------ |
+| **Resume Management**    | POST   | `/upload-resume`                        | Upload resume with candidate information         |
+| **Job Description**      | POST   | `/upload-jd`                            | Upload job description file                      |
+| **AI Matching**          | POST   | `/trigger-matching`                     | Trigger AI matching process                      |
+| **Recruiter Dashboard**   | GET    | `/api/resumes`                          | Get all uploaded resumes                         |
+| **Recruiter Dashboard**   | GET    | `/api/matches`                          | Get all matches with details                     |
+| **Recruiter Dashboard**   | GET    | `/api/matches/pending-emails`           | Get matches pending email                        |
+| **Recruiter Dashboard**   | GET    | `/api/matches/sent-emails`              | Get matches with sent emails                     |
+| **Recruiter Dashboard**   | GET    | `/api/match/{match_id}/details`         | Get detailed match information                   |
+| **Email Management**     | POST   | `/send-mails`                           | Send shortlist/rejection emails                  |
+| **Interview Scheduling** | POST   | `/schedule-interviews`                  | Schedule interview slots                         |
+| **Interview Scheduling** | POST   | `/confirm-slot/{match_id}`              | Confirm interview slot                           |
+| **Job Aspirant Portal**       | GET    | `/job-aspirant/available-jobs`               | Get available job listings                       |
+| **Job Aspirant Portal**       | POST   | `/job-aspirant/apply-all-jobs`               | Apply to all available jobs (formal application) |
+| **Job Aspirant Portal**       | POST   | `/job-aspirant/apply-specific-job/{jd_id}`   | Apply to specific job (formal application)       |
+
+### Detailed API Documentation
+
+#### Resume Management
+
+| Endpoint         | Method | Description                              | Request                                                                                                                                                                                                                                                              | Response                                                                                |
+| ---------------- | ------ | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `/upload-resume` | POST   | Upload resume with candidate information | **Form Data:**<br/>• `resume` (file): PDF, DOC, DOCX<br/>• `job_description_title` (string)<br/>• `email` (string)<br/>• `mobile` (string)<br/>• `experience` (string)<br/>• `graduation` (string)<br/>• `college_name` (string)<br/>• `preferred_location` (string) | `{"message": "Resume uploaded successfully", "resume_id": "string", "metadata": {...}}` |
+
+#### Job Description Management
+
+| Endpoint     | Method | Description                 | Request                                         | Response                                                                        |
+| ------------ | ------ | --------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------- |
+| `/upload-jd` | POST   | Upload job description file | **Form Data:**<br/>• `jd` (file): PDF, DOC, TXT | `{"message": "JD uploaded successfully", "jd_id": "string", "metadata": {...}}` |
+
+#### AI Matching
+
+| Endpoint            | Method | Description                                 | Request | Response                                                 |
+| ------------------- | ------ | ------------------------------------------- | ------- | -------------------------------------------------------- |
+| `/trigger-matching` | POST   | Trigger AI matching between resumes and JDs | None    | `{"status": "success", "message": "Matching completed"}` |
+
+#### Recruiter Dashboard APIs
+
+| Endpoint                        | Method | Description                  | Response                                                                                                                                                                                                                                                                          |
+| ------------------------------- | ------ | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/api/resumes`                  | GET    | Get all uploaded resumes     | `{"resumes": [{"_id": "string", "filename": "string", "email": "string", "mobile": "string", "experience": "string", "graduation": "string", "college_name": "string", "preferred_location": "string", "uploaded_at": "string"}]}`                                                |
+| `/api/matches`                  | GET    | Get all matches with details | `{"matches": [{"_id": "string", "score": 85, "explanation": "string", "email_status": "Pending\|Sent", "interview_status": "NOT_SORT_LISTED_YET\|PENDING\|SCHEDULED", "candidate_name": "string", "candidate_email": "string", "job_title": "string", "timestamp": 1234567890}]}` |
+| `/api/matches/pending-emails`   | GET    | Get matches pending email    | Same structure as `/api/matches`                                                                                                                                                                                                                                                  |
+| `/api/matches/sent-emails`      | GET    | Get matches with sent emails | Same structure as `/api/matches`                                                                                                                                                                                                                                                  |
+| `/api/match/{match_id}/details` | GET    | Get detailed match info      | `{"_id": "string", "candidate_name": "string", "candidate_email": "string", "company_name": "string", "job_title": "string", "interviewer_email": "string", "interview_details": {}, "interview_status": "string"}`                                                               |
+
+#### Email Management
+
+| Endpoint      | Method | Description                     | Request                                                                                                      | Response                               |
+| ------------- | ------ | ------------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------- |
+| `/send-mails` | POST   | Send shortlist/rejection emails | **Form Data:**<br/>• `from_email` (string)<br/>• `proceed` (string): "on"<br/>• `matches` (array): Match IDs | `"Selected emails sent successfully."` |
+
+#### Interview Scheduling
+
+| Endpoint                   | Method | Description              | Request                                                                                                                  | Response                          |
+| -------------------------- | ------ | ------------------------ | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------- |
+| `/schedule-interviews`     | POST   | Schedule interview slots | **Form Data:**<br/>• `from_email` (string)<br/>• `match_{match_id}`: Selected match<br/>• `slots_{match_id}`: Time slots | `"Slots shared with candidates."` |
+| `/confirm-slot/{match_id}` | POST   | Confirm interview slot   | **Form Data:**<br/>• `selected_slot` (string)                                                                            | `"Your slot has been confirmed."` |
+
+#### Job Aspirant Portal APIs
+
+| Endpoint                                | Method | Description                                      | Request                                                                                                                                                                                                       | Response                                                                                                                                                                                |
+| --------------------------------------- | ------ | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/job-aspirant/available-jobs`               | GET    | Get available job listings                       | None                                                                                                                                                                                                          | `{"message": "Available job positions", "total_jobs": 5, "jobs": [{"jd_id": "string", "title": "Software Developer", "filename": "string", "uploaded_at": "string", "size_kb": 25.6}]}` |
+| `/job-aspirant/apply-all-jobs`               | POST   | Apply to all available jobs (formal application) | **Form Data:**<br/>• `resume` (file)<br/>• `job_aspirant_name` (string)<br/>• `email` (string)<br/>• `mobile` (string)<br/>• `experience` (string)<br/>• `graduation` (string)<br/>• `college_name` (string)<br/>• `preferred_location` (string)               | `{"status": "success", "message": "Applied to 5 positions", "resume_id": "string", "applications_created": 5, "matches": [...], "job_aspirant_info": {...}}`                                 |
+| `/job-aspirant/apply-specific-job/{jd_id}`   | POST   | Apply to specific job (formal application)       | **Form Data:**<br/>• `resume` (file)<br/>• `job_aspirant_name` (string)<br/>• `email` (string)<br/>• `mobile` (string)<br/>• `experience` (string)<br/>• `graduation` (string)<br/>• `college_name` (string)<br/>• `preferred_location` (string)               | `{"status": "success", "message": "Applied to position", "match_analysis": {"score": 85, "qualified": true}, "application_created": true, "next_steps": {...}}`                         |
+

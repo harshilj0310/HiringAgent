@@ -22,7 +22,9 @@ target/
 # Ignore environment files
 .env
 *.env
+env/
 tools/credentials.json
+logs/
 
 # Ignore IDE and editor settings
 .vscode/

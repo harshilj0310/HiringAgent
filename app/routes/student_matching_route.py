@@ -61,10 +61,11 @@ async def student_apply_all_jobs(
     resume: UploadFile = File(...),
     student_name: str = Form(...),
     email: str = Form(...),
-    phone: str = Form(...),
+    mobile: str = Form(...),
     experience: str = Form(...),
-    education: str = Form(...),
-    skills: str = Form(...)
+    graduation: str = Form(...),
+    college_name: str = Form(...),
+    preferred_location: str = Form(...)
 ):
     """
     Student applies to all available jobs with resume upload.
@@ -95,10 +96,11 @@ async def student_apply_all_jobs(
             "filename": filename,
             "student_name": student_name,
             "email": email,
-            "phone": phone,
+            "mobile": mobile,
             "experience": experience,
-            "education": education,
-            "skills": skills,
+            "graduation": graduation,
+            "college_name": college_name,
+            "preferred_location": preferred_location,
             "uploaded_at": datetime.now().isoformat(),
             "file_id": file_id,
             "size_bytes": len(file_data),
@@ -164,7 +166,7 @@ async def student_apply_all_jobs(
             "student_info": {
                 "name": student_name,
                 "email": email,
-                "phone": phone
+                "mobile": mobile
             }
         })
         
@@ -179,10 +181,11 @@ async def student_apply_specific_job(
     resume: UploadFile = File(...),
     student_name: str = Form(...),
     email: str = Form(...),
-    phone: str = Form(...),
+    mobile: str = Form(...),
     experience: str = Form(...),
-    education: str = Form(...),
-    skills: str = Form(...)
+    graduation: str = Form(...),
+    college_name: str = Form(...),
+    preferred_location: str = Form(...)
 ):
     """
     Student applies to a specific job with resume upload.
@@ -218,10 +221,11 @@ async def student_apply_specific_job(
             "filename": filename,
             "student_name": student_name,
             "email": email,
-            "phone": phone,
+            "mobile": mobile,
             "experience": experience,
-            "education": education,
-            "skills": skills,
+            "graduation": graduation,
+            "college_name": college_name,
+            "preferred_location": preferred_location,
             "uploaded_at": datetime.now().isoformat(),
             "file_id": file_id,
             "size_bytes": len(file_data),
@@ -290,7 +294,7 @@ async def student_apply_specific_job(
             "student_info": {
                 "name": student_name,
                 "email": email,
-                "phone": phone
+                "mobile": mobile
             },
             "next_steps": {
                 "message": "Your application has been submitted successfully. HR team will review and contact you if shortlisted.",

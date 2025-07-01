@@ -2,46 +2,27 @@
 
 An intelligent hiring platform that uses AI to match resumes with job descriptions, automate candidate shortlisting, and streamline the interview scheduling process.
 
-## How to Run
-
-### Prerequisites
-
-- Python 3.9+
-- MongoDB (local or cloud)
-- Node.js 18+ (for frontend)
-
 ### Backend Setup
 
-1. Clone the repository:
-
+1. SETUP:
 ```bash
 git clone <repo-url>
 cd hiring-agent
-```
 
-2. Create and activate virtual environment:
-
-```bash
 python3 -m venv env
 source env/bin/activate  # On Windows: env\Scripts\activate
-```
 
-3. Install dependencies:
-
-```bash
 pip install -r requirements.txt
 ```
 
-4. Create `.env` file with required environment variables:
-
+2. Create `.env` file with required environment variables:
 ```bash
 EMAIL_PASSWORD=your_email_password
 MONGODB_URI=mongodb://localhost:27017/hiring_agent
 OPENAI_API_KEY=your_openai_api_key
 ```
 
-5. Start the backend server:
-
+3. Start:
 ```bash
 python run.py
 ```
@@ -49,32 +30,14 @@ python run.py
 The backend will be available at `http://localhost:8000`
 
 ### Frontend Setup
-
-1. Navigate to frontend directory:
-
 ```bash
 cd frontend
-```
-
-2. Install dependencies:
-
-```bash
 npm install
-```
-
-3. Start the frontend development server:
-
-```bash
 npm run dev
 ```
 
 The frontend will be available at `http://localhost:5173`
 
-### Using Docker (Optional)
-
-```bash
-docker-compose up -d
-```
 
 ## API Endpoints
 

@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { Upload, FileText, Building2, ArrowLeft, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 import { apiRequest, API_ENDPOINTS } from "@/lib/api";
 
-export default function ProviderForm() {
+export default function RecruiterForm() {
   const navigate = useNavigate();
   const [jdFile, setJdFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
@@ -74,7 +74,7 @@ export default function ProviderForm() {
       if (fileInput) fileInput.value = "";
       
       setTimeout(() => {
-        navigate("/provider-dashboard");
+        navigate("/recruiter-dashboard");
       }, 2000);
     } catch (error: any) {
       setMessage(error.message || 'Server error. Please check your connection and try again.');
@@ -107,7 +107,7 @@ export default function ProviderForm() {
               <div className="flex items-center space-x-4">
                 <Button
                   variant="outline"
-                  onClick={() => navigate("/provider-dashboard")}
+                  onClick={() => navigate("/recruiter-dashboard")}
                   className="border-gray-600 text-gray-300 hover:bg-gray-700"
                 >
                   Go to Dashboard
@@ -221,7 +221,7 @@ export default function ProviderForm() {
                         {message.includes("successfully") && (
                           <div className="mt-3 pt-3 border-t border-green-500/20">
                             <Button
-                              onClick={() => navigate("/provider-dashboard")}
+                              onClick={() => navigate("/recruiter-dashboard")}
                               className="bg-green-600 hover:bg-green-700"
                               size="sm"
                             >

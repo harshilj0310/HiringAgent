@@ -45,7 +45,7 @@ interface Match {
   timestamp: number;
 }
 
-export default function ProviderDashboard() {
+export default function RecruiterDashboard() {
   const navigate = useNavigate();
   const [resumes, setResumes] = useState<Resume[]>([]);
   const [matches, setMatches] = useState<Match[]>([]);
@@ -151,13 +151,13 @@ export default function ProviderDashboard() {
                   <Building2 className="h-6 w-6 text-purple-400" />
                 </div>
                 <div>
-                  <h1 className="text-2xl font-bold text-white">Provider Dashboard</h1>
+                  <h1 className="text-2xl font-bold text-white">Recruiter Dashboard</h1>
                   <p className="text-gray-400 text-sm">Manage your hiring process</p>
                 </div>
               </div>
             </div>
             <Button
-              onClick={() => navigate("/provider")}
+              onClick={() => navigate("/recruiter")}
               className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 shadow-lg hover:shadow-purple-500/25 transition-all duration-200"
             >
               <FileText className="mr-2 h-4 w-4" />
@@ -181,7 +181,7 @@ export default function ProviderDashboard() {
             </div>
             
             <div 
-              onClick={() => matches.length > 0 && navigate("/provider-send-emails")}
+              onClick={() => matches.length > 0 && navigate("/recruiter-send-emails")}
               className={`glass-effect rounded-xl p-6 transition-all duration-300 border border-white/10 ${
                 matches.length > 0 ? 'cursor-pointer hover:bg-white/5 hover:scale-105 hover:shadow-lg hover:shadow-yellow-500/20' : 'opacity-75'
               }`}
@@ -207,7 +207,7 @@ export default function ProviderDashboard() {
             </div>
             
             <div 
-              onClick={() => matches.filter(m => m.email_status === "Sent").length > 0 && navigate("/provider-schedule-interviews")}
+              onClick={() => matches.filter(m => m.email_status === "Sent").length > 0 && navigate("/recruiter-schedule-interviews")}
               className={`glass-effect rounded-xl p-6 transition-all duration-300 border border-white/10 ${
                 matches.filter(m => m.email_status === "Sent").length > 0 ? 'cursor-pointer hover:bg-white/5 hover:scale-105 hover:shadow-lg hover:shadow-green-500/20' : 'opacity-75'
               }`}
@@ -284,7 +284,7 @@ export default function ProviderDashboard() {
               {matchingStatus === 'completed' && (
                 <>
                   <Button
-                    onClick={() => navigate("/provider-send-emails")}
+                    onClick={() => navigate("/recruiter-send-emails")}
                     className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 shadow-lg hover:shadow-green-500/25 transition-all duration-200 px-6 py-3"
                   >
                     <Mail className="mr-2 h-5 w-5" />
@@ -292,7 +292,7 @@ export default function ProviderDashboard() {
                   </Button>
 
                   <Button
-                    onClick={() => navigate("/provider-schedule-interviews")}
+                    onClick={() => navigate("/recruiter-schedule-interviews")}
                     className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 shadow-lg hover:shadow-purple-500/25 transition-all duration-200 px-6 py-3"
                   >
                     <Calendar className="mr-2 h-5 w-5" />
@@ -341,7 +341,7 @@ export default function ProviderDashboard() {
                     <FileText className="h-12 w-12 text-gray-600" />
                   </div>
                   <p className="text-gray-400 text-lg font-medium">No resumes uploaded yet</p>
-                  <p className="text-gray-500 text-sm mt-2">Resumes will appear here once students apply</p>
+                  <p className="text-gray-500 text-sm mt-2">Resumes will appear here once job aspirants apply</p>
                 </div>
               ) : (
                 <div className="space-y-4 max-h-96 overflow-y-auto">

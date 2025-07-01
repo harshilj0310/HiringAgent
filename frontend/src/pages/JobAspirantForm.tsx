@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { Upload, FileText, User, GraduationCap, ArrowLeft, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 import { apiRequest, API_ENDPOINTS } from "@/lib/api";
 
-export default function StudentForm() {
+export default function JobAspirantForm() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     job_description_title: "",
@@ -135,7 +135,7 @@ export default function StudentForm() {
               </Button>
               <div className="flex items-center space-x-2">
                 <GraduationCap className="h-5 w-5 text-blue-400" />
-                <span className="text-gray-400 text-sm">Student Portal</span>
+                <span className="text-gray-400 text-sm">Job Aspirant Portal</span>
               </div>
             </div>
             

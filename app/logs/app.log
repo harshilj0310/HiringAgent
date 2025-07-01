@@ -439,3 +439,5 @@ smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepte
 [2025-06-30 23:15:33] INFO [app.routes.email_route:83] Emails sent successfully for 1 matches.
 [2025-06-30 23:15:39] INFO [app.routes.frontend_route:14] Rendering home page.
 [2025-06-30 23:49:15] INFO [app.routes.student_resume_upload:26] Rendering student resume upload page
+[2025-07-01 12:07:59] INFO [app.routes.job_application_route:26] Rendering job application page with 8 available positions
+[2025-07-01 12:08:35] INFO [app.routes.job_application_route:26] Rendering job application page with 8 available positions

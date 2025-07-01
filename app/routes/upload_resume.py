@@ -53,7 +53,7 @@ async def upload_resume(
             "mobile": mobile,
             "experience": experience,
             "graduation": graduation,
-            "college_name": college_name,
+            "college": college_name,
             "preferred_location": preferred_location
         }
         resume_connector = get_resume_connector()

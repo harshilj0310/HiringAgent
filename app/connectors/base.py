@@ -26,3 +26,10 @@ class BaseResumeConnector(ABC):
     def get_resume_by_id(self, resume_id: str) -> dict:
         """Fetch resumes by resume_id."""
         pass
+
+    @staticmethod 
+    @abstractmethod   
+    def get_id(record: dict):
+        """input : an resume documnet
+        output : returns the id of resume, like str(record["id"])"""
+        pass

@@ -1,0 +1,236 @@
+[2025-07-01 19:43:07] INFO [uvicorn.error:318] Will watch for changes in these directories: ['/home/shivam/Intern_Work/HiringAntAgent']
+[2025-07-01 19:43:07] INFO [uvicorn.error:524] Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[2025-07-01 19:43:07] INFO [uvicorn.error:80] Started reloader process [80432] using WatchFiles
+[2025-07-01 19:43:09] INFO [uvicorn.error:83] Started server process [80457]
+[2025-07-01 19:43:09] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-01 19:43:09] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-01 19:43:09] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 19:43:12] INFO [app.routes.frontend_route:16] Rendering home page.
+[2025-07-01 19:43:13] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 19:43:13] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 19:43:26] INFO [app.routes.frontend_route:34] Rendering provider form.
+[2025-07-01 19:43:26] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 19:44:26] INFO [app.routes.upload_jd:45] JD uploaded: ML_engineer.txt, ID: 68643a9a7d39ac7cdd79ef8d
+[2025-07-01 19:44:27] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 19:44:27] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 19:44:58] INFO [app.routes.frontend_route:16] Rendering home page.
+[2025-07-01 19:44:59] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 19:44:59] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 19:45:01] INFO [app.routes.frontend_route:28] Rendering student form.
+[2025-07-01 19:45:01] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:00:38] INFO [app.routes.frontend_route:16] Rendering home page.
+[2025-07-01 20:00:38] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:00:56] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-07-01 20:00:56] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-07-01 20:00:57] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:00:57] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:01:03] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 20:01:03] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
+[2025-07-01 20:01:03] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-07-01 20:01:03] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-07-01 20:01:04] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:01:05] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:01:06] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 20:01:06] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
+[2025-07-01 20:01:06] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
+[2025-07-01 20:01:06] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:01:08] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 20:01:08] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
+[2025-07-01 20:01:08] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:01:41] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-07-01 20:01:41] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-07-01 20:01:41] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:01:46] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 20:01:46] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
+[2025-07-01 20:01:46] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-07-01 20:01:46] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-07-01 20:01:47] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:01:48] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:01:48] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 20:01:48] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
+[2025-07-01 20:01:48] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
+[2025-07-01 20:01:48] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:01:50] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 20:01:50] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
+[2025-07-01 20:01:50] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:10:24] INFO [uvicorn.error:263] Shutting down
+[2025-07-01 20:10:24] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-01 20:10:24] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-01 20:10:24] INFO [uvicorn.error:93] Finished server process [80457]
+[2025-07-01 20:10:24] INFO [uvicorn.error:116] Stopping reloader process [80432]
+[2025-07-01 20:39:04] INFO [uvicorn.error:318] Will watch for changes in these directories: ['/home/shivam/Intern_Work/HiringAntAgent']
+[2025-07-01 20:39:04] INFO [uvicorn.error:524] Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[2025-07-01 20:39:04] INFO [uvicorn.error:80] Started reloader process [91847] using WatchFiles
+[2025-07-01 20:39:06] INFO [uvicorn.error:83] Started server process [91868]
+[2025-07-01 20:39:06] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-01 20:39:06] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-01 20:39:06] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:39:10] INFO [app.routes.frontend_route:16] Rendering home page.
+[2025-07-01 20:39:10] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:39:11] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:39:11] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:39:41] INFO [app.matcher:40] Started resume-JD matching process.
+[2025-07-01 20:39:41] INFO [app.matcher:41] Total resumes: 1, Total JDs: 1
+[2025-07-01 20:39:41] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:39:42] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-07-01 20:39:42] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-07-01 20:39:42] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:39:47] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 20:39:47] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
+[2025-07-01 20:39:47] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-07-01 20:39:47] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-07-01 20:39:48] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:39:48] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:39:50] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 20:39:50] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
+[2025-07-01 20:39:50] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
+[2025-07-01 20:39:50] INFO [app.tools.jd_json_jobmatching:33] Resume JSON: {"Name": "Candidate Name", "Contact Information": {"Email": "", "Phone": "", "LinkedIn": ""}, "Skills": ["Artificial Intelligence", "Data Science", "Python", "Java", "C++", "Machine Learning", "Deep Learning", "Natural Language Processing", "Computer Vision", "React", "Flask", "OpenCV"], "Experience": [{"Job Title": "AI Engineer Intern", "Company": "RentPrompt", "Duration": "Dec 2024 - Present", "Responsibilities": ["Developed an agent using LangChain for multiple tool calls", "Integrated decomposer RAG system for complex user queries", "Built versatile tools to extract and process information from diverse sources", "Engineered a modular AI agent framework"]}, {"Job Title": "ML Engineer Intern", "Company": "Curso.ai", "Duration": "Jun 2024 - May 2024", "Responsibilities": ["Developed a pipeline for replacing target words in Hindi video audio", "Integrated LIPGAN for precise lip-sync frames", "Executed end-to-end processing for natural synchronized output"]}], "Education": {"Degree": "M
+[2025-07-01 20:39:50] INFO [app.tools.jd_json_jobmatching:34] JD JSON: {"job_title": "Machine Learning Engineer", "required_skills": ["Python", "TensorFlow", "PyTorch", "scikit-learn", "NumPy", "pandas"], "preferred_skills": ["AWS", "GCP", "Azure"], "experience_required": "Not specified", "location": "Not specified", "job_type": "Not specified", "education_required": "Not specified", "responsibilities": ["Build and optimize machine learning models using Python, TensorFlow, PyTorch, or similar frameworks.", "Deploy models using cloud services (AWS, GCP, Azure).", "Process and analyze large datasets to derive actionable insights.", "Collaborate with product and engineering teams to integrate ML solutions into applications."]}
+[2025-07-01 20:39:50] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:39:52] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 20:39:52] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
+[2025-07-01 20:39:52] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:43:41] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:43:41] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/tools/jd_json_jobmatching.py'. Reloading...
+[2025-07-01 20:43:41] INFO [uvicorn.error:263] Shutting down
+[2025-07-01 20:43:41] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-01 20:43:41] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-01 20:43:41] INFO [uvicorn.error:93] Finished server process [91868]
+[2025-07-01 20:43:41] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:43:44] INFO [uvicorn.error:83] Started server process [92957]
+[2025-07-01 20:43:44] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-01 20:43:44] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-01 20:43:44] INFO [watchfiles.main:308] 3 changes detected
+[2025-07-01 20:44:06] INFO [app.matcher:40] Started resume-JD matching process.
+[2025-07-01 20:44:06] INFO [app.matcher:41] Total resumes: 1, Total JDs: 1
+[2025-07-01 20:44:07] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:44:08] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:44:08] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-07-01 20:44:08] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-07-01 20:44:08] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:44:16] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 20:44:16] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
+[2025-07-01 20:44:16] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-07-01 20:44:16] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-07-01 20:44:16] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:44:19] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 20:44:19] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
+[2025-07-01 20:44:19] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
+[2025-07-01 20:44:19] INFO [app.tools.jd_json_jobmatching:33] Resume JSON: {"Name": "Not mentioned", "Contact Information": {"Email": "Not mentioned", "Phone": "Not mentioned", "LinkedIn": "Not mentioned"}, "Skills": ["Artificial Intelligence", "Data Science", "Python", "Java", "C++", "Machine Learning", "Natural Language Processing", "Deep Learning", "Computer Vision", "Frontend Development", "Backend Development", "Multimodal Fusion", "Image Processing", "Clustering", "Feature Engineering"], "Experience": [{"Job Title": "AI Engineer Intern", "Company": "RentPrompt", "Duration": "Dec 2024 - Present", "Responsibilities": ["Developed an agent using LangChain for user queries", "Integrated decomposer RAG system for complex queries", "Built tools to extract and process information from diverse sources", "Engineered a modular AI agent framework"]}, {"Job Title": "ML Engineer Intern", "Company": "Curso.ai", "Duration": "Jun 2024 - May 2024", "Responsibilities": ["Developed a pipeline for audio replacement in Hindi videos", "Integrated LIPGAN for precise lip-sync f
+[2025-07-01 20:44:19] INFO [app.tools.jd_json_jobmatching:34] JD JSON: {"job_title": "Machine Learning Engineer", "required_skills": ["Python", "TensorFlow", "PyTorch", "scikit-learn", "NumPy", "pandas"], "preferred_skills": ["AWS", "GCP", "Azure"], "experience_required": "Not specified", "location": "Not specified", "job_type": "Not specified", "education_required": "Not specified", "responsibilities": ["Build and optimize machine learning models using Python, TensorFlow, PyTorch, or similar frameworks.", "Deploy models using cloud services (AWS, GCP, Azure).", "Process and analyze large datasets to derive actionable insights.", "Collaborate with product and engineering teams to integrate ML solutions into applications."]}
+[2025-07-01 20:44:20] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:44:20] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:44:21] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 20:44:21] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
+[2025-07-01 20:44:21] INFO [app.tools.jd_json_jobmatching:44] Output JSON: {"gpt_score": 60, "gpt_explanation": "The candidate has relevant skills in Python, Machine Learning, and Deep Learning, but lacks specific experience with TensorFlow, PyTorch, and cloud services like AWS, GCP, Azure. The candidate's internship experiences and projects demonstrate a strong foundation in AI and ML."}
+[2025-07-01 20:44:21] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:50:23] INFO [uvicorn.error:263] Shutting down
+[2025-07-01 20:50:23] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-01 20:50:23] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-01 20:50:23] INFO [uvicorn.error:93] Finished server process [92957]
+[2025-07-01 20:50:23] INFO [uvicorn.error:116] Stopping reloader process [91847]
+[2025-07-01 20:52:38] INFO [uvicorn.error:318] Will watch for changes in these directories: ['/home/shivam/Intern_Work/HiringAntAgent']
+[2025-07-01 20:52:38] INFO [uvicorn.error:524] Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[2025-07-01 20:52:38] INFO [uvicorn.error:80] Started reloader process [94863] using WatchFiles
+[2025-07-01 20:52:40] INFO [uvicorn.error:83] Started server process [94884]
+[2025-07-01 20:52:40] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-01 20:52:40] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-01 20:52:40] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:52:43] INFO [app.routes.frontend_route:16] Rendering home page.
+[2025-07-01 20:52:43] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:52:51] INFO [app.matcher:40] Started resume-JD matching process.
+[2025-07-01 20:52:51] INFO [app.matcher:41] Total resumes: 1, Total JDs: 1
+[2025-07-01 20:52:52] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:52:52] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:52:52] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-07-01 20:52:52] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-07-01 20:52:58] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 20:52:58] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
+[2025-07-01 20:52:58] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-07-01 20:52:58] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-07-01 20:52:59] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:52:59] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:53:01] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 20:53:01] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
+[2025-07-01 20:53:01] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
+[2025-07-01 20:53:01] INFO [app.tools.jd_json_jobmatching:33] Resume JSON: {"Name": "Not mentioned", "Contact Information": {"Email": "Not mentioned", "Phone": "Not mentioned", "LinkedIn": "Not mentioned"}, "Skills": {"Technical Skills": ["LangChain", "RAG system", "LLMs", "Java", "Python", "C++", ".csv", ".pptx", "WhisperX", "LIPGAN", "React", "Flask", "RoBERTa", "ResNet50", "OpenCV", "K-means", "CNN"], "Soft Skills": ["Communication", "Problem-solving", "Teamwork"]}, "Experience": [{"Job Title": "AI Engineer Intern", "Company": "RentPrompt", "Duration": "Dec 2024 - Present", "Responsibilities": ["Developed an agent using LangChain for multiple tool calls", "Integrated a decomposer RAG system", "Built versatile tools to extract and process information from diverse sources", "Engineered a modular AI agent framework"]}, {"Job Title": "ML Engineer Intern", "Company": "Curso.ai", "Duration": "Jun 2024 - May 2024", "Responsibilities": ["Developed a pipeline for replacing target words in Hindi video audio", "Integrated LIPGAN for precise lip-sync frames", "Execute
+[2025-07-01 20:53:01] INFO [app.tools.jd_json_jobmatching:34] JD JSON: {"job_title": "Machine Learning Engineer", "required_skills": ["Python", "TensorFlow", "PyTorch", "scikit-learn", "NumPy", "pandas"], "preferred_skills": ["AWS", "GCP", "Azure"], "experience_required": "Not specified", "location": "Not specified", "job_type": "Not specified", "education_required": "Not specified", "responsibilities": ["Build and optimize machine learning models using Python, TensorFlow, PyTorch, or similar frameworks.", "Deploy models using cloud services (AWS, GCP, Azure).", "Process and analyze large datasets to derive actionable insights.", "Collaborate with product and engineering teams to integrate ML solutions into applications."]}
+[2025-07-01 20:53:01] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:53:03] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 20:53:03] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
+[2025-07-01 20:53:03] INFO [app.tools.jd_json_jobmatching:44] Output JSON: {"gpt_score": 20, "gpt_explanation": "The candidate has some relevant technical skills like Python, but lacks experience with key tools like TensorFlow, PyTorch, scikit-learn, NumPy, and pandas. Additionally, the candidate does not have experience with cloud services like AWS, GCP, or Azure, which are preferred skills for the job."}
+[2025-07-01 20:53:03] INFO [app.matcher:90] Stored match: 22B0745-4.pdf ↔ ML_engineer.txt (Score: 20)
+[2025-07-01 20:53:03] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 20:56:29] INFO [uvicorn.error:263] Shutting down
+[2025-07-01 20:56:29] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-01 20:56:29] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-01 20:56:29] INFO [uvicorn.error:93] Finished server process [94884]
+[2025-07-01 20:56:29] INFO [uvicorn.error:116] Stopping reloader process [94863]
+[2025-07-01 21:13:07] INFO [uvicorn.error:318] Will watch for changes in these directories: ['/home/shivam/Intern_Work/HiringAntAgent']
+[2025-07-01 21:13:07] INFO [uvicorn.error:524] Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[2025-07-01 21:13:07] INFO [uvicorn.error:80] Started reloader process [99256] using WatchFiles
+[2025-07-01 21:13:08] INFO [uvicorn.error:83] Started server process [99261]
+[2025-07-01 21:13:08] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-01 21:13:08] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-01 21:13:09] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:13:09] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:13:12] INFO [app.routes.frontend_route:16] Rendering home page.
+[2025-07-01 21:13:12] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:13:53] INFO [uvicorn.error:263] Shutting down
+[2025-07-01 21:13:53] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-01 21:13:53] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-01 21:13:53] INFO [uvicorn.error:93] Finished server process [99261]
+[2025-07-01 21:13:53] INFO [uvicorn.error:116] Stopping reloader process [99256]
+[2025-07-01 21:24:45] INFO [uvicorn.error:318] Will watch for changes in these directories: ['/home/shivam/Intern_Work/HiringAntAgent']
+[2025-07-01 21:24:45] INFO [uvicorn.error:524] Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[2025-07-01 21:24:45] INFO [uvicorn.error:80] Started reloader process [2029] using WatchFiles
+[2025-07-01 21:24:46] INFO [uvicorn.error:83] Started server process [2056]
+[2025-07-01 21:24:46] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-01 21:24:46] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-01 21:24:46] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:24:50] INFO [app.routes.frontend_route:16] Rendering home page.
+[2025-07-01 21:24:51] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:24:51] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:25:18] INFO [app.routes.frontend_route:28] Rendering student form.
+[2025-07-01 21:25:18] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:25:44] INFO [app.routes.frontend_route:16] Rendering home page.
+[2025-07-01 21:25:45] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:25:45] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:25:47] INFO [app.routes.frontend_route:34] Rendering provider form.
+[2025-07-01 21:25:47] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:26:07] INFO [app.routes.upload_jd:45] JD uploaded: ML_engineer.txt, ID: 6864526fc9d144af4252efbc
+[2025-07-01 21:26:07] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:27:16] INFO [app.routes.upload_jd:45] JD uploaded: ML_engineer.txt, ID: 686452b4c9d144af4252efbf
+[2025-07-01 21:27:17] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:27:18] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:27:18] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:27:44] INFO [app.routes.frontend_route:16] Rendering home page.
+[2025-07-01 21:27:44] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:27:56] INFO [app.matcher:40] Started resume-JD matching process.
+[2025-07-01 21:27:56] INFO [app.matcher:41] Total resumes: 1, Total JDs: 1
+[2025-07-01 21:27:56] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:27:57] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-07-01 21:27:57] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-07-01 21:27:58] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:27:58] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:28:05] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 21:28:05] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
+[2025-07-01 21:28:05] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-07-01 21:28:05] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-07-01 21:28:05] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:28:07] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 21:28:07] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
+[2025-07-01 21:28:07] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
+[2025-07-01 21:28:07] INFO [app.tools.jd_json_jobmatching:33] Resume JSON: {"Name": "", "Contact Information": {"Email": "", "Phone": "", "LinkedIn": ""}, "Skills": "", "Experience": [{"Job Title": "Equity Research Intern", "Company": "Jefferies India Private Limited", "Duration": "May'21 - Jul'21", "Responsibilities": ["Supported the Pharma and Healthcare Research team in the preparation of a 110-page long report called 'India: Dawn of eHealth'", "Analyzed the financial statements, key financial ratios and annual reports of multiple health-tech firms in the country", "Composed fundamental analysis report on multinational Pharma firms, Sun Pharma and Dr. Reddy\u2019s Laboratory", "Attended conferences presided by CEOs of several healthcare firms, with key focus on changing customer behaviour, industry-wide digitization and growth in different sectors impacted due to COVID-19"]}, {"Job Title": "Team Lead-Marketing and Strategy", "Company": "Avacads EduSolutions Pvt.Ltd.", "Duration": "Apr'21 - Present", "Responsibilities": ["Successfully managed to raise a fun
+[2025-07-01 21:28:07] INFO [app.tools.jd_json_jobmatching:34] JD JSON: {"job_title": "Machine Learning Engineer", "required_skills": ["Python", "TensorFlow", "PyTorch", "scikit-learn", "NumPy", "pandas"], "preferred_skills": ["AWS", "GCP", "Azure"], "experience_required": "Not specified", "location": "Not specified", "job_type": "Not specified", "education_required": "Not specified", "responsibilities": ["Build and optimize machine learning models using Python, TensorFlow, PyTorch, or similar frameworks.", "Deploy models using cloud services (AWS, GCP, Azure).", "Process and analyze large datasets to derive actionable insights.", "Collaborate with product and engineering teams to integrate ML solutions into applications."]}
+[2025-07-01 21:28:07] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:28:09] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 21:28:09] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
+[2025-07-01 21:28:09] INFO [app.tools.jd_json_jobmatching:44] Output JSON: {"gpt_score": 30, "gpt_explanation": "The candidate has some relevant experience in data analysis and research, but lacks specific skills required for the Machine Learning Engineer role such as Python, TensorFlow, PyTorch, and cloud services. The candidate's educational background in Computer Science & Engineering is a positive aspect, but overall, they do not meet the majority of the required skills and experience for the job."}
+[2025-07-01 21:28:09] INFO [app.matcher:90] Stored match: Akshat_Mehta_AmericanExpress_pg2.pdf ↔ ML_engineer.txt (Score: 30)
+[2025-07-01 21:28:09] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 21:30:12] INFO [uvicorn.error:263] Shutting down
+[2025-07-01 21:30:12] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-01 21:30:12] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-01 21:30:12] INFO [uvicorn.error:93] Finished server process [2056]
+[2025-07-01 21:30:12] INFO [uvicorn.error:116] Stopping reloader process [2029]

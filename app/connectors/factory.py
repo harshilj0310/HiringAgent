@@ -16,9 +16,9 @@ def get_resume_connector():
         bucket = os.getenv("S3_BUCKET", "your-default-bucket")
         return S3ResumeConnector(bucket)
     elif source == "postgres":
-        return PostgresResumeConnector(...)
+        return PostgresResumeConnector()
     elif source == "mysql":
-        return MySQLResumeConnector(...)
+        return MySQLResumeConnector()
     elif source == "drive":
         return GoogleDriveResumeConnector(folder_id=os.getenv("GOOGLE_DRIVE_FOLDER_ID"))
     else:

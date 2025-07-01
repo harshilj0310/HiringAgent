@@ -4,7 +4,9 @@ from pymongo import MongoClient
 from typing import List
 import gridfs
 import os
+from dotenv import load_dotenv
 
+load_dotenv(override=True)
 from app.connectors.base import BaseResumeConnector
 
 class MongoResumeConnector(BaseResumeConnector):
@@ -51,3 +53,7 @@ class MongoResumeConnector(BaseResumeConnector):
         except Exception as e:
             print(f"⚠️ Failed to fetch resume by id: {e}")
             return None
+
+    @staticmethod    
+    def get_id(record: dict):
+        return str(record["_id"])

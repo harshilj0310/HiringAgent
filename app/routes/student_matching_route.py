@@ -295,7 +295,7 @@ async def get_available_jobs():
                 "jd_id": str(job["_id"]),
                 "title": job.get("job_title", job.get("filename", "Unknown Job")),
                 "filename": job.get("filename"),
-                "uploaded_at": job.get("uploaded_at"),
+                "uploaded_at": str(job.get("uploaded_at")),
                 "size_kb": round(job.get("size_bytes", 0) / 1024, 2) if job.get("size_bytes") else None
             }
             job_list.append(job_info)

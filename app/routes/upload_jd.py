@@ -33,7 +33,7 @@ async def upload_jd(jd: UploadFile = File(...)):
             "uploaded_at": datetime.utcnow(),
             "size_bytes": len(file_data),
             "extension": extension,
-            "file_id": str(file_id)
+            "file_id": file_id
         }
 
         result = jds_collection.insert_one(metadata)

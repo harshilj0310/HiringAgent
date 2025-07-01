@@ -89,6 +89,8 @@ async def apply_to_jobs(
                 # Get JD content
                 jd_content = None
                 if "file_id" in jd:
+                    if isinstance(file_id, str):
+                        file_id = ObjectId(file_id)
                     grid_out = fs.get(jd["file_id"])
                     jd_content = grid_out.read()
                 

@@ -439,3 +439,289 @@ smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepte
 [2025-06-30 23:15:33] INFO [app.routes.email_route:83] Emails sent successfully for 1 matches.
 [2025-06-30 23:15:39] INFO [app.routes.frontend_route:14] Rendering home page.
 [2025-06-30 23:49:15] INFO [app.routes.student_resume_upload:26] Rendering student resume upload page
+[2025-06-30 20:39:21] INFO [uvicorn.error:318] Will watch for changes in these directories: ['/home/shivam/Intern_Work/HiringAntAgent']
+[2025-06-30 20:39:21] INFO [uvicorn.error:524] Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[2025-06-30 20:39:21] INFO [uvicorn.error:80] Started reloader process [55686] using WatchFiles
+[2025-06-30 20:39:22] INFO [uvicorn.error:83] Started server process [55704]
+[2025-06-30 20:39:22] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-06-30 20:39:22] INFO [uvicorn.error:62] Application startup complete.
+[2025-06-30 20:39:22] INFO [watchfiles.main:308] 1 change detected
+[2025-06-30 20:39:35] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-06-30 20:39:35] INFO [watchfiles.main:308] 1 change detected
+[2025-06-30 20:39:47] INFO [app.routes.frontend_route:26] Rendering student form.
+[2025-06-30 20:39:48] INFO [watchfiles.main:308] 1 change detected
+[2025-06-30 20:39:48] INFO [watchfiles.main:308] 1 change detected
+[2025-06-30 20:39:51] INFO [app.routes.frontend_route:32] Rendering provider form.
+[2025-06-30 20:39:51] INFO [watchfiles.main:308] 1 change detected
+[2025-06-30 20:40:56] INFO [app.routes.job_application_route:26] Rendering job application page with 1 available positions
+[2025-06-30 20:40:56] INFO [watchfiles.main:308] 1 change detected
+[2025-06-30 20:44:39] ERROR [app.routes.job_application_route:121] Error processing match for JD 6862ecaa38ba7786893093d9: no file in gridfs collection Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'resume_jd_db'), 'fs.files') with _id '6862ecaa38ba7786893093d7'
+[2025-06-30 20:44:39] INFO [app.routes.job_application_route:127] Student Shivam Kumar applied to 0 jobs
+[2025-06-30 20:44:40] INFO [watchfiles.main:308] 1 change detected
+[2025-06-30 20:44:40] INFO [watchfiles.main:308] 1 change detected
+[2025-06-30 20:48:43] INFO [app.routes.job_application_route:26] Rendering job application page with 1 available positions
+[2025-06-30 20:48:43] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 04:58:43] INFO [uvicorn.error:318] Will watch for changes in these directories: ['/home/shivam/Intern_Work/HiringAntAgent']
+[2025-07-01 04:58:43] INFO [uvicorn.error:524] Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[2025-07-01 04:58:43] INFO [uvicorn.error:80] Started reloader process [19774] using WatchFiles
+[2025-07-01 04:58:44] INFO [uvicorn.error:83] Started server process [19789]
+[2025-07-01 04:58:44] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-01 04:58:44] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-01 04:58:45] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 04:58:45] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 04:58:49] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-07-01 04:58:49] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 04:59:53] INFO [app.routes.frontend_route:79] Rendering email form page.
+[2025-07-01 04:59:53] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:00:26] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-07-01 05:00:26] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:01:29] INFO [app.routes.job_application_route:26] Rendering job application page with 1 available positions
+[2025-07-01 05:01:30] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:01:30] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:02:37] ERROR [app.routes.job_application_route:121] Error processing match for JD 6862ecaa38ba7786893093d9: no file in gridfs collection Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'resume_jd_db'), 'fs.files') with _id '6862ecaa38ba7786893093d7'
+[2025-07-01 05:02:37] INFO [app.routes.job_application_route:127] Student Shivam Kumar applied to 0 jobs
+[2025-07-01 05:02:37] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:16:54] INFO [watchfiles.main:308] 2 changes detected
+[2025-07-01 05:16:55] INFO [watchfiles.main:308] 2 changes detected
+[2025-07-01 05:16:55] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:17:06] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:17:06] INFO [watchfiles.main:308] 3 changes detected
+[2025-07-01 05:17:08] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:17:08] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:17:10] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:17:10] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:17:12] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:17:12] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:17:14] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:17:14] INFO [uvicorn.error:263] Shutting down
+[2025-07-01 05:17:15] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-01 05:17:15] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-01 05:17:15] INFO [uvicorn.error:93] Finished server process [19789]
+[2025-07-01 05:17:15] INFO [uvicorn.error:116] Stopping reloader process [19774]
+[2025-07-01 05:37:09] INFO [uvicorn.error:318] Will watch for changes in these directories: ['/home/shivam/Intern_Work/HiringAntAgent']
+[2025-07-01 05:37:09] INFO [uvicorn.error:524] Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[2025-07-01 05:37:09] INFO [uvicorn.error:80] Started reloader process [28193] using WatchFiles
+[2025-07-01 05:37:10] INFO [uvicorn.error:83] Started server process [28214]
+[2025-07-01 05:37:10] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-01 05:37:10] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-01 05:37:10] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:37:14] INFO [uvicorn.error:263] Shutting down
+[2025-07-01 05:37:14] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-01 05:37:14] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-01 05:37:14] INFO [uvicorn.error:93] Finished server process [28214]
+[2025-07-01 05:37:14] INFO [uvicorn.error:116] Stopping reloader process [28193]
+[2025-07-01 05:37:39] INFO [uvicorn.error:318] Will watch for changes in these directories: ['/home/shivam/Intern_Work/HiringAntAgent']
+[2025-07-01 05:37:39] INFO [uvicorn.error:524] Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[2025-07-01 05:37:39] INFO [uvicorn.error:80] Started reloader process [28411] using WatchFiles
+[2025-07-01 05:37:40] INFO [uvicorn.error:83] Started server process [28425]
+[2025-07-01 05:37:40] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-01 05:37:40] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-01 05:37:40] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:37:42] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-07-01 05:37:43] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:37:43] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:38:11] INFO [app.routes.job_application_route:26] Rendering job application page with 0 available positions
+[2025-07-01 05:38:11] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:39:43] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-07-01 05:39:43] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:39:45] INFO [app.routes.frontend_route:32] Rendering provider form.
+[2025-07-01 05:39:45] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:39:59] INFO [app.routes.upload_jd:45] JD uploaded: AI_engineer.txt, ID: 686374af5a74ace2e9f58288
+[2025-07-01 05:40:00] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:40:00] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:40:03] INFO [app.routes.frontend_route:32] Rendering provider form.
+[2025-07-01 05:40:04] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:40:04] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:40:11] INFO [app.routes.upload_jd:45] JD uploaded: ML_engineer.txt, ID: 686374bb5a74ace2e9f5828b
+[2025-07-01 05:40:11] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:40:39] INFO [app.routes.job_application_route:26] Rendering job application page with 2 available positions
+[2025-07-01 05:40:40] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:40:40] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:41:39] ERROR [app.routes.job_application_route:121] Error processing match for JD 686374af5a74ace2e9f58288: no file in gridfs collection Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'resume_jd_db'), 'fs.files') with _id '686374af5a74ace2e9f58286'
+[2025-07-01 05:41:39] ERROR [app.routes.job_application_route:121] Error processing match for JD 686374bb5a74ace2e9f5828b: no file in gridfs collection Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'resume_jd_db'), 'fs.files') with _id '686374bb5a74ace2e9f58289'
+[2025-07-01 05:41:39] INFO [app.routes.job_application_route:127] Student Shivam Kumar applied to 0 jobs
+[2025-07-01 05:41:39] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:44:24] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:44:24] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/db.py'. Reloading...
+[2025-07-01 05:44:24] INFO [uvicorn.error:263] Shutting down
+[2025-07-01 05:44:24] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-01 05:44:24] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-01 05:44:24] INFO [uvicorn.error:93] Finished server process [28425]
+[2025-07-01 05:44:24] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:44:25] INFO [watchfiles.main:308] 2 changes detected
+[2025-07-01 05:44:25] INFO [uvicorn.error:83] Started server process [30124]
+[2025-07-01 05:44:25] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-01 05:44:25] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-01 05:44:25] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:45:11] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:45:11] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/db.py'. Reloading...
+[2025-07-01 05:45:11] INFO [uvicorn.error:263] Shutting down
+[2025-07-01 05:45:11] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-01 05:45:11] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-01 05:45:11] INFO [uvicorn.error:93] Finished server process [30124]
+[2025-07-01 05:45:11] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 05:45:11] INFO [watchfiles.main:308] 2 changes detected
+[2025-07-01 05:45:12] INFO [uvicorn.error:83] Started server process [30338]
+[2025-07-01 05:45:12] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-01 05:45:12] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-01 05:45:12] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:07:57] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:07:57] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/routes/upload_jd.py'. Reloading...
+[2025-07-01 06:07:57] INFO [uvicorn.error:263] Shutting down
+[2025-07-01 06:07:57] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-01 06:07:57] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-01 06:07:57] INFO [uvicorn.error:93] Finished server process [30338]
+[2025-07-01 06:07:57] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:07:58] INFO [watchfiles.main:308] 2 changes detected
+[2025-07-01 06:07:58] INFO [uvicorn.error:83] Started server process [34786]
+[2025-07-01 06:07:58] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-01 06:07:58] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-01 06:07:58] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:08:38] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:08:38] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/routes/job_application_route.py'. Reloading...
+[2025-07-01 06:08:38] INFO [uvicorn.error:263] Shutting down
+[2025-07-01 06:08:38] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-01 06:08:38] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-01 06:08:38] INFO [uvicorn.error:93] Finished server process [34786]
+[2025-07-01 06:08:39] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:08:39] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:08:39] INFO [uvicorn.error:83] Started server process [34973]
+[2025-07-01 06:08:39] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-01 06:08:39] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-01 06:08:39] INFO [watchfiles.main:308] 2 changes detected
+[2025-07-01 06:09:15] ERROR [app.routes.job_application_route:123] Error processing match for JD 686374af5a74ace2e9f58288: no file in gridfs collection Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'resume_jd_db'), 'fs.files') with _id '686374af5a74ace2e9f58286'
+[2025-07-01 06:09:15] ERROR [app.routes.job_application_route:123] Error processing match for JD 686374bb5a74ace2e9f5828b: no file in gridfs collection Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'resume_jd_db'), 'fs.files') with _id '686374bb5a74ace2e9f58289'
+[2025-07-01 06:09:15] INFO [app.routes.job_application_route:129] Student Shivam Kumar applied to 0 jobs
+[2025-07-01 06:09:15] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:09:27] INFO [app.routes.job_application_route:26] Rendering job application page with 2 available positions
+[2025-07-01 06:09:27] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:09:50] ERROR [app.routes.job_application_route:123] Error processing match for JD 686374af5a74ace2e9f58288: no file in gridfs collection Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'resume_jd_db'), 'fs.files') with _id '686374af5a74ace2e9f58286'
+[2025-07-01 06:09:50] ERROR [app.routes.job_application_route:123] Error processing match for JD 686374bb5a74ace2e9f5828b: no file in gridfs collection Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'resume_jd_db'), 'fs.files') with _id '686374bb5a74ace2e9f58289'
+[2025-07-01 06:09:50] INFO [app.routes.job_application_route:129] Student Shivam Kumar applied to 0 jobs
+[2025-07-01 06:09:50] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:10:33] INFO [uvicorn.error:263] Shutting down
+[2025-07-01 06:10:33] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-01 06:10:33] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-01 06:10:33] INFO [uvicorn.error:93] Finished server process [34973]
+[2025-07-01 06:10:33] INFO [uvicorn.error:116] Stopping reloader process [28411]
+[2025-07-01 06:11:47] INFO [uvicorn.error:318] Will watch for changes in these directories: ['/home/shivam/Intern_Work/HiringAntAgent']
+[2025-07-01 06:11:47] INFO [uvicorn.error:524] Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[2025-07-01 06:11:47] INFO [uvicorn.error:80] Started reloader process [35820] using WatchFiles
+[2025-07-01 06:11:48] INFO [uvicorn.error:83] Started server process [35831]
+[2025-07-01 06:11:48] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-01 06:11:48] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-01 06:11:48] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:11:56] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-07-01 06:11:57] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:11:57] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:12:11] INFO [app.routes.job_application_route:26] Rendering job application page with 0 available positions
+[2025-07-01 06:12:12] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:12:12] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:12:21] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-07-01 06:12:21] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:12:23] INFO [app.routes.frontend_route:32] Rendering provider form.
+[2025-07-01 06:12:24] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:12:24] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:12:38] INFO [app.routes.upload_jd:45] JD uploaded: AI_engineer.txt, ID: 68637c56d4bfe866b728f434
+[2025-07-01 06:12:38] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:13:12] INFO [app.routes.job_application_route:26] Rendering job application page with 1 available positions
+[2025-07-01 06:13:12] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:13:40] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-07-01 06:13:40] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-07-01 06:13:40] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:13:46] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 06:13:46] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
+[2025-07-01 06:13:46] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-07-01 06:13:46] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-07-01 06:13:46] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:13:51] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 06:13:51] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
+[2025-07-01 06:13:51] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
+[2025-07-01 06:13:51] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:13:55] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 06:13:55] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
+[2025-07-01 06:13:55] INFO [app.routes.job_application_route:129] Student Shivam Kumar applied to 1 jobs
+[2025-07-01 06:13:55] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:16:52] ERROR [app.routes.student_matching_route:310] ❌ Error fetching available jobs: Object of type datetime is not JSON serializable
+Traceback (most recent call last):
+  File "/home/shivam/Intern_Work/HiringAntAgent/app/routes/student_matching_route.py", line 303, in get_available_jobs
+    return JSONResponse(content={
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shivam/Intern_Work/HiringAntAgent/venv/lib/python3.12/site-packages/starlette/responses.py", line 182, in __init__
+    super().__init__(content, status_code, headers, media_type, background)
+  File "/home/shivam/Intern_Work/HiringAntAgent/venv/lib/python3.12/site-packages/starlette/responses.py", line 45, in __init__
+    self.body = self.render(content)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/shivam/Intern_Work/HiringAntAgent/venv/lib/python3.12/site-packages/starlette/responses.py", line 185, in render
+    return json.dumps(
+           ^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type datetime is not JSON serializable
+[2025-07-01 06:16:53] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:18:39] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:18:39] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/routes/student_matching_route.py'. Reloading...
+[2025-07-01 06:18:39] INFO [uvicorn.error:263] Shutting down
+[2025-07-01 06:18:40] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-01 06:18:40] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-01 06:18:40] INFO [uvicorn.error:93] Finished server process [35831]
+[2025-07-01 06:18:40] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:18:41] INFO [uvicorn.error:83] Started server process [37591]
+[2025-07-01 06:18:41] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-01 06:18:41] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-01 06:18:41] INFO [watchfiles.main:308] 2 changes detected
+[2025-07-01 06:18:41] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:27:02] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:27:02] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/routes/student_matching_route.py'. Reloading...
+[2025-07-01 06:27:02] INFO [uvicorn.error:263] Shutting down
+[2025-07-01 06:27:02] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-01 06:27:02] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-01 06:27:02] INFO [uvicorn.error:93] Finished server process [37591]
+[2025-07-01 06:27:02] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:27:04] INFO [watchfiles.main:308] 2 changes detected
+[2025-07-01 06:27:04] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:31:35] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:31:35] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/routes/student_matching_route.py'. Reloading...
+[2025-07-01 06:31:35] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:31:36] INFO [uvicorn.error:83] Started server process [40183]
+[2025-07-01 06:31:36] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-01 06:31:36] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-01 06:31:36] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-07-01 06:31:36] INFO [app.routes.frontend_route:103] Rendering student analysis portal page.
+[2025-07-01 06:31:36] INFO [watchfiles.main:308] 3 changes detected
+[2025-07-01 06:31:56] INFO [app.routes.frontend_route:14] Rendering home page.
+[2025-07-01 06:31:56] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:32:06] INFO [app.routes.frontend_route:103] Rendering student analysis portal page.
+[2025-07-01 06:32:07] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:32:07] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:33:46] INFO [app.routes.student_matching_route:164] Student shivamkumar878758@gmail.com comparing resume against job 68637c56d4bfe866b728f434
+[2025-07-01 06:33:46] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-07-01 06:33:46] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-07-01 06:33:46] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:33:54] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 06:33:54] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
+[2025-07-01 06:33:54] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-07-01 06:33:54] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-07-01 06:33:54] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:34:02] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 06:34:02] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
+[2025-07-01 06:34:02] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
+[2025-07-01 06:34:02] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:34:05] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-01 06:34:05] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
+[2025-07-01 06:34:05] INFO [app.routes.student_matching_route:267] 🎯 Student shivamkumar878758@gmail.com specific job analysis complete: 20% for AI_engineer.txt
+[2025-07-01 06:34:05] INFO [watchfiles.main:308] 1 change detected
+[2025-07-01 06:35:16] INFO [uvicorn.error:263] Shutting down
+[2025-07-01 06:35:16] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-01 06:35:16] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-01 06:35:16] INFO [uvicorn.error:93] Finished server process [40183]
+[2025-07-01 06:35:16] INFO [uvicorn.error:116] Stopping reloader process [35820]

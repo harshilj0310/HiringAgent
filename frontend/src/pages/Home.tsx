@@ -36,12 +36,18 @@ export default function Home() {
         <div className="relative z-10 px-6 py-20">
           <div className="max-w-6xl mx-auto text-center">
             {/* Logo/Brand */}
-            <div className="mb-8">
-              <h1 className="text-5xl md:text-7xl font-bold mb-4 gradient-text">
-                HiringAnt
+            <div className="mb-8 flex flex-col items-center justify-center">
+              <img
+                src="/logos/hiringant_full_Purple.png"
+                alt="hiring ant logo"
+                className="h-20 md:h-28 mb-4 drop-shadow-lg"
+                style={{ objectFit: 'contain' }}
+              />
+              <h1 className="text-5xl md:text-7xl font-bold mb-2 gradient-text" style={{ display: 'none' }}>
+                hiring ant
               </h1>
               <p className="text-xl md:text-2xl text-gray-400 font-light">
-                Intelligent Resume Shortlisting Platform
+                Intelligent Hiring Platform
               </p>
             </div>
 
@@ -106,7 +112,7 @@ export default function Home() {
 
             {/* Features Section */}
             <div className="mb-16">
-              <h2 className="text-3xl font-bold text-white mb-12">Why Choose HiringAnt?</h2>
+              <h2 className="text-3xl font-bold text-white mb-12">Why Choose hiring ant?</h2>
               <div className="grid md:grid-cols-3 gap-8">
                 {features.map((feature, index) => (
                   <div key={index} className="glass-effect rounded-xl p-6 text-center glow-hover">
@@ -148,7 +154,7 @@ export default function Home() {
         <footer className="relative z-10 border-t border-white/10 py-8">
           <div className="max-w-6xl mx-auto px-6 text-center">
             <p className="text-gray-500 text-sm">
-              Made with ❤️ by Avanish | © 2024 HiringAnt. All rights reserved.
+              Made with ❤️ by Avanish | © 2024 hiring ant. All rights reserved.
             </p>
           </div>
         </footer>

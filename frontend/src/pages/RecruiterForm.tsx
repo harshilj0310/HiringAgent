@@ -4,6 +4,7 @@ import { Label } from "@/components/ui/label";
 import { useNavigate } from "react-router-dom";
 import { Upload, FileText, Building2, ArrowLeft, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 import { apiRequest, API_ENDPOINTS } from "@/lib/api";
+import { Input } from "@/components/ui/input";
 
 export default function RecruiterForm() {
   const navigate = useNavigate();
@@ -11,6 +12,14 @@ export default function RecruiterForm() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [dragActive, setDragActive] = useState(false);
+  const [meta, setMeta] = useState({
+    title: "",
+    company: "",
+    location: "",
+    job_type: "Full-time",
+    experience_level: "Entry",
+    salary_range: "",
+  });
 
   const handleDrag = (e: React.DragEvent) => {
     e.preventDefault();
@@ -47,11 +56,16 @@ export default function RecruiterForm() {
     }
   };
 
+  const handleMetaChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setMeta(prev => ({ ...prev, [name]: value }));
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!jdFile) {
-      setMessage("Please select a job description file.");
+    if (!jdFile || !meta.title.trim() || !meta.company.trim()) {
+      setMessage("Please select a job description file and fill all required fields.");
       return;
     }
 
@@ -61,6 +75,12 @@ export default function RecruiterForm() {
     try {
       const formData = new FormData();
       formData.append('jd', jdFile);
+      formData.append('title', meta.title);
+      formData.append('company', meta.company);
+      formData.append('location', meta.location);
+      formData.append('job_type', meta.job_type);
+      formData.append('experience_level', meta.experience_level);
+      formData.append('salary_range', meta.salary_range);
 
       await apiRequest(API_ENDPOINTS.UPLOAD_JD, {
         method: 'POST',
@@ -131,6 +151,87 @@ export default function RecruiterForm() {
               {/* Form Section */}
               <div className="lg:col-span-2">
                 <form onSubmit={handleSubmit} className="space-y-8">
+                  {/* Meta Data Fields */}
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-semibold text-white flex items-center">
+                      <Building2 className="mr-2 h-5 w-5 text-blue-400" />
+                      Job Information
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-gray-300">Job Title *</Label>
+                        <Input
+                          name="title"
+                          value={meta.title}
+                          onChange={handleMetaChange}
+                          placeholder="e.g., Senior Software Engineer"
+                          required
+                          className="bg-gray-800/50 border-gray-600 text-white placeholder-gray-500 focus:border-blue-500"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-gray-300">Company Name *</Label>
+                        <Input
+                          name="company"
+                          value={meta.company}
+                          onChange={handleMetaChange}
+                          placeholder="e.g., Tech Corp"
+                          required
+                          className="bg-gray-800/50 border-gray-600 text-white placeholder-gray-500 focus:border-blue-500"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div>
+                        <Label className="text-gray-300">Location</Label>
+                        <Input
+                          name="location"
+                          value={meta.location}
+                          onChange={handleMetaChange}
+                          placeholder="e.g., Remote, New York"
+                          className="bg-gray-800/50 border-gray-600 text-white placeholder-gray-500 focus:border-blue-500"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-gray-300">Job Type</Label>
+                        <select
+                          name="job_type"
+                          value={meta.job_type}
+                          onChange={handleMetaChange}
+                          className="w-full bg-gray-800/50 border border-gray-600 text-white rounded-md px-3 py-2 focus:border-blue-500 focus:outline-none"
+                        >
+                          <option value="Full-time">Full-time</option>
+                          <option value="Part-time">Part-time</option>
+                          <option value="Contract">Contract</option>
+                          <option value="Internship">Internship</option>
+                        </select>
+                      </div>
+                      <div>
+                        <Label className="text-gray-300">Experience Level</Label>
+                        <select
+                          name="experience_level"
+                          value={meta.experience_level}
+                          onChange={handleMetaChange}
+                          className="w-full bg-gray-800/50 border border-gray-600 text-white rounded-md px-3 py-2 focus:border-blue-500 focus:outline-none"
+                        >
+                          <option value="Entry">Entry Level</option>
+                          <option value="Mid">Mid Level</option>
+                          <option value="Senior">Senior Level</option>
+                          <option value="Lead">Lead</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div>
+                      <Label className="text-gray-300">Salary Range</Label>
+                      <Input
+                        name="salary_range"
+                        value={meta.salary_range}
+                        onChange={handleMetaChange}
+                        placeholder="e.g., $80,000 - $120,000"
+                        className="bg-gray-800/50 border-gray-600 text-white placeholder-gray-500 focus:border-blue-500"
+                      />
+                    </div>
+                  </div>
                   {/* Job Description Upload */}
                   <div className="space-y-2">
                     <Label className="text-gray-300 flex items-center">
@@ -185,7 +286,7 @@ export default function RecruiterForm() {
                   <div className="pt-6">
                     <Button
                       type="submit"
-                      disabled={loading || !jdFile}
+                      disabled={loading || !jdFile || !meta.title.trim() || !meta.company.trim()}
                       className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white py-4 text-lg font-semibold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {loading ? (

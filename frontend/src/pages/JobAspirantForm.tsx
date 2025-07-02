@@ -1,13 +1,29 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useNavigate } from "react-router-dom";
-import { Upload, FileText, User, GraduationCap, ArrowLeft, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
+import { useNavigate, useParams } from "react-router-dom";
+import { Upload, FileText, User, GraduationCap, ArrowLeft, CheckCircle, AlertCircle, Loader2, Building2, MapPin, Clock, DollarSign } from "lucide-react";
 import { apiRequest, API_ENDPOINTS } from "@/lib/api";
+
+interface JDDetails {
+  _id: string;
+  title: string;
+  company: string;
+  location: string;
+  job_type: string;
+  experience_level: string;
+  salary_range: string;
+  content: string;
+  filename: string;
+  uploaded_at: string;
+}
 
 export default function JobAspirantForm() {
   const navigate = useNavigate();
+  const { jd_id } = useParams<{ jd_id: string }>();
+  const [jdDetails, setJdDetails] = useState<JDDetails | null>(null);
+  const [loadingJD, setLoadingJD] = useState(false);
   const [formData, setFormData] = useState({
     job_description_title: "",
     email: "",
@@ -21,6 +37,32 @@ export default function JobAspirantForm() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [dragActive, setDragActive] = useState(false);
+
+  // Load JD details if jd_id is provided
+  useEffect(() => {
+    if (jd_id) {
+      loadJDDetails();
+    }
+  }, [jd_id]);
+
+  const loadJDDetails = async () => {
+    setLoadingJD(true);
+    try {
+      const response = await apiRequest(`/api/jd/${jd_id}`);
+      setJdDetails(response.jd);
+      
+      // Pre-fill the job title
+      setFormData(prev => ({
+        ...prev,
+        job_description_title: response.jd.title || ""
+      }));
+    } catch (error) {
+      console.error('Failed to load JD details:', error);
+      setMessage("Failed to load job details. Please try again.");
+    } finally {
+      setLoadingJD(false);
+    }
+  };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -82,6 +124,11 @@ export default function JobAspirantForm() {
       
       // Append resume file
       submitFormData.append('resume', resume);
+      
+      // Append JD ID for specific job application if available
+      if (jd_id) {
+        submitFormData.append('jd_id', jd_id);
+      }
 
       await apiRequest(API_ENDPOINTS.UPLOAD_RESUME, {
         method: "POST",
@@ -140,8 +187,12 @@ export default function JobAspirantForm() {
             </div>
             
             <div className="mt-6 text-center">
-              <h2 className="text-3xl font-bold text-white mb-2">Upload Resume</h2>
-              <p className="text-gray-400">Find the perfect opportunities with AI-powered matching</p>
+              <h2 className="text-3xl font-bold text-white mb-2">
+                {jdDetails ? `Apply for ${jdDetails.title}` : "Upload Resume"}
+              </h2>
+              <p className="text-gray-400">
+                {jdDetails ? "Submit your resume to apply for this position" : "Find the perfect opportunities with AI-powered matching"}
+              </p>
             </div>
           </div>
 
@@ -313,24 +364,81 @@ export default function JobAspirantForm() {
                 )}
               </div>
 
-              {/* Tips Section */}
-              <div className="lg:col-span-1">
-                <div className="sticky top-8">
-                  <div className="p-6 bg-gray-800/30 rounded-xl border border-gray-700">
-                    <h3 className="text-white font-semibold mb-3 flex items-center">
-                      <CheckCircle className="mr-2 h-5 w-5 text-green-400" />
-                      Tips for better matching
-                    </h3>
-                    <ul className="text-gray-400 text-sm space-y-2">
-                      <li>• Include specific skills and technologies in your resume</li>
-                      <li>• Mention relevant experience and projects</li>
-                      <li>• Add educational qualifications clearly</li>
-                      <li>• Specify location preferences accurately</li>
-                      <li>• Include certifications and achievements</li>
-                    </ul>
+              {/* Job Description Section - Show when JD is available */}
+              {jdDetails && (
+                <div className="lg:col-span-1">
+                  <div className="sticky top-8">
+                    <div className="glass-effect rounded-xl p-6 border border-white/10">
+                      <h3 className="text-white font-semibold mb-4 flex items-center">
+                        <FileText className="mr-2 h-5 w-5 text-blue-400" />
+                        Job Details
+                      </h3>
+                      
+                      {/* Job Header */}
+                      <div className="mb-6 p-4 bg-blue-500/10 rounded-lg border border-blue-500/20">
+                        <h4 className="text-white font-bold text-lg mb-2">{jdDetails.title}</h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex items-center text-gray-300">
+                            <Building2 className="h-4 w-4 mr-2 text-blue-400" />
+                            {jdDetails.company}
+                          </div>
+                          {jdDetails.location && (
+                            <div className="flex items-center text-gray-300">
+                              <MapPin className="h-4 w-4 mr-2 text-green-400" />
+                              {jdDetails.location}
+                            </div>
+                          )}
+                          <div className="flex items-center text-gray-300">
+                            <Clock className="h-4 w-4 mr-2 text-yellow-400" />
+                            {jdDetails.job_type} • {jdDetails.experience_level} Level
+                          </div>
+                          {jdDetails.salary_range && (
+                            <div className="flex items-center text-gray-300">
+                              <DollarSign className="h-4 w-4 mr-2 text-green-400" />
+                              {jdDetails.salary_range}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Application Tips */}
+                      <div className="mt-6 pt-6 border-t border-gray-700">
+                        <h5 className="text-white font-medium mb-3 flex items-center">
+                          <CheckCircle className="mr-2 h-4 w-4 text-green-400" />
+                          Application Tips
+                        </h5>
+                        <ul className="text-gray-400 text-sm space-y-2">
+                          <li>• Ensure your resume matches the job requirements</li>
+                          <li>• Highlight relevant experience and skills</li>
+                          <li>• Include specific achievements and projects</li>
+                          <li>• Double-check your contact information</li>
+                        </ul>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
+
+              {/* Tips Section - Show when no JD is available */}
+              {!jdDetails && (
+                <div className="lg:col-span-1">
+                  <div className="sticky top-8">
+                    <div className="p-6 bg-gray-800/30 rounded-xl border border-gray-700">
+                      <h3 className="text-white font-semibold mb-3 flex items-center">
+                        <CheckCircle className="mr-2 h-5 w-5 text-green-400" />
+                        Tips for better matching
+                      </h3>
+                      <ul className="text-gray-400 text-sm space-y-2">
+                        <li>• Include specific skills and technologies in your resume</li>
+                        <li>• Mention relevant experience and projects</li>
+                        <li>• Add educational qualifications clearly</li>
+                        <li>• Specify location preferences accurately</li>
+                        <li>• Include certifications and achievements</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>

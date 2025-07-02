@@ -15,6 +15,9 @@ import {
   X
 } from "lucide-react";
 import { apiRequest, API_ENDPOINTS } from "@/lib/api";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 interface Match {
   _id: string;
@@ -30,6 +33,8 @@ interface TimeSlot {
   time: string;
 }
 
+const SCORE_THRESHOLD = 70;
+
 export default function RecruiterScheduleInterviews() {
   const navigate = useNavigate();
   const [fromEmail, setFromEmail] = useState("");
@@ -39,6 +44,7 @@ export default function RecruiterScheduleInterviews() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [matches, setMatches] = useState<Match[]>([]);
+  const [selectedMatches, setSelectedMatches] = useState<string[]>([]);
   
   // Load candidates who received emails
   useEffect(() => {
@@ -48,7 +54,13 @@ export default function RecruiterScheduleInterviews() {
   const loadSentEmailMatches = async () => {
     try {
       const data = await apiRequest(API_ENDPOINTS.GET_SENT_EMAIL_MATCHES);
-      setMatches(data.matches || []);
+      // Filter out candidates with score < 70 (or 0.7 if score is 0-1)
+      const filtered = (data.matches || []).filter((m: Match) => {
+        const scorePercent = m.score > 1 ? m.score : m.score * 100;
+        return scorePercent >= SCORE_THRESHOLD;
+      });
+      setMatches(filtered);
+      setSelectedMatches(filtered.map((m: Match) => m._id)); // Select all by default
     } catch (error) {
       console.error('Failed to load sent email matches:', error);
       // Keep mock data if API fails
@@ -62,6 +74,7 @@ export default function RecruiterScheduleInterviews() {
           email_status: "Sent"
         }
       ]);
+      setSelectedMatches(["match1"]);
     }
   };
 
@@ -104,43 +117,44 @@ export default function RecruiterScheduleInterviews() {
     return score > 1 ? Math.round(score) : Math.round(score * 100);
   };
 
+  const handleSelectMatch = (id: string) => {
+    setSelectedMatches((prev) =>
+      prev.includes(id) ? prev.filter((mid) => mid !== id) : [...prev, id]
+    );
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
     const validSlots = timeSlots.filter(slot => slot.date && slot.time);
-    
     if (!fromEmail || validSlots.length === 0) {
       setMessage("Please provide your email and at least one time slot.");
       return;
     }
-
+    if (selectedMatches.length === 0) {
+      setMessage("Please select at least one candidate to send interview slots.");
+      return;
+    }
     setLoading(true);
     setMessage("");
-
     try {
       const formData = new FormData();
       formData.append('from_email', fromEmail);
-      
-      // Format slots for backend - send for each match
-      matches.forEach((match) => {
+      // Only send for selected matches
+      matches.filter(m => selectedMatches.includes(m._id)).forEach((match) => {
         validSlots.forEach((slot) => {
           const datetime = `${slot.date}T${slot.time}`;
           formData.append(`slots_${match._id}`, datetime);
         });
         formData.append(`match_${match._id}`, match._id);
       });
-
       await apiRequest(API_ENDPOINTS.SCHEDULE_INTERVIEWS, {
         method: "POST",
         body: formData,
       });
-
-      setMessage(`Interview slots sent successfully to ${matches.length} candidates!`);
-      
+      setMessage(`Interview slots sent successfully to ${selectedMatches.length} candidates!`);
       setTimeout(() => {
         navigate("/recruiter-dashboard");
       }, 3000);
-      
     } catch (error: any) {
       setMessage(error.message || "Error scheduling interviews. Please try again.");
     } finally {
@@ -289,30 +303,50 @@ export default function RecruiterScheduleInterviews() {
               </h2>
               
               <div className="space-y-4">
+                <div className="flex items-center space-x-2 mb-2">
+                  <Checkbox
+                    id="select-all"
+                    checked={selectedMatches.length === matches.length && matches.length > 0}
+                    onCheckedChange={(checked) => {
+                      if (checked) {
+                        setSelectedMatches(matches.map(m => m._id));
+                      } else {
+                        setSelectedMatches([]);
+                      }
+                    }}
+                  />
+                  <Label htmlFor="select-all" className="text-gray-400 text-sm">
+                    Select All ({matches.length} candidates)
+                  </Label>
+                </div>
                 {matches.map((match) => (
                   <div key={match._id} className="bg-gray-800/30 rounded-lg p-4 border border-gray-700">
-                    <div className="flex items-center justify-between mb-3">
-                      <h3 className="text-lg font-semibold text-white">{match.candidate_name}</h3>
-                      <span className={`px-3 py-1 rounded-full text-sm font-medium border ${getScoreBg(match.score)} ${getScoreColor(match.score)}`}>
-                        {Math.round(match.score * 100)}% Match
-                      </span>
-                    </div>
-                    
-                    <div className="grid grid-cols-1 gap-2 text-sm">
-                      <div>
-                        <span className="text-gray-400">Email:</span>
-                        <span className="text-white ml-2">{match.email}</span>
-                      </div>
-                      <div>
-                        <span className="text-gray-400">Resume:</span>
-                        <span className="text-white ml-2">{match.resume_filename}</span>
-                      </div>
-                      <div className="flex items-center">
-                        <span className="text-gray-400">Email Status:</span>
-                        <span className="text-green-400 ml-2 flex items-center">
-                          <CheckCircle className="h-4 w-4 mr-1" />
-                          {match.email_status}
-                        </span>
+                    <div className="flex items-start space-x-4">
+                      <Checkbox
+                        checked={selectedMatches.includes(match._id)}
+                        onCheckedChange={() => handleSelectMatch(match._id)}
+                        className="mt-1"
+                      />
+                      <div className="flex-1">
+                        <div className="flex items-center justify-between mb-2">
+                          <h3 className="text-lg font-semibold text-white">{match.candidate_name}</h3>
+                          <span className={`px-3 py-1 rounded-full text-sm font-medium border ${getScoreBg(match.score)} ${getScoreColor(match.score)}`}>
+                            {Math.round((match.score > 1 ? match.score : match.score * 100))}% Match
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm mb-3">
+                          <div>
+                            <span className="text-gray-400">Email:</span>
+                            <p className="text-white">{match.email}</p>
+                          </div>
+                          <div>
+                            <span className="text-gray-400">Resume:</span>
+                            <p className="text-white">{match.resume_filename}</p>
+                          </div>
+                        </div>
+                        <div className="bg-gray-700/30 rounded-lg p-3">
+                          <p className="text-gray-300 text-sm">{match.email_status === 'Sent' ? 'Interview email already sent.' : 'Ready to send interview email.'}</p>
+                        </div>
                       </div>
                     </div>
                   </div>

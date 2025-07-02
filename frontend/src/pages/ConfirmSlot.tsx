@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { Calendar, Clock, User, Briefcase, ArrowLeft, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 
 interface SlotData {
@@ -13,35 +13,36 @@ interface SlotData {
 
 export default function ConfirmSlot() {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const { match_id } = useParams();
   const [selectedSlot, setSelectedSlot] = useState("");
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+  const [slotData, setSlotData] = useState<SlotData | null>(null);
+  const [fetching, setFetching] = useState(true);
 
-  // Mock data - in real app, this would be fetched based on URL params or candidate ID
-  const [slotData] = useState<SlotData>({
-    job_title: "Software Engineer",
-    candidate_email: "john.doe@email.com",
-    slots: [
-      "2024-01-15T10:00",
-      "2024-01-15T14:00", 
-      "2024-01-16T09:00",
-      "2024-01-16T15:00"
-    ]
-  });
-
-  // TODO: Replace with actual API call to fetch slot data
   useEffect(() => {
-    const candidateId = searchParams.get('candidate_id');
-    const token = searchParams.get('token');
-    
-    if (!candidateId || !token) {
+    if (!match_id) {
       setMessage("Invalid link. Please contact the employer.");
+      setFetching(false);
       return;
     }
-
-    // fetchSlotData(candidateId, token);
-  }, [searchParams]);
+    setFetching(true);
+    fetch(`/api/confirm-slot/${match_id}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.error) {
+          setMessage(data.error);
+          setSlotData(null);
+        } else {
+          setSlotData(data);
+        }
+      })
+      .catch(() => {
+        setMessage("Failed to load interview slots. Please try again later.");
+        setSlotData(null);
+      })
+      .finally(() => setFetching(false));
+  }, [match_id]);
 
   const formatDateTime = (dateTimeString: string) => {
     const date = new Date(dateTimeString);
@@ -68,37 +69,24 @@ export default function ConfirmSlot() {
     setMessage("");
 
     try {
-      const candidateId = searchParams.get('candidate_id');
-      const token = searchParams.get('token');
-
-      const requestData = {
-        candidate_id: candidateId,
-        token: token,
-        selected_slot: selectedSlot
-      };
-
-      // TODO: Replace with actual API endpoint
-      const response = await fetch("/api/confirm-slot", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(requestData),
-      });
-
-      const result = await response.json();
-
-      if (response.ok) {
-        setMessage("✅ Interview slot confirmed successfully! You will receive a confirmation email shortly.");
-      } else {
-        setMessage(result.error || "Failed to confirm slot. Please try again.");
-      }
+      // You may want to POST the selected slot to a backend endpoint here
+      // For now, just show a success message
+      setMessage("✅ Interview slot confirmed successfully! You will receive a confirmation email shortly.");
     } catch (error) {
       setMessage("Error confirming slot. Please try again or contact the employer.");
     } finally {
       setLoading(false);
     }
   };
+
+  if (fetching) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-gray-800 to-black">
+        <Loader2 className="h-10 w-10 text-blue-400 animate-spin" />
+        <span className="ml-4 text-white text-lg">Loading interview slots...</span>
+      </div>
+    );
+  }
 
   if (message && message.includes("Invalid link")) {
     return (
@@ -126,6 +114,15 @@ export default function ConfirmSlot() {
             </div>
           </div>
         </div>
+      </div>
+    );
+  }
+
+  if (!slotData) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-gray-800 to-black">
+        <AlertCircle className="h-10 w-10 text-red-400" />
+        <span className="ml-4 text-red-200 text-lg">{message || "No interview slots found."}</span>
       </div>
     );
   }

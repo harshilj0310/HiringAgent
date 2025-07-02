@@ -53,6 +53,13 @@ export default function RecruiterDashboard() {
   const [matchingStatus, setMatchingStatus] = useState<'idle' | 'processing' | 'completed'>('idle');
   const [message, setMessage] = useState("");
 
+  // Only show matches with score > 70 (or 0.7 if 0-1)
+  const SCORE_THRESHOLD = 70;
+  const filteredMatches = matches.filter((m) => {
+    const scorePercent = m.score > 1 ? m.score : m.score * 100;
+    return scorePercent > SCORE_THRESHOLD;
+  });
+
   // Load data from APIs
   useEffect(() => {
     loadResumes();
@@ -94,8 +101,12 @@ export default function RecruiterDashboard() {
       
       // Reload matches after successful matching
       await loadMatches();
-    } catch (error: any) {
-      setMessage(error.message || "Failed to trigger matching. Please try again.");
+    } catch (error: unknown) {
+      if (typeof error === 'object' && error && 'message' in error) {
+        setMessage((error as { message?: string }).message || "Failed to trigger matching. Please try again.");
+      } else {
+        setMessage("Failed to trigger matching. Please try again.");
+      }
       setMatchingStatus('idle');
     } finally {
       setLoading(false);
@@ -156,13 +167,22 @@ export default function RecruiterDashboard() {
                 </div>
               </div>
             </div>
-            <Button
-              onClick={() => navigate("/recruiter")}
-              className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 shadow-lg hover:shadow-purple-500/25 transition-all duration-200"
-            >
-              <FileText className="mr-2 h-4 w-4" />
-              Upload New JD
-            </Button>
+            <div className="flex items-center space-x-3">
+              <Button
+                onClick={() => navigate("/jd-builder")}
+                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 shadow-lg hover:shadow-purple-500/25 transition-all duration-200"
+              >
+                <FileText className="mr-2 h-4 w-4" />
+                Create JD
+              </Button>
+              <Button
+                onClick={() => navigate("/recruiter")}
+                variant="outline"
+                className="border-gray-600 text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200"
+              >
+                Upload JD File
+              </Button>
+            </div>
           </div>
 
           {/* Stats Cards */}
@@ -181,22 +201,22 @@ export default function RecruiterDashboard() {
             </div>
             
             <div 
-              onClick={() => matches.length > 0 && navigate("/recruiter-send-emails")}
+              onClick={() => filteredMatches.length > 0 && navigate("/recruiter-send-emails")}
               className={`glass-effect rounded-xl p-6 transition-all duration-300 border border-white/10 ${
-                matches.length > 0 ? 'cursor-pointer hover:bg-white/5 hover:scale-105 hover:shadow-lg hover:shadow-yellow-500/20' : 'opacity-75'
+                filteredMatches.length > 0 ? 'cursor-pointer hover:bg-white/5 hover:scale-105 hover:shadow-lg hover:shadow-yellow-500/20' : 'opacity-75'
               }`}
             >
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-gray-400 text-sm font-medium">Matches Found</p>
-                  <p className="text-3xl font-bold text-white mt-1">{matches.length}</p>
+                  <p className="text-3xl font-bold text-white mt-1">{filteredMatches.length}</p>
                   <p className="text-gray-500 text-xs mt-1">AI-powered matches</p>
                 </div>
                 <div className="p-3 bg-yellow-500/20 rounded-lg">
                   <Star className="h-8 w-8 text-yellow-400" />
                 </div>
               </div>
-              {matches.length > 0 && (
+              {filteredMatches.length > 0 && (
                 <div className="mt-3 pt-3 border-t border-white/10">
                   <p className="text-xs text-blue-400 font-medium flex items-center">
                     <Mail className="h-3 w-3 mr-1" />
@@ -409,7 +429,7 @@ export default function RecruiterDashboard() {
                     disabled={loading}
                     className="mt-4 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700"
                   >
-                    <Zap className="mr-2 h-4 w-4" />
+                    <Zap className="mr-2 h-5 w-5" />
                     Start Matching
                   </Button>
                 </div>

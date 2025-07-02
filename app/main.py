@@ -8,6 +8,7 @@ from app.routes.schedule_interviews import interview_router
 from app.routes.matching_route import matching_router
 from app.routes.recruiter_route import recruiter_router
 from app.routes.job_aspirant_matching_route import job_aspirant_router
+from app.routes.frontend_route import frontend_router
 from app.logs.logging_config import setup_logging
 
 def create_app():
@@ -22,7 +23,8 @@ def create_app():
     app.include_router(interview_router)
     app.include_router(matching_router)
     app.include_router(recruiter_router)
-    app.include_router(job_aspirant_router) 
+    app.include_router(job_aspirant_router)
+    app.include_router(frontend_router) 
     return app
 
 app = create_app()

@@ -33,7 +33,7 @@ async def handle_schedule_interviews(request: Request):
     # Batch fetch resumes using connector
     resume_ids = [m["resume_id"] for m in matches]
     resumes = resume_connector.get_resumes_by_ids(resume_ids)
-    resumes_by_id = {r["_id"]: r for r in resumes}
+    resumes_by_id = {resume_connector.get_id(r): r for r in resumes}
 
     # Batch fetch JDs
     jd_ids = [m["jd_id"] for m in matches]

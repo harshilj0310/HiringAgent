@@ -20,7 +20,7 @@ def get_resumes():
         formatted_resumes = []
         for resume in resumes:
             formatted_resume = {
-                "_id": str(resume["_id"]),
+                "_id": resume_connector.get_id(resume),
                 "filename": resume.get("filename", ""),
                 "email": resume.get("email", ""),
                 "mobile": resume.get("mobile", ""),

@@ -43,7 +43,7 @@ async def send_emails(
     # ------------------  Batch Fetch Resumes -------------------
     resume_ids = [str(match["resume_id"]) for match in raw_matches]
     resumes = resume_connector.get_resumes_by_ids(resume_ids)
-    resumes_by_id = {str(res["_id"]): res for res in resumes}
+    resumes_by_id = {resume_connector.get_id(res): res for res in resumes}
 
     # ------------------  Batch Fetch JDs -----------------------
     jd_ids = list({match["jd_id"] for match in raw_matches})  # Unique jd_ids

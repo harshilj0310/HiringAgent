@@ -3,9 +3,10 @@ from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 from bson import ObjectId
 from datetime import datetime
+from app.connectors.factory import get_resume_connector
+from app.db import matches_collection, jds_collection
 
-from app.db import matches_collection, resumes_collection, jds_collection
-
+resume_connector = get_resume_connector()
 logger = logging.getLogger(__name__)
 recruiter_router = APIRouter()
 
@@ -13,7 +14,7 @@ recruiter_router = APIRouter()
 def get_resumes():
     """Get all uploaded resumes for recruiter dashboard"""
     try:
-        resumes = list(resumes_collection.find())
+        resumes = resume_connector.get_all_resumes()
         
         # Convert ObjectId to string and format dates
         formatted_resumes = []
@@ -46,7 +47,7 @@ def get_matches():
         formatted_matches = []
         for match in matches:
             # Get resume details
-            resume = resumes_collection.find_one({"_id": match["resume_id"]})
+            resume = resume_connector.get_resume_by_id(match["resume_id"])
             jd = jds_collection.find_one({"_id": match["jd_id"]})
             
             if resume and jd:
@@ -79,7 +80,7 @@ def get_pending_email_matches():
         
         formatted_matches = []
         for match in matches:
-            resume = resumes_collection.find_one({"_id": match["resume_id"]})
+            resume = resume_connector.get_resume_by_id(match["resume_id"])
             jd = jds_collection.find_one({"_id": match["jd_id"]})
             
             if resume and jd:
@@ -107,7 +108,7 @@ def get_sent_email_matches():
         
         formatted_matches = []
         for match in matches:
-            resume = resumes_collection.find_one({"_id": match["resume_id"]})
+            resume = resume_connector.get_resume_by_id(match["resume_id"])
             jd = jds_collection.find_one({"_id": match["jd_id"]})
             
             if resume and jd:
@@ -134,7 +135,7 @@ def get_match_details(match_id: str):
         if not match:
             return JSONResponse(status_code=404, content={"error": "Match not found"})
             
-        resume = resumes_collection.find_one({"_id": match["resume_id"]})
+        resume = resume_connector.get_resume_by_id(match["resume_id"])
         jd = jds_collection.find_one({"_id": match["jd_id"]})
         
         if not resume or not jd:

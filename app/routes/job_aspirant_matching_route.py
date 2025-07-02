@@ -6,12 +6,13 @@ from fastapi.responses import JSONResponse
 from datetime import datetime
 from werkzeug.utils import secure_filename
 from bson import ObjectId
-
-from app.db import resumes_collection, jds_collection, matches_collection, fs
+from app.connectors.factory import get_resume_connector
+from app.db import jds_collection, matches_collection, fs
 from app.config import CONFIG
 from app.utils import process_matching_single
 from app.tools.parse_resume import parse_resume
 
+resume_connector = get_resume_connector()
 logger = logging.getLogger(__name__)
 job_aspirant_router = APIRouter()
 
@@ -88,10 +89,7 @@ async def job_aspirant_apply_all_jobs(
         return JSONResponse(status_code=400, content={"error": "File too large. Maximum size is 5MB"})
     
     try:
-        # Store resume in GridFS
-        file_id = fs.put(file_data, filename=filename, content_type=resume.content_type)
-        
-        # Store resume metadata with application info
+
         resume_doc = {
             "filename": filename,
             "job_aspirant_name": job_aspirant_name,
@@ -102,14 +100,12 @@ async def job_aspirant_apply_all_jobs(
             "college_name": college_name,
             "preferred_location": preferred_location,
             "uploaded_at": datetime.now().isoformat(),
-            "file_id": file_id,
             "size_bytes": len(file_data),
             "extension": filename.rsplit('.', 1)[1].lower(),
             "application_type": "apply_all_jobs"
         }
         
-        resume_result = resumes_collection.insert_one(resume_doc)
-        resume_id = resume_result.inserted_id
+        resume_id = resume_connector.insert_resume(resume_doc, file_data)
         
         # Get all job descriptions
         jds = list(jds_collection.find())
@@ -160,7 +156,7 @@ async def job_aspirant_apply_all_jobs(
         return JSONResponse(content={
             "status": "success",
             "message": f"Successfully applied to {len(match_results)} positions",
-            "resume_id": str(resume_id),
+            "resume_id": resume_id,
             "applications_created": len(match_results),
             "matches": match_results,
             "job_aspirant_info": {
@@ -213,9 +209,6 @@ async def job_aspirant_apply_specific_job(
         if len(file_data) > MAX_FILE_SIZE:
             return JSONResponse(status_code=400, content={"error": "File too large. Maximum size is 5MB"})
         
-        # Store resume in GridFS
-        file_id = fs.put(file_data, filename=filename, content_type=resume.content_type)
-        
         # Store resume metadata with application info
         resume_doc = {
             "filename": filename,
@@ -227,15 +220,13 @@ async def job_aspirant_apply_specific_job(
             "college_name": college_name,
             "preferred_location": preferred_location,
             "uploaded_at": datetime.now().isoformat(),
-            "file_id": file_id,
             "size_bytes": len(file_data),
             "extension": filename.rsplit('.', 1)[1].lower(),
             "application_type": "apply_specific_job",
             "target_jd_id": jd_id
         }
         
-        resume_result = resumes_collection.insert_one(resume_doc)
-        resume_id = resume_result.inserted_id
+        resume_id = resume_connector.insert_resume(resume_doc,file_data)
         
         # Get JD content
         jd_content = None
@@ -276,7 +267,7 @@ async def job_aspirant_apply_specific_job(
         response = {
             "status": "success",
             "message": f"Successfully applied to {jd.get('job_title', jd.get('filename', 'position'))}",
-            "resume_id": str(resume_id),
+            "resume_id": resume_id,
             "match_id": str(match_id),
             "application_created": True,
             "job_details": {

@@ -15,6 +15,7 @@ export const API_ENDPOINTS = {
   GET_AVAILABLE_JOBS: '/job-aspirant/available-jobs',
   APPLY_ALL_JOBS: '/job-aspirant/apply-all-jobs',
   APPLY_SPECIFIC_JOB: '/job-aspirant/apply-specific-job',
+  GET_JD_BY_ID: '/api/jd',
 } as const;
 
 

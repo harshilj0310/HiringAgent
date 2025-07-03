@@ -62,10 +62,13 @@ async def upload_resume(
         # Now create a JSON-serializable copy
         response_metadata = deepcopy(metadata)
         response_metadata["_id"] = inserted_id
+        response_metadata["file_id"] = str(metadata["file_id"])
         response_metadata["uploaded_at"] = uploaded_time.isoformat()
 
         return JSONResponse(status_code=201, content={
-            "message": "Resume uploaded and stored in DB successfully"
+            "message": "Resume uploaded and stored in DB successfully",
+            "resume_id": response_metadata["_id"],
+            "metadata": response_metadata
         })
 
     except Exception as e:

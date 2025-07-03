@@ -13,8 +13,7 @@ def get_resume_connector():
     if source == "mongo":
         return MongoResumeConnector()
     elif source == "s3":
-        bucket = os.getenv("S3_BUCKET", "your-default-bucket")
-        return S3ResumeConnector(bucket)
+        return S3ResumeConnector()
     elif source == "postgres":
         return PostgresResumeConnector()
     elif source == "mysql":

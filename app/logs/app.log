@@ -1,727 +1,367 @@
-[2025-06-30 22:11:41] INFO [app.routes.frontend_route:14] Rendering home page.
-[2025-06-30 22:11:47] INFO [app.routes.frontend_route:32] Rendering provider form.
-[2025-06-30 22:14:08] ERROR [app.routes.upload_resume:77] Error during resume upload.
-Traceback (most recent call last):
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/app/routes/upload_resume.py", line 45, in upload_resume
-    file_id = fs.put(file_data, filename=filename, content_type=resume.content_type)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 157, in put
-    return grid_file._id
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1429, in __exit__
-    self.close()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1314, in close
-    self._flush()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1294, in _flush
-    self._flush_buffer(force=True)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1287, in _flush_buffer
-    self._flush_data(self._buffer.getvalue(), force=force)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1251, in _flush_data
-    self._ensure_indexes()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1182, in _ensure_indexes
-    self._create_index(self._coll.files, _F_INDEX, False)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1167, in _create_index
-    doc = collection.find_one(projection={"_id": 1}, session=self._session)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/collection.py", line 1755, in find_one
-    for result in cursor.limit(-1):
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1284, in __next__
-    return self.next()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1260, in next
-    if len(self._data) or self._refresh():
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1208, in _refresh
-    self._send_message(q)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1102, in _send_message
-    response = client._run_operation(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
-    return func(self, *args, **kwargs)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1917, in _run_operation
-    return self._retryable_read(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2026, in _retryable_read
-    return self._retry_internal(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
-    return func(self, *args, **kwargs)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1982, in _retry_internal
-    return _ClientConnectionRetryable(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2730, in run
-    return self._read() if self._is_read else self._write()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2875, in _read
-    self._server = self._get_server()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2823, in _get_server
-    return self._client._select_server(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1812, in _select_server
-    server = topology.select_server(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 409, in select_server
-    server = self._select_server(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 387, in _select_server
-    servers = self.select_servers(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 294, in select_servers
-    server_descriptions = self._select_servers_loop(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 344, in _select_servers_loop
-    raise ServerSelectionTimeoutError(
-pymongo.errors.ServerSelectionTimeoutError: localhost:27017: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 30s, Topology Description: <TopologyDescription id: 6862bdd0a6dfd62af5b35e99, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
-[2025-06-30 22:15:22] ERROR [app.routes.upload_resume:77] Error during resume upload.
-Traceback (most recent call last):
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/app/routes/upload_resume.py", line 45, in upload_resume
-    file_id = fs.put(file_data, filename=filename, content_type=resume.content_type)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 157, in put
-    return grid_file._id
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1429, in __exit__
-    self.close()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1314, in close
-    self._flush()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1294, in _flush
-    self._flush_buffer(force=True)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1287, in _flush_buffer
-    self._flush_data(self._buffer.getvalue(), force=force)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1251, in _flush_data
-    self._ensure_indexes()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1182, in _ensure_indexes
-    self._create_index(self._coll.files, _F_INDEX, False)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1167, in _create_index
-    doc = collection.find_one(projection={"_id": 1}, session=self._session)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/collection.py", line 1755, in find_one
-    for result in cursor.limit(-1):
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1284, in __next__
-    return self.next()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1260, in next
-    if len(self._data) or self._refresh():
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1208, in _refresh
-    self._send_message(q)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1102, in _send_message
-    response = client._run_operation(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
-    return func(self, *args, **kwargs)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1917, in _run_operation
-    return self._retryable_read(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2026, in _retryable_read
-    return self._retry_internal(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
-    return func(self, *args, **kwargs)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1982, in _retry_internal
-    return _ClientConnectionRetryable(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2730, in run
-    return self._read() if self._is_read else self._write()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2875, in _read
-    self._server = self._get_server()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2823, in _get_server
-    return self._client._select_server(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1812, in _select_server
-    server = topology.select_server(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 409, in select_server
-    server = self._select_server(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 387, in _select_server
-    servers = self.select_servers(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 294, in select_servers
-    server_descriptions = self._select_servers_loop(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 344, in _select_servers_loop
-    raise ServerSelectionTimeoutError(
-pymongo.errors.ServerSelectionTimeoutError: localhost:27017: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 30s, Topology Description: <TopologyDescription id: 6862bdd0a6dfd62af5b35e99, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
-[2025-06-30 22:16:01] INFO [app.routes.frontend_route:14] Rendering home page.
-[2025-06-30 22:35:58] INFO [app.routes.frontend_route:14] Rendering home page.
-[2025-06-30 22:36:03] INFO [app.routes.frontend_route:26] Rendering student form.
-[2025-06-30 22:36:50] ERROR [app.routes.upload_resume:77] Error during resume upload.
-Traceback (most recent call last):
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/app/routes/upload_resume.py", line 45, in upload_resume
-    file_id = fs.put(file_data, filename=filename, content_type=resume.content_type)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 157, in put
-    return grid_file._id
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1429, in __exit__
-    self.close()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1314, in close
-    self._flush()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1294, in _flush
-    self._flush_buffer(force=True)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1287, in _flush_buffer
-    self._flush_data(self._buffer.getvalue(), force=force)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1251, in _flush_data
-    self._ensure_indexes()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1182, in _ensure_indexes
-    self._create_index(self._coll.files, _F_INDEX, False)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1167, in _create_index
-    doc = collection.find_one(projection={"_id": 1}, session=self._session)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/collection.py", line 1755, in find_one
-    for result in cursor.limit(-1):
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1284, in __next__
-    return self.next()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1260, in next
-    if len(self._data) or self._refresh():
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1208, in _refresh
-    self._send_message(q)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1102, in _send_message
-    response = client._run_operation(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
-    return func(self, *args, **kwargs)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1917, in _run_operation
-    return self._retryable_read(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2026, in _retryable_read
-    return self._retry_internal(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
-    return func(self, *args, **kwargs)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1982, in _retry_internal
-    return _ClientConnectionRetryable(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2730, in run
-    return self._read() if self._is_read else self._write()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2875, in _read
-    self._server = self._get_server()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2823, in _get_server
-    return self._client._select_server(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1812, in _select_server
-    server = topology.select_server(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 409, in select_server
-    server = self._select_server(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 387, in _select_server
-    servers = self.select_servers(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 294, in select_servers
-    server_descriptions = self._select_servers_loop(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 344, in _select_servers_loop
-    raise ServerSelectionTimeoutError(
-pymongo.errors.ServerSelectionTimeoutError: localhost:27017: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 30s, Topology Description: <TopologyDescription id: 6862c3f2dc91c5e5bbb62916, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
-[2025-06-30 22:37:20] ERROR [app.routes.upload_resume:77] Error during resume upload.
-Traceback (most recent call last):
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/app/routes/upload_resume.py", line 45, in upload_resume
-    file_id = fs.put(file_data, filename=filename, content_type=resume.content_type)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 157, in put
-    return grid_file._id
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1429, in __exit__
-    self.close()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1314, in close
-    self._flush()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1294, in _flush
-    self._flush_buffer(force=True)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1287, in _flush_buffer
-    self._flush_data(self._buffer.getvalue(), force=force)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1251, in _flush_data
-    self._ensure_indexes()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1182, in _ensure_indexes
-    self._create_index(self._coll.files, _F_INDEX, False)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1167, in _create_index
-    doc = collection.find_one(projection={"_id": 1}, session=self._session)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/collection.py", line 1755, in find_one
-    for result in cursor.limit(-1):
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1284, in __next__
-    return self.next()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1260, in next
-    if len(self._data) or self._refresh():
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1208, in _refresh
-    self._send_message(q)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1102, in _send_message
-    response = client._run_operation(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
-    return func(self, *args, **kwargs)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1917, in _run_operation
-    return self._retryable_read(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2026, in _retryable_read
-    return self._retry_internal(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
-    return func(self, *args, **kwargs)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1982, in _retry_internal
-    return _ClientConnectionRetryable(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2730, in run
-    return self._read() if self._is_read else self._write()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2875, in _read
-    self._server = self._get_server()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2823, in _get_server
-    return self._client._select_server(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1812, in _select_server
-    server = topology.select_server(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 409, in select_server
-    server = self._select_server(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 387, in _select_server
-    servers = self.select_servers(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 294, in select_servers
-    server_descriptions = self._select_servers_loop(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/topology.py", line 344, in _select_servers_loop
-    raise ServerSelectionTimeoutError(
-pymongo.errors.ServerSelectionTimeoutError: localhost:27017: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 30s, Topology Description: <TopologyDescription id: 6862c3f2dc91c5e5bbb62916, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
-[2025-06-30 22:39:09] ERROR [app.routes.upload_resume:77] Error during resume upload.
-Traceback (most recent call last):
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/app/routes/upload_resume.py", line 45, in upload_resume
-    file_id = fs.put(file_data, filename=filename, content_type=resume.content_type)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 157, in put
-    return grid_file._id
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1429, in __exit__
-    self.close()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1314, in close
-    self._flush()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1294, in _flush
-    self._flush_buffer(force=True)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1287, in _flush_buffer
-    self._flush_data(self._buffer.getvalue(), force=force)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1251, in _flush_data
-    self._ensure_indexes()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1182, in _ensure_indexes
-    self._create_index(self._coll.files, _F_INDEX, False)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1167, in _create_index
-    doc = collection.find_one(projection={"_id": 1}, session=self._session)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/collection.py", line 1755, in find_one
-    for result in cursor.limit(-1):
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1284, in __next__
-    return self.next()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1260, in next
-    if len(self._data) or self._refresh():
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1208, in _refresh
-    self._send_message(q)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1102, in _send_message
-    response = client._run_operation(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
-    return func(self, *args, **kwargs)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1917, in _run_operation
-    return self._retryable_read(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2026, in _retryable_read
-    return self._retry_internal(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
-    return func(self, *args, **kwargs)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1982, in _retry_internal
-    return _ClientConnectionRetryable(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2730, in run
-    return self._read() if self._is_read else self._write()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2877, in _read
-    with self._client._conn_from_server(self._read_pref, self._server, self._session) as (
-  File "/Users/himanshuchauhan/.pyenv/versions/3.9.19/lib/python3.9/contextlib.py", line 119, in __enter__
-    return next(self.gen)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1846, in _conn_from_server
-    with self._checkout(server, session) as conn:
-  File "/Users/himanshuchauhan/.pyenv/versions/3.9.19/lib/python3.9/contextlib.py", line 119, in __enter__
-    return next(self.gen)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1756, in _checkout
-    with server.checkout(handler=err_handler) as conn:
-  File "/Users/himanshuchauhan/.pyenv/versions/3.9.19/lib/python3.9/contextlib.py", line 119, in __enter__
-    return next(self.gen)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 1119, in checkout
-    conn = self._get_conn(checkout_started_time, handler=handler)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 1281, in _get_conn
-    conn = self.connect(handler=handler)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 1073, in connect
-    conn.authenticate()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 526, in authenticate
-    auth.authenticate(creds, self, reauthenticate=reauthenticate)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/auth.py", line 450, in authenticate
-    auth_func(credentials, conn)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/auth.py", line 355, in _authenticate_default
-    return _authenticate_scram(credentials, conn, "SCRAM-SHA-1")
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/auth.py", line 96, in _authenticate_scram
-    res = conn.command(source, cmd)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/helpers.py", line 47, in inner
-    return func(*args, **kwargs)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 414, in command
-    return command(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/network.py", line 212, in command
-    helpers_shared._check_command_response(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/helpers_shared.py", line 250, in _check_command_response
-    raise OperationFailure(errmsg, code, response, max_wire_version)
-pymongo.errors.OperationFailure: Authentication failed., full error: {'ok': 0.0, 'errmsg': 'Authentication failed.', 'code': 18, 'codeName': 'AuthenticationFailed'}
-[2025-06-30 22:39:13] INFO [app.routes.frontend_route:14] Rendering home page.
-[2025-06-30 22:39:15] INFO [app.routes.frontend_route:32] Rendering provider form.
-[2025-06-30 22:39:20] INFO [app.routes.frontend_route:26] Rendering student form.
-[2025-06-30 22:39:34] ERROR [app.routes.upload_resume:77] Error during resume upload.
-Traceback (most recent call last):
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/app/routes/upload_resume.py", line 45, in upload_resume
-    file_id = fs.put(file_data, filename=filename, content_type=resume.content_type)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 157, in put
-    return grid_file._id
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1429, in __exit__
-    self.close()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1314, in close
-    self._flush()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1294, in _flush
-    self._flush_buffer(force=True)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1287, in _flush_buffer
-    self._flush_data(self._buffer.getvalue(), force=force)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1251, in _flush_data
-    self._ensure_indexes()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1182, in _ensure_indexes
-    self._create_index(self._coll.files, _F_INDEX, False)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/gridfs/synchronous/grid_file.py", line 1167, in _create_index
-    doc = collection.find_one(projection={"_id": 1}, session=self._session)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/collection.py", line 1755, in find_one
-    for result in cursor.limit(-1):
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1284, in __next__
-    return self.next()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1260, in next
-    if len(self._data) or self._refresh():
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1208, in _refresh
-    self._send_message(q)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/cursor.py", line 1102, in _send_message
-    response = client._run_operation(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
-    return func(self, *args, **kwargs)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1917, in _run_operation
-    return self._retryable_read(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2026, in _retryable_read
-    return self._retry_internal(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/_csot.py", line 125, in csot_wrapper
-    return func(self, *args, **kwargs)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1982, in _retry_internal
-    return _ClientConnectionRetryable(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2730, in run
-    return self._read() if self._is_read else self._write()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 2877, in _read
-    with self._client._conn_from_server(self._read_pref, self._server, self._session) as (
-  File "/Users/himanshuchauhan/.pyenv/versions/3.9.19/lib/python3.9/contextlib.py", line 119, in __enter__
-    return next(self.gen)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1846, in _conn_from_server
-    with self._checkout(server, session) as conn:
-  File "/Users/himanshuchauhan/.pyenv/versions/3.9.19/lib/python3.9/contextlib.py", line 119, in __enter__
-    return next(self.gen)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/mongo_client.py", line 1756, in _checkout
-    with server.checkout(handler=err_handler) as conn:
-  File "/Users/himanshuchauhan/.pyenv/versions/3.9.19/lib/python3.9/contextlib.py", line 119, in __enter__
-    return next(self.gen)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 1119, in checkout
-    conn = self._get_conn(checkout_started_time, handler=handler)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 1281, in _get_conn
-    conn = self.connect(handler=handler)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 1073, in connect
-    conn.authenticate()
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 526, in authenticate
-    auth.authenticate(creds, self, reauthenticate=reauthenticate)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/auth.py", line 450, in authenticate
-    auth_func(credentials, conn)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/auth.py", line 355, in _authenticate_default
-    return _authenticate_scram(credentials, conn, "SCRAM-SHA-1")
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/auth.py", line 96, in _authenticate_scram
-    res = conn.command(source, cmd)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/helpers.py", line 47, in inner
-    return func(*args, **kwargs)
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/pool.py", line 414, in command
-    return command(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/synchronous/network.py", line 212, in command
-    helpers_shared._check_command_response(
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/env/lib/python3.9/site-packages/pymongo/helpers_shared.py", line 250, in _check_command_response
-    raise OperationFailure(errmsg, code, response, max_wire_version)
-pymongo.errors.OperationFailure: Authentication failed., full error: {'ok': 0.0, 'errmsg': 'Authentication failed.', 'code': 18, 'codeName': 'AuthenticationFailed'}
-[2025-06-30 22:41:51] INFO [app.routes.frontend_route:14] Rendering home page.
-[2025-06-30 22:49:04] INFO [app.routes.frontend_route:14] Rendering home page.
-[2025-06-30 22:49:09] INFO [app.routes.frontend_route:26] Rendering student form.
-[2025-06-30 22:49:45] INFO [app.routes.frontend_route:14] Rendering home page.
-[2025-06-30 22:49:47] INFO [app.routes.frontend_route:32] Rendering provider form.
-[2025-06-30 22:53:00] INFO [app.routes.upload_jd:45] JD uploaded: jd.txt, ID: 6862c7f4f08724201ef534b3
-[2025-06-30 22:54:31] INFO [app.routes.frontend_route:14] Rendering home page.
-[2025-06-30 22:54:49] INFO [app.routes.upload_jd:45] JD uploaded: jd.txt, ID: 6862c861f08724201ef534b6
-[2025-06-30 22:59:24] INFO [app.routes.upload_jd:45] JD uploaded: jd.txt, ID: 6862c974f08724201ef534b9
-[2025-06-30 23:00:11] INFO [app.tools.parse_resume:67] Entering the resume parser function
-[2025-06-30 23:00:11] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
-[2025-06-30 23:00:17] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
-[2025-06-30 23:00:17] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
-[2025-06-30 23:00:17] INFO [app.tools.JD_parser:33] Entering the JD Parser function
-[2025-06-30 23:00:17] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
-[2025-06-30 23:00:31] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
-[2025-06-30 23:00:31] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
-[2025-06-30 23:00:31] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
-[2025-06-30 23:00:34] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
-[2025-06-30 23:00:34] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
-[2025-06-30 23:00:34] INFO [app.tools.parse_resume:67] Entering the resume parser function
-[2025-06-30 23:00:34] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
-[2025-06-30 23:00:38] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
-[2025-06-30 23:00:38] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
-[2025-06-30 23:00:38] INFO [app.tools.JD_parser:33] Entering the JD Parser function
-[2025-06-30 23:00:38] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
-[2025-06-30 23:00:51] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
-[2025-06-30 23:00:51] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
-[2025-06-30 23:00:51] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
-[2025-06-30 23:00:54] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
-[2025-06-30 23:00:54] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
-[2025-06-30 23:15:29] INFO [app.routes.email_route:56] Shortlisting candidate: john.smith@email.com for jd.txt
-[2025-06-30 23:15:29] INFO [app.tools.email2:14] Entering the send email function
-[2025-06-30 23:15:29] INFO [app.tools.email2:29] this is from email :hr@ischoolconnect.com and this is pass :odvlutgujuuokeax
-[2025-06-30 23:15:29] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
-[2025-06-30 23:15:32] ERROR [app.tools.email2:41] Authentication failed: Check email credentials.
-Traceback (most recent call last):
-  File "/Users/himanshuchauhan/Desktop/deepak/hiring-agent/app/tools/email2.py", line 36, in send_email
-    server.login(from_email, from_password)
-  File "/Users/himanshuchauhan/.pyenv/versions/3.9.19/lib/python3.9/smtplib.py", line 750, in login
-    raise last_exception
-  File "/Users/himanshuchauhan/.pyenv/versions/3.9.19/lib/python3.9/smtplib.py", line 739, in login
-    (code, resp) = self.auth(
-  File "/Users/himanshuchauhan/.pyenv/versions/3.9.19/lib/python3.9/smtplib.py", line 662, in auth
-    raise SMTPAuthenticationError(code, resp)
-smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials d9443c01a7336-23acb3c85c9sm85644745ad.234 - gsmtp')
-[2025-06-30 23:15:33] INFO [app.tools.email2:50] SMTP server connection closed.
-[2025-06-30 23:15:33] WARNING [app.routes.email_route:69] Email sending failed for john.smith@email.com, DB not updated.
-[2025-06-30 23:15:33] INFO [app.routes.email_route:83] Emails sent successfully for 1 matches.
-[2025-06-30 23:15:39] INFO [app.routes.frontend_route:14] Rendering home page.
-[2025-06-30 23:49:15] INFO [app.routes.student_resume_upload:26] Rendering student resume upload page
-[2025-06-30 20:39:21] INFO [uvicorn.error:318] Will watch for changes in these directories: ['/home/shivam/Intern_Work/HiringAntAgent']
-[2025-06-30 20:39:21] INFO [uvicorn.error:524] Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
-[2025-06-30 20:39:21] INFO [uvicorn.error:80] Started reloader process [55686] using WatchFiles
-[2025-06-30 20:39:22] INFO [uvicorn.error:83] Started server process [55704]
-[2025-06-30 20:39:22] INFO [uvicorn.error:48] Waiting for application startup.
-[2025-06-30 20:39:22] INFO [uvicorn.error:62] Application startup complete.
-[2025-06-30 20:39:22] INFO [watchfiles.main:308] 1 change detected
-[2025-06-30 20:39:35] INFO [app.routes.frontend_route:14] Rendering home page.
-[2025-06-30 20:39:35] INFO [watchfiles.main:308] 1 change detected
-[2025-06-30 20:39:47] INFO [app.routes.frontend_route:26] Rendering student form.
-[2025-06-30 20:39:48] INFO [watchfiles.main:308] 1 change detected
-[2025-06-30 20:39:48] INFO [watchfiles.main:308] 1 change detected
-[2025-06-30 20:39:51] INFO [app.routes.frontend_route:32] Rendering provider form.
-[2025-06-30 20:39:51] INFO [watchfiles.main:308] 1 change detected
-[2025-06-30 20:40:56] INFO [app.routes.job_application_route:26] Rendering job application page with 1 available positions
-[2025-06-30 20:40:56] INFO [watchfiles.main:308] 1 change detected
-[2025-06-30 20:44:39] ERROR [app.routes.job_application_route:121] Error processing match for JD 6862ecaa38ba7786893093d9: no file in gridfs collection Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'resume_jd_db'), 'fs.files') with _id '6862ecaa38ba7786893093d7'
-[2025-06-30 20:44:39] INFO [app.routes.job_application_route:127] Student Shivam Kumar applied to 0 jobs
-[2025-06-30 20:44:40] INFO [watchfiles.main:308] 1 change detected
-[2025-06-30 20:44:40] INFO [watchfiles.main:308] 1 change detected
-[2025-06-30 20:48:43] INFO [app.routes.job_application_route:26] Rendering job application page with 1 available positions
-[2025-06-30 20:48:43] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 04:58:43] INFO [uvicorn.error:318] Will watch for changes in these directories: ['/home/shivam/Intern_Work/HiringAntAgent']
-[2025-07-01 04:58:43] INFO [uvicorn.error:524] Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
-[2025-07-01 04:58:43] INFO [uvicorn.error:80] Started reloader process [19774] using WatchFiles
-[2025-07-01 04:58:44] INFO [uvicorn.error:83] Started server process [19789]
-[2025-07-01 04:58:44] INFO [uvicorn.error:48] Waiting for application startup.
-[2025-07-01 04:58:44] INFO [uvicorn.error:62] Application startup complete.
-[2025-07-01 04:58:45] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 04:58:45] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 04:58:49] INFO [app.routes.frontend_route:14] Rendering home page.
-[2025-07-01 04:58:49] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 04:59:53] INFO [app.routes.frontend_route:79] Rendering email form page.
-[2025-07-01 04:59:53] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:00:26] INFO [app.routes.frontend_route:14] Rendering home page.
-[2025-07-01 05:00:26] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:01:29] INFO [app.routes.job_application_route:26] Rendering job application page with 1 available positions
-[2025-07-01 05:01:30] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:01:30] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:02:37] ERROR [app.routes.job_application_route:121] Error processing match for JD 6862ecaa38ba7786893093d9: no file in gridfs collection Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'resume_jd_db'), 'fs.files') with _id '6862ecaa38ba7786893093d7'
-[2025-07-01 05:02:37] INFO [app.routes.job_application_route:127] Student Shivam Kumar applied to 0 jobs
-[2025-07-01 05:02:37] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:16:54] INFO [watchfiles.main:308] 2 changes detected
-[2025-07-01 05:16:55] INFO [watchfiles.main:308] 2 changes detected
-[2025-07-01 05:16:55] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:17:06] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:17:06] INFO [watchfiles.main:308] 3 changes detected
-[2025-07-01 05:17:08] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:17:08] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:17:10] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:17:10] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:17:12] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:17:12] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:17:14] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:17:14] INFO [uvicorn.error:263] Shutting down
-[2025-07-01 05:17:15] INFO [uvicorn.error:67] Waiting for application shutdown.
-[2025-07-01 05:17:15] INFO [uvicorn.error:76] Application shutdown complete.
-[2025-07-01 05:17:15] INFO [uvicorn.error:93] Finished server process [19789]
-[2025-07-01 05:17:15] INFO [uvicorn.error:116] Stopping reloader process [19774]
-[2025-07-01 05:37:09] INFO [uvicorn.error:318] Will watch for changes in these directories: ['/home/shivam/Intern_Work/HiringAntAgent']
-[2025-07-01 05:37:09] INFO [uvicorn.error:524] Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
-[2025-07-01 05:37:09] INFO [uvicorn.error:80] Started reloader process [28193] using WatchFiles
-[2025-07-01 05:37:10] INFO [uvicorn.error:83] Started server process [28214]
-[2025-07-01 05:37:10] INFO [uvicorn.error:48] Waiting for application startup.
-[2025-07-01 05:37:10] INFO [uvicorn.error:62] Application startup complete.
-[2025-07-01 05:37:10] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:37:14] INFO [uvicorn.error:263] Shutting down
-[2025-07-01 05:37:14] INFO [uvicorn.error:67] Waiting for application shutdown.
-[2025-07-01 05:37:14] INFO [uvicorn.error:76] Application shutdown complete.
-[2025-07-01 05:37:14] INFO [uvicorn.error:93] Finished server process [28214]
-[2025-07-01 05:37:14] INFO [uvicorn.error:116] Stopping reloader process [28193]
-[2025-07-01 05:37:39] INFO [uvicorn.error:318] Will watch for changes in these directories: ['/home/shivam/Intern_Work/HiringAntAgent']
-[2025-07-01 05:37:39] INFO [uvicorn.error:524] Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
-[2025-07-01 05:37:39] INFO [uvicorn.error:80] Started reloader process [28411] using WatchFiles
-[2025-07-01 05:37:40] INFO [uvicorn.error:83] Started server process [28425]
-[2025-07-01 05:37:40] INFO [uvicorn.error:48] Waiting for application startup.
-[2025-07-01 05:37:40] INFO [uvicorn.error:62] Application startup complete.
-[2025-07-01 05:37:40] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:37:42] INFO [app.routes.frontend_route:14] Rendering home page.
-[2025-07-01 05:37:43] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:37:43] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:38:11] INFO [app.routes.job_application_route:26] Rendering job application page with 0 available positions
-[2025-07-01 05:38:11] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:39:43] INFO [app.routes.frontend_route:14] Rendering home page.
-[2025-07-01 05:39:43] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:39:45] INFO [app.routes.frontend_route:32] Rendering provider form.
-[2025-07-01 05:39:45] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:39:59] INFO [app.routes.upload_jd:45] JD uploaded: AI_engineer.txt, ID: 686374af5a74ace2e9f58288
-[2025-07-01 05:40:00] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:40:00] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:40:03] INFO [app.routes.frontend_route:32] Rendering provider form.
-[2025-07-01 05:40:04] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:40:04] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:40:11] INFO [app.routes.upload_jd:45] JD uploaded: ML_engineer.txt, ID: 686374bb5a74ace2e9f5828b
-[2025-07-01 05:40:11] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:40:39] INFO [app.routes.job_application_route:26] Rendering job application page with 2 available positions
-[2025-07-01 05:40:40] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:40:40] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:41:39] ERROR [app.routes.job_application_route:121] Error processing match for JD 686374af5a74ace2e9f58288: no file in gridfs collection Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'resume_jd_db'), 'fs.files') with _id '686374af5a74ace2e9f58286'
-[2025-07-01 05:41:39] ERROR [app.routes.job_application_route:121] Error processing match for JD 686374bb5a74ace2e9f5828b: no file in gridfs collection Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'resume_jd_db'), 'fs.files') with _id '686374bb5a74ace2e9f58289'
-[2025-07-01 05:41:39] INFO [app.routes.job_application_route:127] Student Shivam Kumar applied to 0 jobs
-[2025-07-01 05:41:39] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:44:24] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:44:24] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/db.py'. Reloading...
-[2025-07-01 05:44:24] INFO [uvicorn.error:263] Shutting down
-[2025-07-01 05:44:24] INFO [uvicorn.error:67] Waiting for application shutdown.
-[2025-07-01 05:44:24] INFO [uvicorn.error:76] Application shutdown complete.
-[2025-07-01 05:44:24] INFO [uvicorn.error:93] Finished server process [28425]
-[2025-07-01 05:44:24] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:44:25] INFO [watchfiles.main:308] 2 changes detected
-[2025-07-01 05:44:25] INFO [uvicorn.error:83] Started server process [30124]
-[2025-07-01 05:44:25] INFO [uvicorn.error:48] Waiting for application startup.
-[2025-07-01 05:44:25] INFO [uvicorn.error:62] Application startup complete.
-[2025-07-01 05:44:25] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:45:11] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:45:11] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/db.py'. Reloading...
-[2025-07-01 05:45:11] INFO [uvicorn.error:263] Shutting down
-[2025-07-01 05:45:11] INFO [uvicorn.error:67] Waiting for application shutdown.
-[2025-07-01 05:45:11] INFO [uvicorn.error:76] Application shutdown complete.
-[2025-07-01 05:45:11] INFO [uvicorn.error:93] Finished server process [30124]
-[2025-07-01 05:45:11] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 05:45:11] INFO [watchfiles.main:308] 2 changes detected
-[2025-07-01 05:45:12] INFO [uvicorn.error:83] Started server process [30338]
-[2025-07-01 05:45:12] INFO [uvicorn.error:48] Waiting for application startup.
-[2025-07-01 05:45:12] INFO [uvicorn.error:62] Application startup complete.
-[2025-07-01 05:45:12] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:07:57] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:07:57] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/routes/upload_jd.py'. Reloading...
-[2025-07-01 06:07:57] INFO [uvicorn.error:263] Shutting down
-[2025-07-01 06:07:57] INFO [uvicorn.error:67] Waiting for application shutdown.
-[2025-07-01 06:07:57] INFO [uvicorn.error:76] Application shutdown complete.
-[2025-07-01 06:07:57] INFO [uvicorn.error:93] Finished server process [30338]
-[2025-07-01 06:07:57] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:07:58] INFO [watchfiles.main:308] 2 changes detected
-[2025-07-01 06:07:58] INFO [uvicorn.error:83] Started server process [34786]
-[2025-07-01 06:07:58] INFO [uvicorn.error:48] Waiting for application startup.
-[2025-07-01 06:07:58] INFO [uvicorn.error:62] Application startup complete.
-[2025-07-01 06:07:58] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:08:38] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:08:38] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/routes/job_application_route.py'. Reloading...
-[2025-07-01 06:08:38] INFO [uvicorn.error:263] Shutting down
-[2025-07-01 06:08:38] INFO [uvicorn.error:67] Waiting for application shutdown.
-[2025-07-01 06:08:38] INFO [uvicorn.error:76] Application shutdown complete.
-[2025-07-01 06:08:38] INFO [uvicorn.error:93] Finished server process [34786]
-[2025-07-01 06:08:39] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:08:39] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:08:39] INFO [uvicorn.error:83] Started server process [34973]
-[2025-07-01 06:08:39] INFO [uvicorn.error:48] Waiting for application startup.
-[2025-07-01 06:08:39] INFO [uvicorn.error:62] Application startup complete.
-[2025-07-01 06:08:39] INFO [watchfiles.main:308] 2 changes detected
-[2025-07-01 06:09:15] ERROR [app.routes.job_application_route:123] Error processing match for JD 686374af5a74ace2e9f58288: no file in gridfs collection Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'resume_jd_db'), 'fs.files') with _id '686374af5a74ace2e9f58286'
-[2025-07-01 06:09:15] ERROR [app.routes.job_application_route:123] Error processing match for JD 686374bb5a74ace2e9f5828b: no file in gridfs collection Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'resume_jd_db'), 'fs.files') with _id '686374bb5a74ace2e9f58289'
-[2025-07-01 06:09:15] INFO [app.routes.job_application_route:129] Student Shivam Kumar applied to 0 jobs
-[2025-07-01 06:09:15] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:09:27] INFO [app.routes.job_application_route:26] Rendering job application page with 2 available positions
-[2025-07-01 06:09:27] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:09:50] ERROR [app.routes.job_application_route:123] Error processing match for JD 686374af5a74ace2e9f58288: no file in gridfs collection Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'resume_jd_db'), 'fs.files') with _id '686374af5a74ace2e9f58286'
-[2025-07-01 06:09:50] ERROR [app.routes.job_application_route:123] Error processing match for JD 686374bb5a74ace2e9f5828b: no file in gridfs collection Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'resume_jd_db'), 'fs.files') with _id '686374bb5a74ace2e9f58289'
-[2025-07-01 06:09:50] INFO [app.routes.job_application_route:129] Student Shivam Kumar applied to 0 jobs
-[2025-07-01 06:09:50] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:10:33] INFO [uvicorn.error:263] Shutting down
-[2025-07-01 06:10:33] INFO [uvicorn.error:67] Waiting for application shutdown.
-[2025-07-01 06:10:33] INFO [uvicorn.error:76] Application shutdown complete.
-[2025-07-01 06:10:33] INFO [uvicorn.error:93] Finished server process [34973]
-[2025-07-01 06:10:33] INFO [uvicorn.error:116] Stopping reloader process [28411]
-[2025-07-01 06:11:47] INFO [uvicorn.error:318] Will watch for changes in these directories: ['/home/shivam/Intern_Work/HiringAntAgent']
-[2025-07-01 06:11:47] INFO [uvicorn.error:524] Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
-[2025-07-01 06:11:47] INFO [uvicorn.error:80] Started reloader process [35820] using WatchFiles
-[2025-07-01 06:11:48] INFO [uvicorn.error:83] Started server process [35831]
-[2025-07-01 06:11:48] INFO [uvicorn.error:48] Waiting for application startup.
-[2025-07-01 06:11:48] INFO [uvicorn.error:62] Application startup complete.
-[2025-07-01 06:11:48] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:11:56] INFO [app.routes.frontend_route:14] Rendering home page.
-[2025-07-01 06:11:57] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:11:57] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:12:11] INFO [app.routes.job_application_route:26] Rendering job application page with 0 available positions
-[2025-07-01 06:12:12] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:12:12] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:12:21] INFO [app.routes.frontend_route:14] Rendering home page.
-[2025-07-01 06:12:21] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:12:23] INFO [app.routes.frontend_route:32] Rendering provider form.
-[2025-07-01 06:12:24] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:12:24] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:12:38] INFO [app.routes.upload_jd:45] JD uploaded: AI_engineer.txt, ID: 68637c56d4bfe866b728f434
-[2025-07-01 06:12:38] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:13:12] INFO [app.routes.job_application_route:26] Rendering job application page with 1 available positions
-[2025-07-01 06:13:12] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:13:40] INFO [app.tools.parse_resume:67] Entering the resume parser function
-[2025-07-01 06:13:40] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
-[2025-07-01 06:13:40] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:13:46] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
-[2025-07-01 06:13:46] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
-[2025-07-01 06:13:46] INFO [app.tools.JD_parser:33] Entering the JD Parser function
-[2025-07-01 06:13:46] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
-[2025-07-01 06:13:46] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:13:51] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
-[2025-07-01 06:13:51] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
-[2025-07-01 06:13:51] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
-[2025-07-01 06:13:51] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:13:55] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
-[2025-07-01 06:13:55] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
-[2025-07-01 06:13:55] INFO [app.routes.job_application_route:129] Student Shivam Kumar applied to 1 jobs
-[2025-07-01 06:13:55] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:16:52] ERROR [app.routes.student_matching_route:310] ❌ Error fetching available jobs: Object of type datetime is not JSON serializable
-Traceback (most recent call last):
-  File "/home/shivam/Intern_Work/HiringAntAgent/app/routes/student_matching_route.py", line 303, in get_available_jobs
-    return JSONResponse(content={
-           ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/shivam/Intern_Work/HiringAntAgent/venv/lib/python3.12/site-packages/starlette/responses.py", line 182, in __init__
-    super().__init__(content, status_code, headers, media_type, background)
-  File "/home/shivam/Intern_Work/HiringAntAgent/venv/lib/python3.12/site-packages/starlette/responses.py", line 45, in __init__
-    self.body = self.render(content)
-                ^^^^^^^^^^^^^^^^^^^^
-  File "/home/shivam/Intern_Work/HiringAntAgent/venv/lib/python3.12/site-packages/starlette/responses.py", line 185, in render
-    return json.dumps(
-           ^^^^^^^^^^^
-  File "/usr/lib/python3.12/json/__init__.py", line 238, in dumps
-    **kw).encode(obj)
-          ^^^^^^^^^^^
-  File "/usr/lib/python3.12/json/encoder.py", line 200, in encode
-    chunks = self.iterencode(o, _one_shot=True)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/json/encoder.py", line 258, in iterencode
-    return _iterencode(o, 0)
-           ^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/json/encoder.py", line 180, in default
-    raise TypeError(f'Object of type {o.__class__.__name__} '
-TypeError: Object of type datetime is not JSON serializable
-[2025-07-01 06:16:53] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:18:39] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:18:39] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/routes/student_matching_route.py'. Reloading...
-[2025-07-01 06:18:39] INFO [uvicorn.error:263] Shutting down
-[2025-07-01 06:18:40] INFO [uvicorn.error:67] Waiting for application shutdown.
-[2025-07-01 06:18:40] INFO [uvicorn.error:76] Application shutdown complete.
-[2025-07-01 06:18:40] INFO [uvicorn.error:93] Finished server process [35831]
-[2025-07-01 06:18:40] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:18:41] INFO [uvicorn.error:83] Started server process [37591]
-[2025-07-01 06:18:41] INFO [uvicorn.error:48] Waiting for application startup.
-[2025-07-01 06:18:41] INFO [uvicorn.error:62] Application startup complete.
-[2025-07-01 06:18:41] INFO [watchfiles.main:308] 2 changes detected
-[2025-07-01 06:18:41] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:27:02] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:27:02] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/routes/student_matching_route.py'. Reloading...
-[2025-07-01 06:27:02] INFO [uvicorn.error:263] Shutting down
-[2025-07-01 06:27:02] INFO [uvicorn.error:67] Waiting for application shutdown.
-[2025-07-01 06:27:02] INFO [uvicorn.error:76] Application shutdown complete.
-[2025-07-01 06:27:02] INFO [uvicorn.error:93] Finished server process [37591]
-[2025-07-01 06:27:02] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:27:04] INFO [watchfiles.main:308] 2 changes detected
-[2025-07-01 06:27:04] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:31:35] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:31:35] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/routes/student_matching_route.py'. Reloading...
-[2025-07-01 06:31:35] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:31:36] INFO [uvicorn.error:83] Started server process [40183]
-[2025-07-01 06:31:36] INFO [uvicorn.error:48] Waiting for application startup.
-[2025-07-01 06:31:36] INFO [uvicorn.error:62] Application startup complete.
-[2025-07-01 06:31:36] INFO [app.routes.frontend_route:14] Rendering home page.
-[2025-07-01 06:31:36] INFO [app.routes.frontend_route:103] Rendering student analysis portal page.
-[2025-07-01 06:31:36] INFO [watchfiles.main:308] 3 changes detected
-[2025-07-01 06:31:56] INFO [app.routes.frontend_route:14] Rendering home page.
-[2025-07-01 06:31:56] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:32:06] INFO [app.routes.frontend_route:103] Rendering student analysis portal page.
-[2025-07-01 06:32:07] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:32:07] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:33:46] INFO [app.routes.student_matching_route:164] Student shivamkumar878758@gmail.com comparing resume against job 68637c56d4bfe866b728f434
-[2025-07-01 06:33:46] INFO [app.tools.parse_resume:67] Entering the resume parser function
-[2025-07-01 06:33:46] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
-[2025-07-01 06:33:46] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:33:54] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
-[2025-07-01 06:33:54] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
-[2025-07-01 06:33:54] INFO [app.tools.JD_parser:33] Entering the JD Parser function
-[2025-07-01 06:33:54] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
-[2025-07-01 06:33:54] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:34:02] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
-[2025-07-01 06:34:02] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
-[2025-07-01 06:34:02] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
-[2025-07-01 06:34:02] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:34:05] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
-[2025-07-01 06:34:05] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
-[2025-07-01 06:34:05] INFO [app.routes.student_matching_route:267] 🎯 Student shivamkumar878758@gmail.com specific job analysis complete: 20% for AI_engineer.txt
-[2025-07-01 06:34:05] INFO [watchfiles.main:308] 1 change detected
-[2025-07-01 06:35:16] INFO [uvicorn.error:263] Shutting down
-[2025-07-01 06:35:16] INFO [uvicorn.error:67] Waiting for application shutdown.
-[2025-07-01 06:35:16] INFO [uvicorn.error:76] Application shutdown complete.
-[2025-07-01 06:35:16] INFO [uvicorn.error:93] Finished server process [40183]
-[2025-07-01 06:35:16] INFO [uvicorn.error:116] Stopping reloader process [35820]
+[2025-07-02 08:44:03] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:44:03] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:45:09] INFO [uvicorn.error:263] Shutting down
+[2025-07-02 08:45:09] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-02 08:45:09] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-02 08:45:09] INFO [uvicorn.error:93] Finished server process [34940]
+[2025-07-02 08:45:09] INFO [uvicorn.error:116] Stopping reloader process [33328]
+[2025-07-02 08:45:58] INFO [uvicorn.error:318] Will watch for changes in these directories: ['/home/shivam/Intern_Work/HiringAntAgent']
+[2025-07-02 08:45:58] INFO [uvicorn.error:524] Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[2025-07-02 08:45:58] INFO [uvicorn.error:80] Started reloader process [36054] using WatchFiles
+[2025-07-02 08:46:00] INFO [uvicorn.error:83] Started server process [36069]
+[2025-07-02 08:46:00] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-02 08:46:00] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-02 08:46:00] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:46:44] INFO [app.matcher:39] Started resume-JD matching process.
+[2025-07-02 08:46:44] INFO [app.matcher:40] Total resumes: 2, Total JDs: 1
+[2025-07-02 08:46:44] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:46:46] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-07-02 08:46:46] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-07-02 08:46:46] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:46:57] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-02 08:46:57] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
+[2025-07-02 08:46:57] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-07-02 08:46:57] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-07-02 08:46:58] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:47:02] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-02 08:47:02] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
+[2025-07-02 08:47:02] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
+[2025-07-02 08:47:02] INFO [app.tools.jd_json_jobmatching:33] Resume JSON: {"Name": "Not mentioned", "Contact Information": {"Email": "Not mentioned", "Phone": "Not mentioned", "LinkedIn": "Not mentioned"}, "Skills": {"Technical Skills": ["LangChain", "RAG system", "LLMs", "Java", "Python", "C++", ".csv", ".pptx", "WhisperX", "LIPGAN", "React", "Flask", "RoBERTa", "ResNet50", "OpenCV", "K-means", "CNN"], "Soft Skills": ["Not mentioned"]}, "Experience": [{"Job Title": "AI Engineer Intern", "Company": "RentPrompt", "Duration": "Dec 2024 - Present", "Responsibilities": ["Developed an agent using LangChain for multiple tool calls", "Integrated a decomposer RAG system for complex user queries", "Built versatile tools to extract and process information from diverse sources", "Engineered a modular AI agent framework"]}, {"Job Title": "ML Engineer Intern", "Company": "Curso.ai", "Duration": "Jun 2024 - May 2024", "Responsibilities": ["Developed a pipeline for replacing target words in Hindi video audio", "Integrated LIPGAN for precise lip-sync frames", "Executed end-
+[2025-07-02 08:47:02] INFO [app.tools.jd_json_jobmatching:34] JD JSON: {"job_title": "Machine Learning Engineer", "required_skills": ["Python", "TensorFlow", "PyTorch", "scikit-learn", "NumPy", "pandas"], "preferred_skills": ["AWS", "GCP", "Azure"], "experience_required": "Not specified", "location": "Not specified", "job_type": "Not specified", "education_required": "Not specified", "responsibilities": ["Build and optimize machine learning models using Python, TensorFlow, PyTorch, or similar frameworks.", "Deploy models using cloud services (AWS, GCP, Azure).", "Process and analyze large datasets to derive actionable insights.", "Collaborate with product and engineering teams to integrate ML solutions into applications."]}
+[2025-07-02 08:47:02] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:47:04] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-02 08:47:04] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
+[2025-07-02 08:47:04] INFO [app.tools.jd_json_jobmatching:44] Output JSON: {"gpt_score": 20, "gpt_explanation": "The candidate has some relevant technical skills like Python, but lacks experience with key tools like TensorFlow, PyTorch, and cloud services. The candidate's projects show some relevant experience, but overall, they do not meet the required skills for the Machine Learning Engineer position."}
+[2025-07-02 08:47:04] INFO [app.matcher:89] Stored match: 22B0745-4.pdf ↔ ML_engineer.txt (Score: 20)
+[2025-07-02 08:47:04] INFO [app.matcher:49] Skipping duplicate match.
+[2025-07-02 08:47:04] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:49:09] INFO [uvicorn.error:263] Shutting down
+[2025-07-02 08:49:09] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-02 08:49:09] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-02 08:49:09] INFO [uvicorn.error:93] Finished server process [36069]
+[2025-07-02 08:49:09] INFO [uvicorn.error:116] Stopping reloader process [36054]
+[2025-07-02 08:51:43] INFO [uvicorn.error:318] Will watch for changes in these directories: ['/home/shivam/Intern_Work/HiringAntAgent']
+[2025-07-02 08:51:43] INFO [uvicorn.error:524] Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[2025-07-02 08:51:43] INFO [uvicorn.error:80] Started reloader process [37866] using WatchFiles
+[2025-07-02 08:51:44] INFO [uvicorn.error:83] Started server process [37886]
+[2025-07-02 08:51:44] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-02 08:51:44] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-02 08:51:44] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:52:34] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:52:34] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:54:31] INFO [app.matcher:39] Started resume-JD matching process.
+[2025-07-02 08:54:31] INFO [app.matcher:40] Total resumes: 2, Total JDs: 1
+[2025-07-02 08:54:31] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-07-02 08:54:31] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-07-02 08:54:31] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:54:37] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-02 08:54:37] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
+[2025-07-02 08:54:37] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-07-02 08:54:37] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-07-02 08:54:38] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:54:38] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:54:40] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-02 08:54:40] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
+[2025-07-02 08:54:40] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
+[2025-07-02 08:54:40] INFO [app.tools.jd_json_jobmatching:33] Resume JSON: {"Name": "Not mentioned", "Contact Information": {"Email": "Not mentioned", "Phone": "Not mentioned", "LinkedIn": "Not mentioned"}, "Skills": {"Technical Skills": ["LangChain", "RAG system", "LLMs", "Java", "Python", "C++", "AI agent framework", "WhisperX", "LIPGAN", "React", "Flask", "DistilBERT", "RoBERTa", "ResNet50", "OpenCV", "K-means clustering", "CNN", "Geometric data analysis", "NLP"], "Soft Skills": ["Communication", "Problem-solving", "Teamwork", "Adaptability"]}, "Experience": [{"Job Title": "AI Engineer Intern", "Company": "RentPrompt", "Duration": "Dec 2024 - Present", "Responsibilities": ["Developed an agent using LangChain for multiple tool calls", "Integrated RAG system for complex user queries", "Built tools to extract and process information from diverse sources", "Engineered a modular AI agent framework"]}, {"Job Title": "ML Engineer Intern", "Company": "Curso.ai", "Duration": "Jun 2024 - May 2024", "Responsibilities": ["Developed a pipeline for audio replacement in 
+[2025-07-02 08:54:40] INFO [app.tools.jd_json_jobmatching:34] JD JSON: {"job_title": "Machine Learning Engineer", "required_skills": ["Python", "TensorFlow", "PyTorch", "scikit-learn", "NumPy", "pandas"], "preferred_skills": ["AWS", "GCP", "Azure"], "experience_required": "Not specified", "location": "Not specified", "job_type": "Not specified", "education_required": "Not specified", "responsibilities": ["Build and optimize machine learning models using Python, TensorFlow, PyTorch, or similar frameworks.", "Deploy models using cloud services (AWS, GCP, Azure).", "Process and analyze large datasets to derive actionable insights.", "Collaborate with product and engineering teams to integrate ML solutions into applications."]}
+[2025-07-02 08:54:40] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:54:41] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-02 08:54:41] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
+[2025-07-02 08:54:41] INFO [app.tools.jd_json_jobmatching:44] Output JSON: {"gpt_score": 20, "gpt_explanation": "The candidate has some relevant technical skills like Python, but lacks experience with key tools like TensorFlow, PyTorch, and cloud services. The candidate's experience and projects show potential, but additional training or experience may be needed for a better fit."}
+[2025-07-02 08:54:41] INFO [app.matcher:89] Stored match: 22B0745-4.pdf ↔ ML_engineer.txt (Score: 20)
+[2025-07-02 08:54:41] INFO [app.tools.parse_resume:67] Entering the resume parser function
+[2025-07-02 08:54:41] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:54:42] INFO [app.tools.parse_resume:47] ✅ Extracted text from PDF bytes
+[2025-07-02 08:54:42] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:54:48] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-02 08:54:48] INFO [app.tools.parse_resume:82] ✅ Successfully parsed resume
+[2025-07-02 08:54:48] INFO [app.tools.JD_parser:33] Entering the JD Parser function
+[2025-07-02 08:54:48] INFO [app.tools.JD_parser:48] ℹ️ Binary input was plain text, decoded successfully
+[2025-07-02 08:54:48] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:54:50] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-02 08:54:50] INFO [app.tools.JD_parser:74] ✅ Successfully parsed JD JSON.
+[2025-07-02 08:54:50] INFO [app.tools.jd_json_jobmatching:32] 📩 Invoking LLM with resume and job description JSON.
+[2025-07-02 08:54:50] INFO [app.tools.jd_json_jobmatching:33] Resume JSON: {"Name": "Manav Doshi", "Contact Information": {"Email": "pedoshimanav@gmail.com", "Phone": "+91 7506807326", "LinkedIn": "Manav Doshi"}, "Education": {"Degree": "B.Tech in Mechanical Engineering", "Institution": "Indian Institute of Technology (IIT) Bombay", "Graduation Date": "Nov 2020 - Present", "CGPA": "9.04/10.00"}, "Skills": ["Deep Learning", "Computer Vision", "Natural Language Processing", "Research", "Control Engineering"], "Experience": [{"Job Title": "Quasi-interpolation for Feedback Synthesis", "Company": "Indian Institute of Technology (IIT) Bombay", "Duration": "Mar 2022", "Responsibilities": ["Surveying literature on methods to obtain optimal feedback in LQR systems", "Implementing deep ReLU neural networks to obtain nonlinear approximations", "Implemented Quasi-interpolation schemes to obtain multidimensional feedback maps", "Analyzed inverted pendulum system with synthesised feedback", "Computing feedback on constrained LQR systems"]}, {"Job Title": "Senior Machine Le
+[2025-07-02 08:54:50] INFO [app.tools.jd_json_jobmatching:34] JD JSON: {"job_title": "Machine Learning Engineer", "required_skills": ["Python", "TensorFlow", "PyTorch", "scikit-learn", "NumPy", "pandas"], "preferred_skills": ["AWS", "GCP", "Azure"], "experience_required": "Not specified", "location": "Not specified", "job_type": "Not specified", "education_required": "Not specified", "responsibilities": ["Build and optimize machine learning models using Python, TensorFlow, PyTorch, or similar frameworks.", "Deploy models using cloud services (AWS, GCP, Azure).", "Process and analyze large datasets to derive actionable insights.", "Collaborate with product and engineering teams to integrate ML solutions into applications."]}
+[2025-07-02 08:54:50] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:54:52] INFO [httpx:1025] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-02 08:54:52] INFO [app.tools.jd_json_jobmatching:43] ✅ Successfully parsed LLM response.
+[2025-07-02 08:54:52] INFO [app.tools.jd_json_jobmatching:44] Output JSON: {"gpt_score": 60, "gpt_explanation": "The candidate has relevant skills in Python and deep learning, but lacks experience with specific frameworks like TensorFlow and PyTorch. Additionally, the candidate has experience in computer vision which aligns with the job responsibilities."}
+[2025-07-02 08:54:52] INFO [app.matcher:89] Stored match: Manav_Doshi_s_CV.pdf ↔ ML_engineer.txt (Score: 60)
+[2025-07-02 08:54:52] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:55:50] INFO [app.routes.email_route:92] Rejecting candidate: shivamkumar878758@gmail.com for ML_engineer.txt
+[2025-07-02 08:55:50] INFO [app.tools.email2:14] Entering the send email function
+[2025-07-02 08:55:50] INFO [app.tools.email2:29] this is from email :shivamkumar878758@gmail.com and this is pass :nrgrsavnbiamkiji
+[2025-07-02 08:55:50] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
+[2025-07-02 08:55:50] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:55:55] INFO [app.tools.email2:38] Email sent successfully to shivamkumar878758@gmail.com
+[2025-07-02 08:55:55] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:55:55] INFO [app.tools.email2:50] SMTP server connection closed.
+[2025-07-02 08:55:55] INFO [app.routes.email_route:74] Shortlisting candidate: shivamkumar878758@gmail.com for ML_engineer.txt
+[2025-07-02 08:55:55] INFO [app.tools.email2:14] Entering the send email function
+[2025-07-02 08:55:55] INFO [app.tools.email2:29] this is from email :shivamkumar878758@gmail.com and this is pass :nrgrsavnbiamkiji
+[2025-07-02 08:55:55] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
+[2025-07-02 08:56:00] INFO [app.tools.email2:38] Email sent successfully to shivamkumar878758@gmail.com
+[2025-07-02 08:56:00] INFO [app.tools.email2:50] SMTP server connection closed.
+[2025-07-02 08:56:00] INFO [app.routes.email_route:102] Emails sent successfully for 2 matches.
+[2025-07-02 08:56:00] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 08:57:47] ERROR [app.routes.schedule_interviews:64] Missing resume or JD for match 6864f3d1abded57d2ef0a8e1
+[2025-07-02 08:57:47] ERROR [app.routes.schedule_interviews:64] Missing resume or JD for match 6864f3dcabded57d2ef0a8e2
+[2025-07-02 08:57:47] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:01:09] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:01:09] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/routes/schedule_interviews.py'. Reloading...
+[2025-07-02 09:01:09] INFO [uvicorn.error:263] Shutting down
+[2025-07-02 09:01:09] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-02 09:01:09] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-02 09:01:09] INFO [uvicorn.error:93] Finished server process [37886]
+[2025-07-02 09:01:10] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:01:10] INFO [watchfiles.main:308] 3 changes detected
+[2025-07-02 09:01:11] INFO [uvicorn.error:83] Started server process [40809]
+[2025-07-02 09:01:11] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-02 09:01:11] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-02 09:01:11] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:02:00] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:02:00] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/routes/schedule_interviews.py'. Reloading...
+[2025-07-02 09:02:00] INFO [uvicorn.error:263] Shutting down
+[2025-07-02 09:02:00] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-02 09:02:00] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-02 09:02:00] INFO [uvicorn.error:93] Finished server process [40809]
+[2025-07-02 09:02:00] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:02:01] INFO [watchfiles.main:308] 2 changes detected
+[2025-07-02 09:02:01] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:02:01] INFO [uvicorn.error:83] Started server process [41027]
+[2025-07-02 09:02:01] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-02 09:02:01] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-02 09:03:06] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:03:06] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/routes/schedule_interviews.py'. Reloading...
+[2025-07-02 09:03:06] INFO [uvicorn.error:263] Shutting down
+[2025-07-02 09:03:06] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-02 09:03:06] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-02 09:03:06] INFO [uvicorn.error:93] Finished server process [41027]
+[2025-07-02 09:03:06] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:03:07] INFO [watchfiles.main:308] 2 changes detected
+[2025-07-02 09:03:07] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:03:07] INFO [uvicorn.error:83] Started server process [41295]
+[2025-07-02 09:03:07] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-02 09:03:07] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-02 09:04:35] INFO [app.tools.email2:14] Entering the send email function
+[2025-07-02 09:04:35] INFO [app.tools.email2:29] this is from email :shivamkumar878758@gmail.com and this is pass :nrgrsavnbiamkiji
+[2025-07-02 09:04:35] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
+[2025-07-02 09:04:35] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:04:39] INFO [app.tools.email2:38] Email sent successfully to shivamkumar878758@gmail.com
+[2025-07-02 09:04:40] INFO [app.tools.email2:50] SMTP server connection closed.
+[2025-07-02 09:04:40] INFO [app.routes.schedule_interviews:85] Updated proposed slots for match 6864f3d1abded57d2ef0a8e1
+[2025-07-02 09:04:40] INFO [app.routes.schedule_interviews:86] Sent slot selection email to shivamkumar878758@gmail.com for job ML_engineer.txt
+[2025-07-02 09:04:40] INFO [app.tools.email2:14] Entering the send email function
+[2025-07-02 09:04:40] INFO [app.tools.email2:29] this is from email :shivamkumar878758@gmail.com and this is pass :nrgrsavnbiamkiji
+[2025-07-02 09:04:40] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
+[2025-07-02 09:04:40] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:04:44] INFO [app.tools.email2:38] Email sent successfully to shivamkumar878758@gmail.com
+[2025-07-02 09:04:44] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:04:44] INFO [app.tools.email2:50] SMTP server connection closed.
+[2025-07-02 09:04:44] INFO [app.routes.schedule_interviews:85] Updated proposed slots for match 6864f3dcabded57d2ef0a8e2
+[2025-07-02 09:04:44] INFO [app.routes.schedule_interviews:86] Sent slot selection email to shivamkumar878758@gmail.com for job ML_engineer.txt
+[2025-07-02 09:09:18] INFO [watchfiles.main:308] 2 changes detected
+[2025-07-02 09:09:18] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:10:02] INFO [watchfiles.main:308] 2 changes detected
+[2025-07-02 09:10:03] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:10:03] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:10:17] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:10:17] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:14:43] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:14:43] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/routes/frontend_route.py'. Reloading...
+[2025-07-02 09:14:43] INFO [uvicorn.error:263] Shutting down
+[2025-07-02 09:14:43] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-02 09:14:43] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-02 09:14:43] INFO [uvicorn.error:93] Finished server process [41295]
+[2025-07-02 09:14:44] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:14:44] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:14:45] INFO [uvicorn.error:83] Started server process [43889]
+[2025-07-02 09:14:45] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-02 09:14:45] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-02 09:14:45] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:16:18] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:16:18] WARNING [uvicorn.error:55] WatchFiles detected changes in 'app/main.py'. Reloading...
+[2025-07-02 09:16:18] INFO [uvicorn.error:263] Shutting down
+[2025-07-02 09:16:18] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-02 09:16:18] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-02 09:16:18] INFO [uvicorn.error:93] Finished server process [43889]
+[2025-07-02 09:16:18] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:16:19] INFO [watchfiles.main:308] 2 changes detected
+[2025-07-02 09:16:19] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:16:19] INFO [uvicorn.error:83] Started server process [44253]
+[2025-07-02 09:16:19] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-02 09:16:19] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-02 09:16:20] INFO [watchfiles.main:308] 2 changes detected
+[2025-07-02 09:16:20] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:16:29] INFO [app.routes.schedule_interviews:121] Candidate confirmed slot for match 6864f3d1abded57d2ef0a8e1: 2025-07-03T14:30:00
+[2025-07-02 09:16:29] INFO [app.tools.email2:14] Entering the send email function
+[2025-07-02 09:16:29] INFO [app.tools.email2:29] this is from email :shivamkumar878758@gmail.com and this is pass :nrgrsavnbiamkiji
+[2025-07-02 09:16:29] INFO [app.tools.email2:33] Connecting to SMTP server smtp.gmail.com:587
+[2025-07-02 09:16:29] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:16:34] INFO [app.tools.email2:38] Email sent successfully to shivamkumar878758@gmail.com
+[2025-07-02 09:16:34] INFO [watchfiles.main:308] 1 change detected
+[2025-07-02 09:16:34] INFO [app.tools.email2:50] SMTP server connection closed.
+[2025-07-02 09:16:34] INFO [app.routes.schedule_interviews:128] Sent interview confirmation to shivamkumar878758@gmail.com for slot 2025-07-03T14:30:00
+[2025-07-02 09:46:40] INFO [uvicorn.error:263] Shutting down
+[2025-07-02 09:46:40] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-02 09:46:40] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-02 09:46:40] INFO [uvicorn.error:93] Finished server process [44253]
+[2025-07-02 09:46:40] INFO [uvicorn.error:116] Stopping reloader process [37866]
+[2025-07-03 07:41:46] INFO [uvicorn.error:83] Started server process [17650]
+[2025-07-03 07:41:46] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-03 07:41:46] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-03 07:41:46] INFO [uvicorn.error:215] Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[2025-07-03 07:45:50] INFO [app.routes.upload_jd:72] JD uploaded: software_engineer.txt, ID: 6866352e42392b9211562e01
+[2025-07-03 07:49:53] INFO [app.routes.jd_api:35] Retrieved JD: 6866352e42392b9211562e01
+[2025-07-03 07:49:53] INFO [app.routes.jd_api:35] Retrieved JD: 6866352e42392b9211562e01
+[2025-07-03 07:56:44] INFO [app.routes.jd_api:35] Retrieved JD: 6866352e42392b9211562e01
+[2025-07-03 07:56:44] INFO [app.routes.jd_api:35] Retrieved JD: 6866352e42392b9211562e01
+[2025-07-03 08:01:26] INFO [app.routes.upload_jd:72] JD uploaded: softwre.txt, ID: 686638d642392b9211562e0e
+[2025-07-03 08:03:17] INFO [uvicorn.error:263] Shutting down
+[2025-07-03 08:03:17] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-03 08:03:17] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-03 08:03:17] INFO [uvicorn.error:93] Finished server process [17650]
+[2025-07-03 08:04:52] INFO [uvicorn.error:83] Started server process [19503]
+[2025-07-03 08:04:52] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-03 08:04:52] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-03 08:04:52] INFO [uvicorn.error:215] Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[2025-07-03 08:05:52] INFO [app.routes.upload_jd:72] JD uploaded: software_engineer.txt, ID: 686639e0503baf2564d551e1
+[2025-07-03 08:07:19] INFO [app.routes.upload_jd:72] JD uploaded: software_eng.txt, ID: 68663a37503baf2564d551e4
+[2025-07-03 08:28:46] INFO [uvicorn.error:263] Shutting down
+[2025-07-03 08:28:47] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-03 08:28:47] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-03 08:28:47] INFO [uvicorn.error:93] Finished server process [19503]
+[2025-07-03 08:59:15] INFO [uvicorn.error:83] Started server process [23478]
+[2025-07-03 08:59:15] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-03 08:59:15] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-03 08:59:15] INFO [uvicorn.error:215] Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[2025-07-03 09:01:07] INFO [app.routes.upload_jd:72] JD uploaded: software_engineer.txt, ID: 686646d2af1cf24abe35837c
+[2025-07-03 09:01:20] INFO [app.routes.jd_api:35] Retrieved JD: 686646d2af1cf24abe35837c
+[2025-07-03 09:01:20] INFO [app.routes.jd_api:35] Retrieved JD: 686646d2af1cf24abe35837c
+[2025-07-03 09:04:17] INFO [uvicorn.error:263] Shutting down
+[2025-07-03 09:04:17] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-03 09:04:17] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-03 09:04:17] INFO [uvicorn.error:93] Finished server process [23478]
+[2025-07-03 09:04:37] INFO [uvicorn.error:83] Started server process [24589]
+[2025-07-03 09:04:37] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-03 09:04:37] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-03 09:04:37] INFO [uvicorn.error:215] Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[2025-07-03 09:05:51] INFO [app.routes.upload_jd:72] JD uploaded: software_engineer.txt, ID: 686647efdb3ae6e766ffecf1
+[2025-07-03 09:05:59] INFO [app.routes.jd_api:35] Retrieved JD: 686647efdb3ae6e766ffecf1
+[2025-07-03 09:05:59] INFO [app.routes.jd_api:35] Retrieved JD: 686647efdb3ae6e766ffecf1
+[2025-07-03 09:21:17] INFO [app.routes.upload_jd:72] JD uploaded: software_engineer.txt, ID: 68664b8ddb3ae6e766ffecf4
+[2025-07-03 09:21:26] INFO [app.routes.jd_api:35] Retrieved JD: 68664b8ddb3ae6e766ffecf4
+[2025-07-03 09:21:26] INFO [app.routes.jd_api:35] Retrieved JD: 68664b8ddb3ae6e766ffecf4
+[2025-07-03 09:24:37] INFO [uvicorn.error:263] Shutting down
+[2025-07-03 09:24:37] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-03 09:24:37] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-03 09:24:37] INFO [uvicorn.error:93] Finished server process [24589]
+[2025-07-03 09:24:45] INFO [uvicorn.error:83] Started server process [26045]
+[2025-07-03 09:24:45] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-03 09:24:45] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-03 09:24:45] INFO [uvicorn.error:215] Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[2025-07-03 09:25:26] INFO [app.routes.upload_jd:72] JD uploaded: software_eng.txt, ID: 68664c86f4612ad5829a526a
+[2025-07-03 09:25:38] INFO [app.routes.jd_api:35] Retrieved JD: 68664c86f4612ad5829a526a
+[2025-07-03 09:25:38] INFO [app.routes.jd_api:35] Retrieved JD: 68664c86f4612ad5829a526a
+[2025-07-03 09:50:54] INFO [uvicorn.error:263] Shutting down
+[2025-07-03 09:50:55] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-03 09:50:55] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-03 09:50:55] INFO [uvicorn.error:93] Finished server process [26045]
+[2025-07-03 09:54:13] INFO [uvicorn.error:83] Started server process [28751]
+[2025-07-03 09:54:13] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-03 09:54:13] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-03 09:54:13] INFO [uvicorn.error:215] Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[2025-07-03 09:54:56] INFO [app.connectors.s3_resume_connector:38] Found 0 metadata files in bucket.
+[2025-07-03 09:54:56] INFO [app.connectors.s3_resume_connector:38] Found 0 metadata files in bucket.
+[2025-07-03 09:55:37] INFO [app.routes.upload_jd:72] JD uploaded: software.txt, ID: 68665399bffc4e97d7a19a71
+[2025-07-03 09:55:56] INFO [app.routes.jd_api:35] Retrieved JD: 68665399bffc4e97d7a19a71
+[2025-07-03 09:55:56] INFO [app.routes.jd_api:35] Retrieved JD: 68665399bffc4e97d7a19a71
+[2025-07-03 09:56:16] INFO [app.connectors.s3_resume_connector:25] S3ResumeConnector initialized for bucket: my-first-bucket-09890
+[2025-07-03 09:56:16] INFO [app.connectors.s3_resume_connector:69] Inserting resume: 22B0745-4.pdf_1751536576.056632
+[2025-07-03 09:56:17] WARNING [app.connectors.s3_resume_connector:87] Failed to insert resume 22B0745-4.pdf: Object of type datetime is not JSON serializable
+[2025-07-03 10:01:08] INFO [uvicorn.error:263] Shutting down
+[2025-07-03 10:01:09] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-03 10:01:09] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-03 10:01:09] INFO [uvicorn.error:93] Finished server process [28751]
+[2025-07-03 10:01:21] INFO [uvicorn.error:83] Started server process [30188]
+[2025-07-03 10:01:21] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-03 10:01:21] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-03 10:01:21] INFO [uvicorn.error:215] Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[2025-07-03 10:01:35] INFO [app.routes.jd_api:35] Retrieved JD: 68665399bffc4e97d7a19a71
+[2025-07-03 10:01:35] INFO [app.routes.jd_api:35] Retrieved JD: 68665399bffc4e97d7a19a71
+[2025-07-03 10:01:58] INFO [app.connectors.s3_resume_connector:25] S3ResumeConnector initialized for bucket: my-first-bucket-09890
+[2025-07-03 10:01:58] INFO [app.connectors.s3_resume_connector:69] Inserting resume: Manav_Doshi_s_CV.pdf_1751536918.791435
+[2025-07-03 10:02:00] WARNING [app.connectors.s3_resume_connector:87] Failed to insert resume Manav_Doshi_s_CV.pdf: Object of type datetime is not JSON serializable
+[2025-07-03 10:13:36] INFO [uvicorn.error:263] Shutting down
+[2025-07-03 10:13:36] INFO [uvicorn.error:67] Waiting for application shutdown.
+[2025-07-03 10:13:36] INFO [uvicorn.error:76] Application shutdown complete.
+[2025-07-03 10:13:36] INFO [uvicorn.error:93] Finished server process [30188]
+[2025-07-03 10:15:30] INFO [uvicorn.error:83] Started server process [31394]
+[2025-07-03 10:15:30] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-03 10:15:30] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-03 10:15:30] INFO [uvicorn.error:215] Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[2025-07-03 10:15:49] INFO [app.connectors.s3_resume_connector:38] Found 0 metadata files in bucket.
+[2025-07-03 10:15:50] INFO [app.connectors.s3_resume_connector:38] Found 0 metadata files in bucket.
+[2025-07-03 10:16:27] INFO [app.routes.upload_jd:72] JD uploaded: software_engineer.txt, ID: 6866587b84c1e7967dd820f1
+[2025-07-03 10:16:45] INFO [app.routes.jd_api:35] Retrieved JD: 6866587b84c1e7967dd820f1
+[2025-07-03 10:16:45] INFO [app.routes.jd_api:35] Retrieved JD: 6866587b84c1e7967dd820f1
+[2025-07-03 10:17:03] INFO [app.connectors.s3_resume_connector:25] S3ResumeConnector initialized for bucket: my-first-bucket-09890
+[2025-07-03 10:17:03] INFO [app.connectors.s3_resume_connector:72] Inserting resume: 22B0745-4.pdf_1751537823.514174
+[2025-07-03 10:19:10] INFO [app.routes.jd_api:35] Retrieved JD: 6866587b84c1e7967dd820f1
+[2025-07-03 10:19:10] INFO [app.routes.jd_api:35] Retrieved JD: 6866587b84c1e7967dd820f1
+[2025-07-03 10:31:14] INFO [app.connectors.s3_resume_connector:38] Found 1 metadata files in bucket.
+[2025-07-03 10:31:15] ERROR [app.routes.recruiter_route:37] Error fetching resumes: 'str' object has no attribute 'isoformat'
+[2025-07-03 10:31:15] INFO [app.connectors.s3_resume_connector:38] Found 1 metadata files in bucket.
+[2025-07-03 10:31:15] ERROR [app.routes.recruiter_route:37] Error fetching resumes: 'str' object has no attribute 'isoformat'
+[2025-07-03 10:31:17] INFO [app.connectors.s3_resume_connector:38] Found 1 metadata files in bucket.
+[2025-07-03 10:31:18] ERROR [app.routes.recruiter_route:37] Error fetching resumes: 'str' object has no attribute 'isoformat'
+[2025-07-03 10:31:18] INFO [app.connectors.s3_resume_connector:38] Found 1 metadata files in bucket.
+[2025-07-03 10:31:18] ERROR [app.routes.recruiter_route:37] Error fetching resumes: 'str' object has no attribute 'isoformat'
+[2025-07-03 10:37:29] INFO [app.connectors.s3_resume_connector:38] Found 1 metadata files in bucket.
+[2025-07-03 10:37:29] ERROR [app.routes.recruiter_route:37] Error fetching resumes: 'str' object has no attribute 'isoformat'
+[2025-07-03 10:37:29] INFO [app.connectors.s3_resume_connector:38] Found 1 metadata files in bucket.
+[2025-07-03 10:37:29] ERROR [app.routes.recruiter_route:37] Error fetching resumes: 'str' object has no attribute 'isoformat'
+[2025-07-03 10:38:30] INFO [app.connectors.s3_resume_connector:25] S3ResumeConnector initialized for bucket: my-first-bucket-09890
+[2025-07-03 10:38:30] INFO [app.connectors.s3_resume_connector:72] Inserting resume: Akshat_Mehta_AmericanExpress_pg2.pdf_1751539110.26258
+[2025-07-03 10:39:04] INFO [app.connectors.s3_resume_connector:38] Found 2 metadata files in bucket.
+[2025-07-03 10:39:04] ERROR [app.routes.recruiter_route:37] Error fetching resumes: 'str' object has no attribute 'isoformat'
+[2025-07-03 10:39:04] INFO [app.connectors.s3_resume_connector:38] Found 2 metadata files in bucket.
+[2025-07-03 10:39:05] ERROR [app.routes.recruiter_route:37] Error fetching resumes: 'str' object has no attribute 'isoformat'
+[2025-07-03 10:39:08] INFO [app.connectors.s3_resume_connector:38] Found 2 metadata files in bucket.
+[2025-07-03 10:39:09] ERROR [app.routes.recruiter_route:37] Error fetching resumes: 'str' object has no attribute 'isoformat'
+[2025-07-03 10:39:09] INFO [app.connectors.s3_resume_connector:38] Found 2 metadata files in bucket.
+[2025-07-03 10:39:09] ERROR [app.routes.recruiter_route:37] Error fetching resumes: 'str' object has no attribute 'isoformat'
+[2025-07-03 11:38:25] INFO [app.connectors.s3_resume_connector:38] Found 2 metadata files in bucket.
+[2025-07-03 11:38:28] ERROR [app.routes.recruiter_route:37] Error fetching resumes: 'str' object has no attribute 'isoformat'
+[2025-07-03 11:38:28] INFO [app.connectors.s3_resume_connector:38] Found 2 metadata files in bucket.
+[2025-07-03 11:38:29] ERROR [app.routes.recruiter_route:37] Error fetching resumes: 'str' object has no attribute 'isoformat'
+[2025-07-03 17:41:37] INFO [uvicorn.error:318] Will watch for changes in these directories: ['/home/shivam/Intern_Work/HiringAntAgent']
+[2025-07-03 17:41:37] INFO [uvicorn.error:524] Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[2025-07-03 17:41:37] INFO [uvicorn.error:80] Started reloader process [3305] using WatchFiles
+[2025-07-03 17:41:39] INFO [uvicorn.error:83] Started server process [3336]
+[2025-07-03 17:41:39] INFO [uvicorn.error:48] Waiting for application startup.
+[2025-07-03 17:41:39] INFO [uvicorn.error:62] Application startup complete.
+[2025-07-03 17:41:40] INFO [watchfiles.main:308] 1 change detected
+[2025-07-03 17:41:40] INFO [watchfiles.main:308] 1 change detected
+[2025-07-03 17:42:33] INFO [watchfiles.main:308] 2 changes detected
+[2025-07-03 17:42:34] INFO [watchfiles.main:308] 1 change detected
+[2025-07-03 17:42:34] INFO [watchfiles.main:308] 1 change detected
+[2025-07-03 17:42:34] INFO [watchfiles.main:308] 1 change detected
+[2025-07-03 17:42:57] INFO [app.connectors.s3_resume_connector:38] Found 2 metadata files in bucket.
+[2025-07-03 17:42:57] INFO [watchfiles.main:308] 1 change detected
+[2025-07-03 17:42:57] ERROR [app.routes.recruiter_route:37] Error fetching resumes: 'str' object has no attribute 'isoformat'
+[2025-07-03 17:42:57] INFO [app.connectors.s3_resume_connector:38] Found 2 metadata files in bucket.
+[2025-07-03 17:42:58] ERROR [app.routes.recruiter_route:37] Error fetching resumes: 'str' object has no attribute 'isoformat'
+[2025-07-03 17:42:58] INFO [watchfiles.main:308] 1 change detected
+[2025-07-03 17:43:25] ERROR [app.routes.recruiter_route:72] Error fetching matches: localhost:27017: [Errno 111] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 30s, Topology Description: <TopologyDescription id: 6866c0d2fdad03f27d8e47bc, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [Errno 111] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+[2025-07-03 17:43:25] INFO [watchfiles.main:308] 1 change detected
+[2025-07-03 17:43:45] ERROR [app.routes.recruiter_route:72] Error fetching matches: localhost:27017: [Errno 111] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 30s, Topology Description: <TopologyDescription id: 6866c0d2fdad03f27d8e47bc, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [Errno 111] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+[2025-07-03 17:43:45] INFO [watchfiles.main:308] 1 change detected
+[2025-07-03 18:10:08] INFO [watchfiles.main:308] 2 changes detected
+[2025-07-03 18:10:09] INFO [watchfiles.main:308] 1 change detected
+[2025-07-03 18:10:09] INFO [watchfiles.main:308] 1 change detected
+[2025-07-03 18:11:44] INFO [watchfiles.main:308] 1 change detected
+[2025-07-03 18:11:45] INFO [watchfiles.main:308] 1 change detected
+[2025-07-03 18:11:45] INFO [watchfiles.main:308] 1 change detected

@@ -2,14 +2,18 @@ import logging
 from fastapi import APIRouter, Form, Request, status
 from fastapi.responses import PlainTextResponse
 from typing import List
+from bson import ObjectId
+
 from app.tools.email2 import send_email
 from app.config import CONFIG
-from app.db import matches_collection, resumes_collection, jds_collection
-from bson import ObjectId
+from app.db import matches_collection, jds_collection
+from app.connectors.factory import get_resume_connector
 
 logger = logging.getLogger(__name__)
 email_router = APIRouter()
 THRESHOLD = CONFIG["threshold"]
+resume_connector = get_resume_connector()
+
 
 @email_router.post("/send-mails")
 async def send_emails(
@@ -28,15 +32,29 @@ async def send_emails(
 
     object_ids = [ObjectId(mid) for mid in matches]
 
-    raw_matches = matches_collection.find({
+    raw_matches = list(matches_collection.find({
         "_id": {"$in": object_ids},
         "email_status": "Pending"
-    })
+    }))
 
+    if not raw_matches:
+        return PlainTextResponse("No pending matches found.", status_code=status.HTTP_200_OK)
+
+    # ------------------  Batch Fetch Resumes -------------------
+    resume_ids = [str(match["resume_id"]) for match in raw_matches]
+    resumes = resume_connector.get_resumes_by_ids(resume_ids)
+    resumes_by_id = {resume_connector.get_id(res): res for res in resumes}
+
+    # ------------------  Batch Fetch JDs -----------------------
+    jd_ids = list({match["jd_id"] for match in raw_matches})  # Unique jd_ids
+    jds_cursor = jds_collection.find({"_id": {"$in": jd_ids}})
+    jds_by_id = {jd["_id"]: jd for jd in jds_cursor}
+
+    # ------------------  Process and Send Emails ----------------
     sent_count = 0
     for match in raw_matches:
-        resume = resumes_collection.find_one({"_id": match["resume_id"]})
-        jd = jds_collection.find_one({"_id": match["jd_id"]})
+        resume = resumes_by_id.get(str(match["resume_id"]))
+        jd = jds_by_id.get(match["jd_id"])
 
         if not resume or not jd:
             logger.warning(f"Missing resume or JD for match: {match['_id']}")
@@ -54,7 +72,7 @@ async def send_emails(
             subject = CONFIG["email_templates"]["shortlist"]["subject"].format(job=job)
             body = CONFIG["email_templates"]["shortlist"]["body"].format(job=job)
             logger.info(f"Shortlisting candidate: {email} for {job}")
-            
+
             success = send_email(from_email, email, subject, body)
 
             if success:
@@ -78,6 +96,7 @@ async def send_emails(
                 {"_id": match["_id"]},
                 {"$set": {"email_status": "Sent"}}
             )
+
         sent_count += 1
 
     logger.info(f"Emails sent successfully for {sent_count} matches.")

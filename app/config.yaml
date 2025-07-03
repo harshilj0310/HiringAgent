@@ -5,7 +5,7 @@ jd_upload_folder: "app/uploads/jd"
 allowed_extensions_resume: ["pdf", "doc", "docx"]
 allowed_extensions_JD: ["txt"]
 max_file_size_mb: 10
-threshold: 70
+threshold: 50
 
 logging:
   log_file: "logs/app.log"

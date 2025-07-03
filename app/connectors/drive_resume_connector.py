@@ -1,8 +1,8 @@
-from app.connectors.base_resume_connector import ResumeConnector
+from app.connectors.base import BaseResumeConnector
 from app.connectors.drive_auth import get_drive_service
 import base64
 
-class GoogleDriveResumeConnector(ResumeConnector):
+class GoogleDriveResumeConnector(BaseResumeConnector):
     def __init__(self, folder_id: str):
         self.folder_id = folder_id
         self.service = get_drive_service()

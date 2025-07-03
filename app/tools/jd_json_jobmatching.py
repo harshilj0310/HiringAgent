@@ -30,8 +30,8 @@ chain = match_prompt | llm
 def match_parsed_resume_to_job(resume_json, jd_json):
     try:
         logger.info("📩 Invoking LLM with resume and job description JSON.")
-        logger.debug(f"Resume JSON: {json.dumps(resume_json)[:1000]}")
-        logger.debug(f"JD JSON: {json.dumps(jd_json)[:1000]}")
+        logger.info(f"Resume JSON: {json.dumps(resume_json)[:1000]}")
+        logger.info(f"JD JSON: {json.dumps(jd_json)[:1000]}")
 
         response = chain.invoke({
             "resume_json": json.dumps(resume_json),
@@ -41,6 +41,7 @@ def match_parsed_resume_to_job(resume_json, jd_json):
         try:
             output = json.loads(response.content.strip())
             logger.info("✅ Successfully parsed LLM response.")
+            logger.info(f"Output JSON: {json.dumps(output)[:1000]}")
         except json.JSONDecodeError as je:
             logger.error(f"❌ Failed to parse JSON from LLM: {je}")
             return {

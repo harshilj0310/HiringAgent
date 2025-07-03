@@ -34,7 +34,7 @@ export default function RecruiterSendEmails() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [matches, setMatches] = useState<Match[]>([]);
-  const SCORE_THRESHOLD = 70;
+  const SCORE_THRESHOLD = 50;
 
   // Load pending email matches on component mount
   useEffect(() => {

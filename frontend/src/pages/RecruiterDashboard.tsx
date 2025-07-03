@@ -54,7 +54,7 @@ export default function RecruiterDashboard() {
   const [message, setMessage] = useState("");
 
   // Only show matches with score > 70 (or 0.7 if 0-1)
-  const SCORE_THRESHOLD = 70;
+  const SCORE_THRESHOLD = 50;
   const filteredMatches = matches.filter((m) => {
     const scorePercent = m.score > 1 ? m.score : m.score * 100;
     return scorePercent > SCORE_THRESHOLD;

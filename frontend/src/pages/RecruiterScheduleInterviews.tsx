@@ -33,7 +33,7 @@ interface TimeSlot {
   time: string;
 }
 
-const SCORE_THRESHOLD = 70;
+const SCORE_THRESHOLD = 50;
 
 export default function RecruiterScheduleInterviews() {
   const navigate = useNavigate();

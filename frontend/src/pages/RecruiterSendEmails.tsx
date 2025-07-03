@@ -34,6 +34,7 @@ export default function RecruiterSendEmails() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [matches, setMatches] = useState<Match[]>([]);
+  const SCORE_THRESHOLD = 70;
 
   // Load pending email matches on component mount
   useEffect(() => {
@@ -43,7 +44,12 @@ export default function RecruiterSendEmails() {
   const loadPendingMatches = async () => {
     try {
       const data = await apiRequest(API_ENDPOINTS.GET_PENDING_EMAIL_MATCHES);
-      setMatches(data.matches || []);
+      // Filter out candidates with score < 70 (or 0.7 if score is 0-1)
+      const filtered = (data.matches || []).filter((m: Match) => {
+        const scorePercent = m.score > 1 ? m.score : m.score * 100;
+        return scorePercent >= SCORE_THRESHOLD;
+      });
+      setMatches(filtered);
     } catch (error) {
       console.error('Failed to load pending matches:', error);
       // Keep mock data if API fails
@@ -91,6 +97,12 @@ export default function RecruiterSendEmails() {
     return "bg-red-500/10 border-red-500/20";
   };
 
+  // Helper to display score as percentage
+  const getDisplayScore = (score: number) => {
+    // If score is 0-1, multiply by 100; if already 0-100, use as is
+    return score > 1 ? Math.round(score) : Math.round(score * 100);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -123,8 +135,12 @@ export default function RecruiterSendEmails() {
         navigate("/recruiter-dashboard");
       }, 3000);
       
-    } catch (error: any) {
-      setMessage(error.message || "Error sending emails. Please try again.");
+    } catch (error: unknown) {
+      if (typeof error === 'object' && error && 'message' in error) {
+        setMessage((error as { message?: string }).message || "Error sending emails. Please try again.");
+      } else {
+        setMessage("Error sending emails. Please try again.");
+      }
     } finally {
       setLoading(false);
     }
@@ -281,26 +297,32 @@ export default function RecruiterSendEmails() {
             <div className="lg:col-span-2">
               <div className="glass-effect rounded-xl p-6">
                 <h2 className="text-xl font-semibold text-white mb-6">Matched Candidates</h2>
-                
+                <div className="flex items-center space-x-2 mb-2">
+                  <Checkbox
+                    id="select-all"
+                    checked={selectedMatches.size === matches.length && matches.length > 0}
+                    onCheckedChange={handleSelectAll}
+                  />
+                  <Label htmlFor="select-all" className="text-gray-400 text-sm">
+                    Select All ({matches.length} candidates)
+                  </Label>
+                </div>
                 <div className="space-y-4">
                   {matches.map((match) => (
                     <div key={match._id} className="bg-gray-800/30 rounded-lg p-4 border border-gray-700">
                       <div className="flex items-start space-x-4">
                         <Checkbox
-                          id={match._id}
                           checked={selectedMatches.has(match._id)}
                           onCheckedChange={(checked) => handleMatchSelection(match._id, checked as boolean)}
                           className="mt-1"
                         />
-                        
                         <div className="flex-1">
                           <div className="flex items-center justify-between mb-2">
                             <h3 className="text-lg font-semibold text-white">{match.candidate_name}</h3>
                             <span className={`px-3 py-1 rounded-full text-sm font-medium border ${getScoreBg(match.score)} ${getScoreColor(match.score)}`}>
-                              {Math.round(match.score * 100)}% Match
+                              {getDisplayScore(match.score)}% Match
                             </span>
                           </div>
-                          
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm mb-3">
                             <div>
                               <span className="text-gray-400">Email:</span>
@@ -311,7 +333,6 @@ export default function RecruiterSendEmails() {
                               <p className="text-white">{match.resume_filename}</p>
                             </div>
                           </div>
-                          
                           <div className="bg-gray-700/30 rounded-lg p-3">
                             <p className="text-gray-300 text-sm">{match.explanation}</p>
                           </div>

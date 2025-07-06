@@ -15,9 +15,7 @@ import {
   X
 } from "lucide-react";
 import { apiRequest, API_ENDPOINTS } from "@/lib/api";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 interface Match {
   _id: string;
@@ -111,11 +109,7 @@ export default function RecruiterScheduleInterviews() {
     return "bg-red-500/10 border-red-500/20";
   };
 
-  const getDisplayScore = (score: number) => {
-    // If score is already a percentage (0-1), multiply by 100
-    // If score is already 0-100, use as is
-    return score > 1 ? Math.round(score) : Math.round(score * 100);
-  };
+
 
   const handleSelectMatch = (id: string) => {
     setSelectedMatches((prev) =>
@@ -155,21 +149,17 @@ export default function RecruiterScheduleInterviews() {
       setTimeout(() => {
         navigate("/recruiter-dashboard");
       }, 3000);
-    } catch (error: any) {
-      setMessage(error.message || "Error scheduling interviews. Please try again.");
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Error scheduling interviews. Please try again.";
+      setMessage(errorMessage);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black">
-      {/* Background Effects */}
-      <div className="absolute inset-0">
-        <div className="absolute top-20 left-20 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-20 w-80 h-80 bg-blue-500/5 rounded-full blur-3xl"></div>
-      </div>
-
+    <div className="min-h-screen bg-black relative">
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none z-0" />
       <div className="relative z-10 min-h-screen p-6">
         <div className="max-w-6xl mx-auto">
           {/* Header */}
@@ -215,8 +205,7 @@ export default function RecruiterScheduleInterviews() {
                       type="button"
                       onClick={addTimeSlot}
                       size="sm"
-                      variant="outline"
-                      className="border-gray-600 text-gray-300 hover:bg-gray-700"
+                      className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white border-0 shadow-lg hover:shadow-green-500/25 transition-all duration-200"
                     >
                       <Plus className="h-4 w-4 mr-1" />
                       Add Slot

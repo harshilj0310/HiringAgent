@@ -28,7 +28,12 @@ def get_resumes():
                 "graduation": resume.get("graduation", ""),
                 "college_name": resume.get("college_name", ""),
                 "preferred_location": resume.get("preferred_location", ""),
-                "uploaded_at": resume.get("uploaded_at", datetime.utcnow()).isoformat() if resume.get("uploaded_at") else ""
+                "uploaded_at": resume.get("uploaded_at", datetime.utcnow()).isoformat() if resume.get("uploaded_at") else "",
+                "jd_id": str(resume.get("jd_id", "")),  # Include jd_id field
+                "file_id": str(resume.get("file_id", "")),  # Include file_id field
+                "job_description_title": resume.get("job_description_title", ""),  # Include job_description_title field
+                "size_bytes": resume.get("size_bytes", 0),  # Include size_bytes field
+                "extension": resume.get("extension", "")  # Include extension field
             }
             formatted_resumes.append(formatted_resume)
         

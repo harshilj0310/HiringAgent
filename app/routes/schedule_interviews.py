@@ -66,8 +66,8 @@ async def handle_schedule_interviews(request: Request):
 
         job_title = jd.get("job_title", jd.get("filename", "Unknown"))
         candidate_email = resume.get("email")
-        backend_url = "http://localhost:8000"
-        confirm_link = f"{backend_url}/confirm-slot/{match_id_str}"
+        frontend_url = "http://localhost:5173"
+        confirm_link = f"{frontend_url}/confirm-slot/{match_id_str}"
 
         subject = CONFIG["email_templates"]["slot_selection"]["subject"].format(job=job_title)
         body = CONFIG["email_templates"]["slot_selection"]["body"].format(job=job_title, confirm_link=confirm_link)

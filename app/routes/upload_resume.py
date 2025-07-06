@@ -16,6 +16,7 @@ MAX_FILE_SIZE = 5 * 1024 * 1024  # 5 MB
 @resume_router.post("/upload-resume")
 async def upload_resume(
     resume: UploadFile = File(...),
+    jd_id: str = Form(...),
     job_description_title: str = Form(...),
     email: str = Form(...),
     mobile: str = Form(...),
@@ -44,6 +45,7 @@ async def upload_resume(
     try:       
         uploaded_time = datetime.utcnow()
         metadata = {
+            "jd_id": jd_id,
             "filename": filename,
             "uploaded_at": uploaded_time,
             "size_bytes": len(file_data),
@@ -53,7 +55,7 @@ async def upload_resume(
             "mobile": mobile,
             "experience": experience,
             "graduation": graduation,
-            "college": college_name,
+            "college_name": college_name,
             "preferred_location": preferred_location
         }
         resume_connector = get_resume_connector()

@@ -39,8 +39,9 @@ def perform_resume_jd_matching():
     logger.info("Started resume-JD matching process.")
     logger.info(f"Total resumes: {len(resumes)}, Total JDs: {len(jds)}")
 
-    for resume in resumes:
-        for jd in jds:
+    for jd in jds:
+        relevant_resumes = [r for r in resumes if str(r["jd_id"]) == str(jd["_id"])]
+        for resume in relevant_resumes:
             resume_hash = generate_resume_hash(resume)
             jd_hash = generate_jd_hash(jd)
             combined_hash = f"{resume_hash}:{jd_hash}"

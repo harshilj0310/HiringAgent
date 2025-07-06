@@ -32,7 +32,9 @@ async def confirm_slot_page(request: Request, match_id: str):
         "candidate_email": candidate_email
     })
 
-
+@frontend_router.get("/apply", response_class=HTMLResponse)
+async def serve_form(request: Request):
+    return templates.TemplateResponse("index.html", {"request": request})
 # @frontend_router.get("/send-mails", response_class=HTMLResponse)
 # async def email_form(request: Request):
 #     logger.info("Rendering email form page.")

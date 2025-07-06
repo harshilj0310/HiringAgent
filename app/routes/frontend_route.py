@@ -1,22 +1,19 @@
-import logging
-from fastapi import APIRouter, Request
-from fastapi.responses import HTMLResponse, PlainTextResponse
-from fastapi.templating import Jinja2Templates
+from fastapi import APIRouter, Request, Form
+from fastapi.responses import PlainTextResponse
 from bson import ObjectId
 from app.db import matches_collection, jds_collection
 from app.connectors.factory import get_resume_connector
+from app.config import CONFIG
+from app.tools.email2 import send_email
 
-logger = logging.getLogger(__name__)
 frontend_router = APIRouter()
-templates = Jinja2Templates(directory="app/templates")
 resume_connector = get_resume_connector()
 
-@frontend_router.get("/confirm-slot/{match_id}", response_class=HTMLResponse)
-async def confirm_slot_page(request: Request, match_id: str):
+@frontend_router.get("/api/confirm-slot/{match_id}")
+async def confirm_slot_api(match_id: str):
     match = matches_collection.find_one({"_id": ObjectId(match_id)})
     if not match or "interview_details" not in match:
-        logger.warning(f"No interview details for match {match_id}")
-        return PlainTextResponse("Invalid match or no proposed slots found.", status_code=404)
+        return {"error": "Invalid match or no proposed slots found."}
 
     slots = match["interview_details"].get("proposed_slots", [])
     resume_list = resume_connector.get_resumes_by_ids([str(match["resume_id"])] or [])
@@ -25,47 +22,45 @@ async def confirm_slot_page(request: Request, match_id: str):
     job_title = jd.get("job_title", jd.get("filename", "Unknown")) if jd else "Unknown"
     candidate_email = resume.get("email") if resume else "Unknown"
 
-    return templates.TemplateResponse("confirm_slot.html", {
-        "request": request,
-        "slots": slots,
+    return {
         "job_title": job_title,
-        "candidate_email": candidate_email
-    })
+        "candidate_email": candidate_email,
+        "slots": slots
+    }
 
-@frontend_router.get("/apply", response_class=HTMLResponse)
-async def serve_form(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
-# @frontend_router.get("/send-mails", response_class=HTMLResponse)
-# async def email_form(request: Request):
-#     logger.info("Rendering email form page.")
-#     pending_matches = list(matches_collection.find({"email_status": "Pending"}))
+@frontend_router.post("/api/confirm-slot/{match_id}")
+async def confirm_slot_post(match_id: str, request: Request):
+    form = await request.form()
+    selected_slot = form.get("selected_slot")
 
-#     resume_ids = [str(match["resume_id"]) for match in pending_matches]
-#     resumes = resume_connector.get_resumes_by_ids(resume_ids)
-#     resume_map = {res["_id"]: res for res in resumes}
+    match = matches_collection.find_one({"_id": ObjectId(match_id)})
+    if not match or "interview_details" not in match:
+        return PlainTextResponse("Invalid match or no proposed slots found.", status_code=404)
 
-#     matches_display = []
-#     for match in pending_matches:
-#         resume = resume_map.get(match["resume_id"])
-#         jd = jds_collection.find_one({"_id": match["jd_id"]})
-#         matches_display.append({
-#             "id": str(match["_id"]),
-#             "resume_filename": resume.get("filename", "Unknown") if resume else "Unknown",
-#             "job_title": jd.get("job_title", jd.get("filename", "Unknown")) if jd else "Unknown",
-#             "score": match.get("match_result", {}).get("score", 0),
-#             "explanation": match.get("match_result", {}).get("explanation", "No explanation provided")
-#         })
+    if not selected_slot:
+        return PlainTextResponse("No slot selected.", status_code=400)
 
-#     return templates.TemplateResponse("send_emails.html", {"request": request, "matches": matches_display})
+    resume = resume_connector.get_resume_by_id(match["resume_id"])
+    jd = jds_collection.find_one({"_id": match["jd_id"]})
+    job_title = jd.get("job_title", jd.get("filename", "Unknown"))
+    candidate_email = resume.get("email")
 
+    update_result = matches_collection.update_one(
+        {"_id": ObjectId(match_id), "interview_status": "SLOT_PROPOSED"},
+        {"$set": {
+            "interview_status": "SCHEDULED",
+            "interview_details.confirmed_slot": selected_slot
+        }}
+    )
 
-# @frontend_router.get("/trigger-match", response_class=HTMLResponse)
-# async def trigger_match_page(request: Request):
-#     return templates.TemplateResponse("trigger_match.html", {"request": request})
-
-
-# @frontend_router.get("/student-portal", response_class=HTMLResponse)
-# async def student_analysis_page(request: Request):
-#     """Serve the student portal page for resume analysis"""
-#     logger.info("Rendering student analysis portal page.")
-#     return templates.TemplateResponse("student_analysis.html", {"request": request})
+    if update_result.modified_count == 1:
+        subject = CONFIG["email_templates"]["interview_confirmation"]["subject"].format(job=job_title)
+        body = CONFIG["email_templates"]["interview_confirmation"]["body"].format(job=job_title, slot=selected_slot)
+        sender_email = match.get("sender_email", CONFIG["default_sender_email"])
+        success = send_email(sender_email, candidate_email, subject, body)
+        if success:
+            return PlainTextResponse("Your slot has been confirmed. A confirmation email has been sent.", status_code=200)
+        else:
+            return PlainTextResponse("Slot confirmed, but failed to send confirmation email.", status_code=500)
+    else:
+        return PlainTextResponse("Failed to confirm your slot. Please try again.", status_code=500)

@@ -6,16 +6,16 @@ export const API_ENDPOINTS = {
   TRIGGER_MATCHING: '/trigger-matching',
   SEND_EMAILS: '/send-mails',
   SCHEDULE_INTERVIEWS: '/schedule-interviews',
-  CONFIRM_SLOT: '/confirm-slot',
+  CONFIRM_SLOT: '/api/confirm-slot',
   GET_RESUMES: '/api/resumes',
   GET_MATCHES: '/api/matches',
   GET_PENDING_EMAIL_MATCHES: '/api/matches/pending-emails',
   GET_SENT_EMAIL_MATCHES: '/api/matches/sent-emails',
   // Job Aspirant endpoints
   GET_AVAILABLE_JOBS: '/job-aspirant/available-jobs',
-  APPLY_ALL_JOBS: '/job-aspirant/apply-all-jobs',
-  APPLY_SPECIFIC_JOB: '/job-aspirant/apply-specific-job',
-  GET_JD_BY_ID: '/api/jd',
+  // JD Management endpoints
+  GET_ALL_JDS: '/api/jd/all',
+  GET_JD_BY_ID: '/api/jd/get',
 } as const;
 
 
@@ -44,6 +44,7 @@ export const apiRequest = async (endpoint: string, options: RequestInit = {}) =>
         const errorData = await response.json();
         errorMessage = errorData.error || errorData.message || errorMessage;
       } catch {
+        // Ignore JSON parsing errors, use default error message
       }
       throw new Error(errorMessage);
     }

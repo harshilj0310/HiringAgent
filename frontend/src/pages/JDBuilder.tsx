@@ -276,39 +276,38 @@ export default function JDBuilder() {
                     </div>
                   </div>
                 )}
-                {/* Generated URL */}
-                {generatedUrl && (
-                  <div className="mt-6 p-4 bg-blue-500/10 border border-blue-500/20 rounded-xl">
-                    <h4 className="text-blue-400 font-semibold mb-2">Generated URL:</h4>
-                    <div className="flex items-center space-x-2">
-                      <Input
-                        value={generatedUrl}
-                        readOnly
-                        className="bg-gray-800/50 border-gray-600 text-white"
-                      />
-                      <Button
-                        onClick={copyToClipboard}
-                        variant="outline"
-                        size="sm"
-                        className="border-blue-500 text-blue-400 hover:bg-blue-500/10"
-                      >
-                        {copied ? (
-                          <CheckCircle className="h-4 w-4" />
-                        ) : (
-                          <Copy className="h-4 w-4" />
-                        )}
-                      </Button>
-                    </div>
-                    <p className="text-blue-300 text-sm mt-2">
-                      Share this URL with job aspirants to apply for this position
-                    </p>
-                  </div>
-                )}
               </div>
             </div>
-            {/* Tips Section */}
+            {/* Generated URL Section (right column) */}
             <div className="lg:col-span-1">
-              <div className="sticky top-8">
+              {generatedUrl ? (
+                <div className="glass-effect rounded-xl p-6 border border-blue-500/20 bg-blue-500/5">
+                  <h2 className="text-lg font-bold text-blue-400 mb-2 flex items-center">
+                    <CheckCircle className="mr-2 h-5 w-5 text-blue-400" />
+                    Generated URL
+                  </h2>
+                  <Input
+                    value={generatedUrl}
+                    readOnly
+                    className="bg-gray-800/50 border-gray-600 text-white font-mono text-sm mb-2"
+                  />
+                  <Button
+                    onClick={copyToClipboard}
+                    variant="outline"
+                    size="sm"
+                    className="border-blue-500 text-blue-400 hover:bg-blue-500/10"
+                  >
+                    {copied ? (
+                      <CheckCircle className="h-4 w-4" />
+                    ) : (
+                      <Copy className="h-4 w-4" />
+                    )}
+                  </Button>
+                  <p className="text-blue-300 text-xs mt-2">
+                    Share this URL with job aspirants to apply for this position
+                  </p>
+                </div>
+              ) : (
                 <div className="glass-effect rounded-xl p-6 border border-white/10">
                   <h2 className="text-xl md:text-2xl font-bold text-white mb-2 flex items-center">
                     <CheckCircle className="mr-2 h-5 w-5 text-green-400" />
@@ -341,7 +340,7 @@ export default function JDBuilder() {
                     </li>
                   </ul>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>

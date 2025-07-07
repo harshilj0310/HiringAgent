@@ -7,6 +7,7 @@ import JDBuilder from './pages/JDBuilder';
 import RecruiterSendEmails from './pages/RecruiterSendEmails';
 import RecruiterScheduleInterviews from './pages/RecruiterScheduleInterviews';
 import ConfirmSlot from './pages/ConfirmSlot';
+import AIMatches from './pages/AIMatches';
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
           <Route path="/recruiter-send-emails" element={<RecruiterSendEmails />} />
           <Route path="/recruiter-schedule-interviews" element={<RecruiterScheduleInterviews />} />
           <Route path="/confirm-slot/:matchId" element={<ConfirmSlot />} />
+          <Route path="/ai-matches" element={<AIMatches />} />
         </Routes>
       </div>
     </Router>

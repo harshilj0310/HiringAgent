@@ -25,6 +25,9 @@ export default defineConfig({
       '/job-aspirant/apply-specific-job': 'http://localhost:8000',
       // Proxy JD file preview endpoint
       '/preview-jd-file': 'http://localhost:8000',
+      // Proxy resume preview and download endpoints
+      '/api/preview-resume': 'http://localhost:8000',
+      '/api/download-resume': 'http://localhost:8000',
     }
   }
 })

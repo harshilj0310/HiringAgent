@@ -54,6 +54,23 @@ class MongoResumeConnector(BaseResumeConnector):
             print(f"⚠️ Failed to fetch resume by id: {e}")
             return None
 
+    def get_resume_file_content(self, resume_id: str) -> bytes:
+        try:
+            object_id = ObjectId(resume_id)
+            resume = self.resumes.find_one({"_id": object_id})
+            
+            if not resume or "file_id" not in resume:
+                return None
+            
+            file_id = resume["file_id"]
+            if isinstance(file_id, str):
+                file_id = ObjectId(file_id)
+            
+            return self.fs.get(file_id).read()
+        except Exception as e:
+            print(f"⚠️ Failed to fetch resume file content: {e}")
+            return None
+
     @staticmethod    
     def get_id(record: dict):
         return str(record["_id"])

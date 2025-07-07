@@ -237,7 +237,7 @@ async def job_aspirant_apply_specific_job(
             "size_bytes": len(file_data),
             "extension": filename.rsplit('.', 1)[1].lower(),
             "application_type": "apply_specific_job",
-            "target_jd_id": jd_id
+            "jd_id": jd_id
         }
         
         resume_id = resume_connector.insert_resume(resume_doc,file_data)

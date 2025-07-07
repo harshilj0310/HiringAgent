@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Save, Copy, CheckCircle, Loader2, FileText, Building2 } from "lucide-react";
+import { ArrowLeft, Save, Copy, CheckCircle, Loader2, FileText, Building2} from "lucide-react";
 import { apiRequest, API_ENDPOINTS } from "@/lib/api";
 import JoditEditor from "jodit-react";
 
@@ -86,14 +86,8 @@ export default function JDBuilder() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black">
-      {/* Background Effects */}
-      <div className="absolute inset-0">
-        <div className="absolute top-20 left-20 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-20 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-500/5 rounded-full blur-3xl"></div>
-      </div>
-
+    <div className="min-h-screen bg-black relative">
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none z-0" />
       <div className="relative z-10 min-h-screen p-6">
         <div className="max-w-7xl mx-auto">
           {/* Header */}
@@ -126,10 +120,10 @@ export default function JDBuilder() {
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {/* Basic Information */}
                   <div className="space-y-4">
-                    <h3 className="text-lg font-semibold text-white flex items-center">
+                    <h2 className="text-xl md:text-2xl font-bold text-white mb-2 flex items-center">
                       <Building2 className="mr-2 h-5 w-5 text-blue-400" />
                       Job Information
-                    </h3>
+                    </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
                         <Label className="text-gray-300">Job Title *</Label>
@@ -207,10 +201,10 @@ export default function JDBuilder() {
                   </div>
                   {/* Job Description Editor */}
                   <div className="space-y-4">
-                    <h3 className="text-lg font-semibold text-white flex items-center">
+                    <h2 className="text-xl md:text-2xl font-bold text-white mb-2 flex items-center">
                       <FileText className="mr-2 h-5 w-5 text-green-400" />
                       Job Description *
-                    </h3>
+                    </h2>
                     <div className="border border-gray-600 rounded-lg overflow-hidden">
                       <JoditEditor
                         ref={editor}
@@ -282,44 +276,43 @@ export default function JDBuilder() {
                     </div>
                   </div>
                 )}
-                {/* Generated URL */}
-                {generatedUrl && (
-                  <div className="mt-6 p-4 bg-blue-500/10 border border-blue-500/20 rounded-xl">
-                    <h4 className="text-blue-400 font-semibold mb-2">Generated URL:</h4>
-                    <div className="flex items-center space-x-2">
-                      <Input
-                        value={generatedUrl}
-                        readOnly
-                        className="bg-gray-800/50 border-gray-600 text-white"
-                      />
-                      <Button
-                        onClick={copyToClipboard}
-                        variant="outline"
-                        size="sm"
-                        className="border-blue-500 text-blue-400 hover:bg-blue-500/10"
-                      >
-                        {copied ? (
-                          <CheckCircle className="h-4 w-4" />
-                        ) : (
-                          <Copy className="h-4 w-4" />
-                        )}
-                      </Button>
-                    </div>
-                    <p className="text-blue-300 text-sm mt-2">
-                      Share this URL with job aspirants to apply for this position
-                    </p>
-                  </div>
-                )}
               </div>
             </div>
-            {/* Tips Section */}
+            {/* Generated URL Section (right column) */}
             <div className="lg:col-span-1">
-              <div className="sticky top-8">
+              {generatedUrl ? (
+                <div className="glass-effect rounded-xl p-6 border border-blue-500/20 bg-blue-500/5">
+                  <h2 className="text-lg font-bold text-blue-400 mb-2 flex items-center">
+                    <CheckCircle className="mr-2 h-5 w-5 text-blue-400" />
+                    Generated URL
+                  </h2>
+                  <Input
+                    value={generatedUrl}
+                    readOnly
+                    className="bg-gray-800/50 border-gray-600 text-white font-mono text-sm mb-2"
+                  />
+                  <Button
+                    onClick={copyToClipboard}
+                    variant="outline"
+                    size="sm"
+                    className="border-blue-500 text-blue-400 hover:bg-blue-500/10"
+                  >
+                    {copied ? (
+                      <CheckCircle className="h-4 w-4" />
+                    ) : (
+                      <Copy className="h-4 w-4" />
+                    )}
+                  </Button>
+                  <p className="text-blue-300 text-xs mt-2">
+                    Share this URL with job aspirants to apply for this position
+                  </p>
+                </div>
+              ) : (
                 <div className="glass-effect rounded-xl p-6 border border-white/10">
-                  <h3 className="text-white font-semibold mb-4 flex items-center">
+                  <h2 className="text-xl md:text-2xl font-bold text-white mb-2 flex items-center">
                     <CheckCircle className="mr-2 h-5 w-5 text-green-400" />
                     Tips for better JD
-                  </h3>
+                  </h2>
                   <ul className="text-gray-400 text-sm space-y-3">
                     <li className="flex items-start">
                       <span className="text-blue-400 mr-2">•</span>
@@ -347,7 +340,7 @@ export default function JDBuilder() {
                     </li>
                   </ul>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>

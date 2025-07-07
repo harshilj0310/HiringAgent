@@ -2,7 +2,7 @@ import logging
 import time
 from typing import List, Optional
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, PlainTextResponse
 from datetime import datetime
 from werkzeug.utils import secure_filename
 from bson import ObjectId
@@ -18,6 +18,7 @@ job_aspirant_router = APIRouter()
 
 MAX_FILE_SIZE = 5 * 1024 * 1024  # 5 MB
 
+
 @job_aspirant_router.get("/job-aspirant/available-jobs")
 async def get_available_jobs():
     """
@@ -25,11 +26,17 @@ async def get_available_jobs():
     """
     try:
         jobs = list(jds_collection.find(
-            {}, 
+            {},
             {
-                "_id": 1, 
-                "filename": 1, 
-                "job_title": 1, 
+                "_id": 1,
+                "filename": 1,
+                "job_title": 1,
+                "company": 1,
+                "location": 1,
+                "job_type": 1,
+                "experience_level": 1,
+                "salary_range": 1,
+                "content": 1,
                 "uploaded_at": 1,
                 "size_bytes": 1
             }
@@ -41,6 +48,12 @@ async def get_available_jobs():
                 "jd_id": str(job["_id"]),
                 "title": job.get("job_title", job.get("filename", "Unknown Job")),
                 "filename": job.get("filename"),
+                "company": job.get("company", ""),
+                "location": job.get("location", ""),
+                "job_type": job.get("job_type", ""),
+                "experience_level": job.get("experience_level", ""),
+                "salary_range": job.get("salary_range", ""),
+                "content": job.get("content", ""),
                 "uploaded_at": str(job.get("uploaded_at")),
                 "size_kb": round(job.get("size_bytes", 0) / 1024, 2) if job.get("size_bytes") else None
             }
@@ -55,7 +68,7 @@ async def get_available_jobs():
     except Exception as e:
         logger.exception(f"❌ Error fetching available jobs: {e}")
         return JSONResponse(status_code=500, content={"error": f"Failed to fetch jobs: {str(e)}"})
-
+    
 
 @job_aspirant_router.post("/job-aspirant/apply-all-jobs")
 async def job_aspirant_apply_all_jobs(
@@ -169,6 +182,7 @@ async def job_aspirant_apply_all_jobs(
     except Exception as e:
         logger.error(f"Error in job aspirant apply all jobs: {e}")
         return JSONResponse(status_code=500, content={"error": "Application failed. Please try again."})
+
 
 
 @job_aspirant_router.post("/job-aspirant/apply-specific-job/{jd_id}")
@@ -300,3 +314,46 @@ async def job_aspirant_apply_specific_job(
     except Exception as e:
         logger.exception(f"❌ Error in job aspirant apply specific job: {e}")
         return JSONResponse(status_code=500, content={"error": f"Application failed: {str(e)}"})
+
+
+@job_aspirant_router.get("/preview-jd-file/{jd_id}")
+async def preview_jd_file(jd_id: str):
+    """
+    Preview the original text file content for a job description
+    """
+    try:
+        # Validate ObjectId format
+        if not ObjectId.is_valid(jd_id):
+            return JSONResponse(status_code=400, content={"error": "Invalid JD ID format"})
+        
+        # Find JD in database
+        jd = jds_collection.find_one({"_id": ObjectId(jd_id)})
+        
+        if not jd:
+            return JSONResponse(status_code=404, content={"error": "Job Description not found"})
+        
+        # Get file content from GridFS
+        if "file_id" not in jd:
+            return JSONResponse(status_code=404, content={"error": "File content not found"})
+        
+        try:
+            grid_out = fs.get(jd["file_id"])
+            file_content = grid_out.read()
+            
+            # Decode content as text (assuming UTF-8 encoding)
+            try:
+                text_content = file_content.decode('utf-8')
+            except UnicodeDecodeError:
+                # Try with different encoding if UTF-8 fails
+                text_content = file_content.decode('latin-1')
+            
+            logger.info(f"Successfully retrieved file content for JD: {jd_id}")
+            return PlainTextResponse(content=text_content)
+            
+        except Exception as e:
+            logger.error(f"Error reading file from GridFS: {e}")
+            return JSONResponse(status_code=500, content={"error": "Error reading file content"})
+        
+    except Exception as e:
+        logger.exception(f"❌ Error in preview JD file: {e}")
+        return JSONResponse(status_code=500, content={"error": f"Failed to preview file: {str(e)}"})

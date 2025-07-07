@@ -170,63 +170,63 @@ export default function ScheduleInterviews() {
             />
           </div>
 
-          <div className="overflow-x-auto">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Resume</TableHead>
-                  <TableHead>Email</TableHead>
-                  <TableHead>Job Title</TableHead>
-                  <TableHead>Score</TableHead>
-                  <TableHead>Proposed Slots (1-hour each)</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {candidates.map((candidate) => (
-                  <TableRow key={candidate.id} className="hover:bg-blue-50">
-                    <TableCell className="font-medium">{candidate.resume_filename}</TableCell>
-                    <TableCell>{candidate.email}</TableCell>
-                    <TableCell>{candidate.job_title}</TableCell>
-                    <TableCell className="font-semibold">{candidate.score}</TableCell>
-                    <TableCell>
-                      <div className="space-y-2">
-                        {scheduleData[candidate.id]?.map((slot, index) => (
-                          <div key={index} className="flex items-center gap-2">
-                            <Input
-                              type="datetime-local"
-                              value={slot}
-                              onChange={(e) => updateSlot(candidate.id, index, e.target.value)}
-                              required={index === 0}
-                              className="flex-1"
-                            />
-                            {scheduleData[candidate.id].length > 1 && (
-                              <Button
-                                type="button"
-                                variant="destructive"
-                                size="sm"
-                                onClick={() => removeSlot(candidate.id, index)}
-                              >
-                                ❌
-                              </Button>
-                            )}
-                          </div>
-                        ))}
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          onClick={() => addSlotField(candidate.id)}
-                          className="mt-2"
-                        >
-                          ➕ Add Another Slot
-                        </Button>
-                      </div>
-                    </TableCell>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Resume</TableHead>
+                    <TableHead>Email</TableHead>
+                    <TableHead>Job Title</TableHead>
+                    <TableHead>Score</TableHead>
+                    <TableHead>Proposed Slots (1-hour each)</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
+                </TableHeader>
+                <TableBody>
+                  {candidates.map((candidate) => (
+                    <TableRow key={candidate.id} className="hover:bg-blue-50">
+                      <TableCell className="font-medium">{candidate.resume_filename}</TableCell>
+                      <TableCell>{candidate.email}</TableCell>
+                      <TableCell>{candidate.job_title}</TableCell>
+                      <TableCell className="font-semibold">{candidate.score}</TableCell>
+                      <TableCell>
+                        <div className="space-y-2">
+                          {scheduleData[candidate.id]?.map((slot, index) => (
+                            <div key={index} className="flex items-center gap-2">
+                              <Input
+                                type="datetime-local"
+                                value={slot}
+                                onChange={(e) => updateSlot(candidate.id, index, e.target.value)}
+                                required={index === 0}
+                                className="flex-1"
+                              />
+                              {scheduleData[candidate.id].length > 1 && (
+                                <Button
+                                  type="button"
+                                  variant="destructive"
+                                  size="sm"
+                                  onClick={() => removeSlot(candidate.id, index)}
+                                >
+                                  ❌
+                                </Button>
+                              )}
+                            </div>
+                          ))}
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => addSlotField(candidate.id)}
+                            className="mt-2"
+                          >
+                            ➕ Add Another Slot
+                          </Button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
 
           <div className="text-center">
             <Button

@@ -27,6 +27,11 @@ class BaseResumeConnector(ABC):
         """Fetch resumes by resume_id."""
         pass
 
+    @abstractmethod
+    def get_resume_file_content(self, resume_id: str) -> bytes:
+        """Fetch the resume file content by resume_id."""
+        pass
+
     @staticmethod 
     @abstractmethod   
     def get_id(record: dict):

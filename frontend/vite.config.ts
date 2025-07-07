@@ -19,8 +19,15 @@ export default defineConfig({
       '/trigger-matching': 'http://localhost:8000',
       '/send-mails': 'http://localhost:8000',
       '/schedule-interviews': 'http://localhost:8000',
-      '/confirm-slot': 'http://localhost:8000',
       '/api': 'http://localhost:8000',
+      // Proxy specific job-aspirant API endpoints, not React routes
+      '/job-aspirant/available-jobs': 'http://localhost:8000',
+      '/job-aspirant/apply-specific-job': 'http://localhost:8000',
+      // Proxy JD file preview endpoint
+      '/preview-jd-file': 'http://localhost:8000',
+      // Proxy resume preview and download endpoints
+      '/api/preview-resume': 'http://localhost:8000',
+      '/api/download-resume': 'http://localhost:8000',
     }
   }
 })

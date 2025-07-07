@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { Upload, FileText, Building2, ArrowLeft, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 import { apiRequest, API_ENDPOINTS } from "@/lib/api";
 import { Input } from "@/components/ui/input";
+import AnimatedGradientHeading from "@/components/AnimatedGradientHeading";
 
 export default function RecruiterForm() {
   const navigate = useNavigate();
@@ -104,13 +105,8 @@ export default function RecruiterForm() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black">
-      {/* Background Effects */}
-      <div className="absolute inset-0">
-        <div className="absolute top-20 left-20 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-20 w-80 h-80 bg-blue-500/5 rounded-full blur-3xl"></div>
-      </div>
-
+    <div className="min-h-screen bg-black relative">
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none z-0" />
       <div className="relative z-10 min-h-screen flex items-center justify-center p-6">
         <div className="w-full max-w-6xl">
           {/* Header */}
@@ -125,11 +121,10 @@ export default function RecruiterForm() {
                 Back to Home
               </Button>
               <div className="flex items-center space-x-4">
-                <Button
-                  variant="outline"
-                  onClick={() => navigate("/recruiter-dashboard")}
-                  className="border-gray-600 text-gray-300 hover:bg-gray-700"
+                <Button onClick={() => navigate("/recruiter-dashboard")}
+                  className="border-white/20 text-black bg-white hover:bg-black hover:text-white hover:border-white transition-all duration-200 flex items-center group"
                 >
+                  <ArrowLeft className="h-4 w-4 mr-2 group-hover:text-white text-black transition-colors duration-200" />
                   Go to Dashboard
                 </Button>
                 <div className="flex items-center space-x-2">
@@ -140,7 +135,7 @@ export default function RecruiterForm() {
             </div>
             
             <div className="mt-6 text-center">
-              <h2 className="text-3xl font-bold text-white mb-2">Upload Job Description</h2>
+              <AnimatedGradientHeading as="h2" className="text-xl md:text-2xl mb-2">Upload Job Description</AnimatedGradientHeading>
               <p className="text-gray-400">Find the perfect candidates with AI-powered matching</p>
             </div>
           </div>
@@ -153,10 +148,10 @@ export default function RecruiterForm() {
                 <form onSubmit={handleSubmit} className="space-y-8">
                   {/* Meta Data Fields */}
                   <div className="space-y-4">
-                    <h3 className="text-lg font-semibold text-white flex items-center">
+                    <h2 className="text-xl md:text-2xl font-bold text-white mb-2 flex items-center">
                       <Building2 className="mr-2 h-5 w-5 text-blue-400" />
                       Job Information
-                    </h3>
+                    </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
                         <Label className="text-gray-300">Job Title *</Label>
@@ -340,7 +335,7 @@ export default function RecruiterForm() {
               <div className="lg:col-span-1">
                 <div className="sticky top-8">
                   <div className="p-6 bg-gray-800/30 rounded-xl border border-gray-700">
-                    <h3 className="text-white font-semibold mb-3 flex items-center">
+                    <h3 className="text-xl md:text-2xl font-bold text-white mb-2 flex items-center">
                       <CheckCircle className="mr-2 h-5 w-5 text-green-400" />
                       Tips for better matching
                     </h3>

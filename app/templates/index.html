@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Job Application Portal</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 20px;
+      background-color: #f4f7f9;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    .container {
+      display: flex;
+      gap: 40px;
+    }
+
+    form {
+      flex: 1;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .jd-preview {
+      flex: 1;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      overflow-y: auto;
+      max-height: 600px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-top: 10px;
+      display: block;
+    }
+
+    select, input[type="text"], input[type="email"], input[type="file"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 16px;
+      background-color: #007bff;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #responseMsg {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Apply for a Job</h2>
+  <div class="container">
+    <!-- Form -->
+    <form id="resumeForm" enctype="multipart/form-data">
+      <label for="jdSelect">Select Job Description:</label>
+      <select id="jdSelect" name="jd_id" required></select>
+      <input type="text" name="job_description_title" id="job_description_title" hidden>
+
+      <label for="email">Email:</label>
+      <input type="email" name="email" required>
+
+      <label for="mobile">Mobile:</label>
+      <input type="text" name="mobile" required>
+
+      <label for="experience">Experience:</label>
+      <input type="text" name="experience" required>
+
+      <label for="graduation">Graduation Year:</label>
+      <input type="text" name="graduation" required>
+
+      <label for="college_name">College Name:</label>
+      <input type="text" name="college_name" required>
+
+      <label for="preferred_location">Preferred Location:</label>
+      <input type="text" name="preferred_location" required>
+
+      <label for="resume">Upload Resume:</label>
+      <input type="file" name="resume" required accept=".pdf,.doc,.docx">
+
+      <button type="submit">Submit</button>
+      <p id="responseMsg"></p>
+    </form>
+
+    <!-- JD Preview -->
+    <div class="jd-preview" id="jdContent">
+      <strong>Select a job description to preview it here.</strong>
+    </div>
+  </div>
+
+  <script>
+    async function loadJDs() {
+      try {
+        const res = await fetch('/api/jd/all');
+        const data = await res.json();
+        const jdSelect = document.getElementById('jdSelect');
+        const titleInput = document.getElementById('job_description_title');
+
+        jdSelect.innerHTML = ''; // Clear existing
+
+        data.jds.forEach(jd => {
+          const option = document.createElement('option');
+          option.value = jd._id;
+          option.textContent = jd.title || 'Untitled';
+          option.dataset.title = jd.title;
+          option.dataset.fileId = jd.file_id;
+          jdSelect.appendChild(option);
+        });
+
+        jdSelect.addEventListener('change', async () => {
+          const selected = jdSelect.options[jdSelect.selectedIndex];
+          titleInput.value = selected.dataset.title;
+          const fileId = selected.dataset.fileId;
+          const contentBox = document.getElementById("jdContent");
+
+          if (fileId) {
+            try {
+              const res = await fetch(`/api/jd/file/${fileId}`);
+              const text = await res.text();
+              const isHTML = /<\/?[a-z][\s\S]*>/i.test(text.trim());
+
+              if (isHTML) {
+                contentBox.innerHTML = text;
+                contentBox.style.whiteSpace = "normal";
+                contentBox.style.fontFamily = "inherit";
+              } else {
+                contentBox.textContent = text;
+                contentBox.style.whiteSpace = "pre-wrap";
+                contentBox.style.fontFamily = "monospace";
+              }
+            } catch (err) {
+              contentBox.textContent = "⚠️ Failed to load JD content.";
+            }
+          } else {
+            contentBox.textContent = "No content available for this JD.";
+          }
+        });
+
+        jdSelect.dispatchEvent(new Event('change'));
+      } catch (err) {
+        alert("❌ Failed to load job descriptions.");
+      }
+    }
+
+    document.getElementById('resumeForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(e.target);
+      const res = await fetch('/upload-resume', {
+        method: 'POST',
+        body: formData
+      });
+
+      const msg = document.getElementById('responseMsg');
+      if (res.ok) {
+        const result = await res.json();
+        msg.textContent = "✅ Resume uploaded successfully! ID: " + result.resume_id;
+        msg.style.color = "green";
+        e.target.reset();
+      } else {
+        const error = await res.json();
+        msg.textContent = "❌ Error: " + error.error;
+        msg.style.color = "red";
+      }
+    });
+
+    loadJDs();
+  </script>
+</body>
+</html>

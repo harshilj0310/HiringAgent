@@ -9,15 +9,13 @@ from bson import ObjectId
 from app.connectors.factory import get_resume_connector
 from app.db import jds_collection, matches_collection, fs
 from app.config import CONFIG
-from app.utils import process_matching_single
-from app.tools.parse_resume import parse_resume
+from app.matcher import process_matching_single
 
 resume_connector = get_resume_connector()
 logger = logging.getLogger(__name__)
 job_aspirant_router = APIRouter()
 
 MAX_FILE_SIZE = 5 * 1024 * 1024  # 5 MB
-
 
 @job_aspirant_router.get("/job-aspirant/available-jobs")
 async def get_available_jobs():

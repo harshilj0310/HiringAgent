@@ -10,7 +10,6 @@ from app.config import CONFIG
 
 logger = logging.getLogger(__name__)
 jd_router = APIRouter()
-jd_router = APIRouter()
 
 @jd_router.post("/upload-jd")
 async def upload_jd(

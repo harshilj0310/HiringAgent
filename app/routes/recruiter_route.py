@@ -1,8 +1,9 @@
 import logging
 from fastapi import APIRouter
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from bson import ObjectId
 from datetime import datetime
+import io
 from app.connectors.factory import get_resume_connector
 from app.db import matches_collection, jds_collection
 
@@ -161,3 +162,81 @@ def get_match_details(match_id: str):
     except Exception as e:
         logger.error(f"Error fetching match details: {e}")
         return JSONResponse(status_code=500, content={"error": "Failed to fetch match details"})
+
+@recruiter_router.get("/api/preview-resume/{resume_id}")
+async def preview_resume(resume_id: str):
+    """
+    Preview a resume file (for PDF files, return the file for browser preview)
+    """
+    try:
+        # Validate ObjectId format
+        if not ObjectId.is_valid(resume_id):
+            return JSONResponse(status_code=400, content={"error": "Invalid resume ID format"})
+        
+        resume_data = resume_connector.get_resume_by_id(resume_id)
+        
+        if not resume_data:
+            return JSONResponse(status_code=404, content={"error": "Resume not found"})
+        
+        # Get file content
+        file_content = resume_connector.get_resume_file_content(resume_id)
+        
+        if not file_content:
+            return JSONResponse(status_code=404, content={"error": "Resume file content not found"})
+        
+        # Determine content type based on file extension
+        extension = resume_data.get("extension", "").lower()
+        content_type = "application/pdf" if extension == "pdf" else "application/octet-stream"
+        
+        # Create response with appropriate headers for browser preview
+        response = StreamingResponse(
+            io.BytesIO(file_content),
+            media_type=content_type,
+            headers={
+                "Content-Disposition": f"inline; filename={resume_data.get('filename', 'resume.pdf')}",
+                "Cache-Control": "no-cache"
+            }
+        )
+        
+        return response
+        
+    except Exception as e:
+        logger.exception(f"Error previewing resume {resume_id}: {e}")
+        return JSONResponse(status_code=500, content={"error": f"Failed to preview resume: {str(e)}"})
+
+@recruiter_router.get("/api/download-resume/{resume_id}")
+async def download_resume(resume_id: str):
+    """
+    Download a resume file
+    """
+    try:
+        # Validate ObjectId format
+        if not ObjectId.is_valid(resume_id):
+            return JSONResponse(status_code=400, content={"error": "Invalid resume ID format"})
+        
+        resume_data = resume_connector.get_resume_by_id(resume_id)
+        
+        if not resume_data:
+            return JSONResponse(status_code=404, content={"error": "Resume not found"})
+        
+        # Get file content
+        file_content = resume_connector.get_resume_file_content(resume_id)
+        
+        if not file_content:
+            return JSONResponse(status_code=404, content={"error": "Resume file content not found"})
+        
+        # Create response for download
+        response = StreamingResponse(
+            io.BytesIO(file_content),
+            media_type="application/octet-stream",
+            headers={
+                "Content-Disposition": f"attachment; filename={resume_data.get('filename', 'resume.pdf')}",
+                "Cache-Control": "no-cache"
+            }
+        )
+        
+        return response
+        
+    except Exception as e:
+        logger.exception(f"Error downloading resume {resume_id}: {e}")
+        return JSONResponse(status_code=500, content={"error": f"Failed to download resume: {str(e)}"})

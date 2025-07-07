@@ -25,7 +25,8 @@ import {
   UserCheck,
   FileCheck,
   BarChart3,
-  Upload
+  Upload,
+  X
 } from "lucide-react";
 import { apiRequest, API_ENDPOINTS } from "@/lib/api";
 
@@ -93,6 +94,10 @@ export default function RecruiterDashboard() {
   const [searchTerm, setSearchTerm] = useState("");
   const [filterType, setFilterType] = useState<"all" | "with-resumes" | "no-resumes">("all");
   const [activeTab, setActiveTab] = useState<"overview" | "jds" | "matches">("overview");
+  const [showJDPreview, setShowJDPreview] = useState(false);
+  const [showResumePreview, setShowResumePreview] = useState(false);
+  const [previewJD, setPreviewJD] = useState<JD | null>(null);
+  const [previewResume, setPreviewResume] = useState<Resume | null>(null);
 
   // Only show matches with score > 70 (or 0.7 if 0-1)
   const SCORE_THRESHOLD = 50;
@@ -223,6 +228,54 @@ export default function RecruiterDashboard() {
     });
   };
 
+  // Function to clean HTML content
+  const cleanHtmlContent = (content: string) => {
+    if (!content) return '';
+    
+    // Remove HTML tags and clean up content
+    return content
+      .replace(/<p><br><\/p>/gi, '\n\n') // Replace <p><br></p> with double line breaks
+      .replace(/<p>/gi, '') // Remove opening <p> tags
+      .replace(/<\/p>/gi, '\n') // Replace closing </p> tags with line breaks
+      .replace(/<br\s*\/?>/gi, '\n') // Replace <br> tags with line breaks
+      .replace(/<[^>]*>/g, '') // Remove any remaining HTML tags
+      .replace(/\*\*/g, '') // Remove double asterisks **
+      .replace(/\*/g, '') // Remove single asterisks *
+      .replace(/\n\s*\n\s*\n/g, '\n\n') // Remove excessive line breaks
+      .trim(); // Remove leading/trailing whitespace
+  };
+
+  const handlePreviewJD = (jd: JD) => {
+    setPreviewJD(jd);
+    setShowJDPreview(true);
+  };
+
+  // Function to fetch and preview text file content
+  const handlePreviewTextFile = async (jd: JD) => {
+    try {
+      const response = await fetch(`/preview-jd-file/${jd._id}`);
+      if (response.ok) {
+        const textContent = await response.text();
+        setPreviewJD({ ...jd, content: textContent });
+        setShowJDPreview(true);
+      } else {
+        setMessage("Unable to load file content. Please try again.");
+      }
+    } catch (error) {
+      console.error("Error loading file content:", error);
+      setMessage("Error loading file content. Please try again.");
+    }
+  };
+
+  const handlePreviewResume = (resume: Resume) => {
+    setPreviewResume(resume);
+    setShowResumePreview(true);
+  };
+
+  const handleDownloadResume = (resume: Resume) => {
+    window.open(`${API_ENDPOINTS.DOWNLOAD_RESUME}/${resume._id}`, '_blank');
+  };
+
   return (
     <div className="min-h-screen bg-black">
       {/* Enhanced Background Effects */}
@@ -239,41 +292,41 @@ export default function RecruiterDashboard() {
           <div className="max-w-7xl mx-auto px-6 py-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-6">
-                <Button
-                  variant="ghost"
-                  onClick={() => navigate("/")}
+              <Button
+                variant="ghost"
+                onClick={() => navigate("/")}
                   className="text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-200 rounded-xl"
-                >
-                  <ArrowLeft className="mr-2 h-4 w-4" />
-                  Back to Home
-                </Button>
-                <div className="flex items-center space-x-3">
+              >
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Back to Home
+              </Button>
+              <div className="flex items-center space-x-3">
                   <div className="p-2 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-xl">
                     <Briefcase className="h-6 w-6 text-purple-400" />
-                  </div>
-                  <h1 className="text-2xl font-bold text-white">Recruiter Dashboard</h1>
                 </div>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Button
-                  onClick={() => navigate("/jd-builder")}
-                  className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg transition-all duration-200 rounded-xl px-6 hover:shadow-purple-500/25"
-                >
-                  <FileText className="mr-2 h-4 w-4" />
-                  Create JD
-                </Button>
-                <Button
-                  onClick={() => navigate("/recruiter")}
-                  variant="outline"
-                  className="border-white/20 text-black bg-white hover:bg-black hover:text-white hover:border-white transition-all duration-200 rounded-xl flex items-center group"
-                >
-                  <Upload className="h-4 w-4 mr-2 group-hover:text-white text-black transition-colors duration-200" />
-                  Upload JD File
-                </Button>
+                  <h1 className="text-2xl font-bold text-white">Recruiter Dashboard</h1>
               </div>
             </div>
+            <div className="flex items-center space-x-3">
+              <Button
+                onClick={() => navigate("/jd-builder")}
+                  className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg transition-all duration-200 rounded-xl px-6 hover:shadow-purple-500/25"
+              >
+                <FileText className="mr-2 h-4 w-4" />
+                Create JD
+              </Button>
+              <Button
+                onClick={() => navigate("/recruiter")}
+                variant="outline"
+                  className="border-white/20 text-black bg-white hover:bg-black hover:text-white hover:border-white transition-all duration-200 rounded-xl flex items-center group"
+              >
+                  <Upload className="h-4 w-4 mr-2 group-hover:text-white text-black transition-colors duration-200" />
+                Upload JD File
+              </Button>
+              </div>
+            </div>
+            </div>
           </div>
-        </div>
 
         <div className="max-w-7xl mx-auto px-6 py-8">
           {/* Enhanced Stats Cards */}
@@ -285,10 +338,10 @@ export default function RecruiterDashboard() {
                   <FileText className="h-6 w-6 text-purple-400" />
                 </div>
                 <span className="text-2xl font-bold text-white">{jds.length}</span>
-              </div>
+                </div>
               <h3 className="text-white font-semibold mb-1">Job Descriptions</h3>
               <p className="text-gray-400 text-sm">Total positions posted</p>
-            </div>
+              </div>
 
             {/* Total Applications Card */}
             <div className="bg-gradient-to-br from-white/5 to-white/3 rounded-2xl p-6 border border-white/10 backdrop-blur-sm">
@@ -301,10 +354,10 @@ export default function RecruiterDashboard() {
               <h3 className="text-white font-semibold mb-1">Applications</h3>
               <p className="text-gray-400 text-sm">Total candidates applied</p>
             </div>
-
+            
             {/* AI Matches Card */}
             <div 
-              onClick={() => filteredMatches.length > 0 && navigate("/recruiter-send-emails")}
+              onClick={() => filteredMatches.length > 0 && navigate("/ai-matches")}
               className={`bg-gradient-to-br from-white/5 to-white/3 rounded-2xl p-6 border border-white/10 backdrop-blur-sm transition-all duration-300 cursor-pointer ${
                 filteredMatches.length > 0 ? 'hover:border-white/20 hover:scale-105' : 'opacity-75'
               }`}
@@ -314,36 +367,36 @@ export default function RecruiterDashboard() {
                   <Star className="h-6 w-6 text-yellow-400" />
                 </div>
                 <span className="text-2xl font-bold text-white">{filteredMatches.length}</span>
-              </div>
+                </div>
               <h3 className="text-white font-semibold mb-1">AI Matches</h3>
               <p className="text-gray-400 text-sm">High-scoring candidates</p>
               {filteredMatches.length > 0 && (
                 <div className="mt-3 pt-3 border-t border-white/20">
                   <p className="text-xs text-white font-medium flex items-center">
-                    <Mail className="h-3 w-3 mr-1 text-yellow-400" />
-                    Click to send emails
+                    <BarChart3 className="h-3 w-3 mr-1 text-yellow-400" />
+                    Click to view details
                   </p>
                 </div>
               )}
             </div>
-
-            {/* Emails Sent Card */}
+            
+            {/* Interviews Card */}
             <div 
-              onClick={() => matches.filter(m => m.email_status === "Sent").length > 0 && navigate("/recruiter-schedule-interviews")}
+              onClick={() => matches.filter(m => m.interview_status !== "NOT_SORT_LISTED_YET").length > 0 && navigate("/recruiter-schedule-interviews")}
               className={`bg-gradient-to-br from-white/5 to-white/3 rounded-2xl p-6 border border-white/10 backdrop-blur-sm transition-all duration-300 cursor-pointer ${
-                matches.filter(m => m.email_status === "Sent").length > 0 ? 'hover:border-white/20 hover:scale-105' : 'opacity-75'
+                matches.filter(m => m.interview_status !== "NOT_SORT_LISTED_YET").length > 0 ? 'hover:border-white/20 hover:scale-105' : 'opacity-75'
               }`}
             >
               <div className="flex items-center justify-between mb-4">
-                <div className="p-3 bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-xl">
-                  <Mail className="h-6 w-6 text-green-400" />
+                <div className="p-3 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-xl">
+                  <Calendar className="h-6 w-6 text-purple-400" />
                 </div>
                 <span className="text-2xl font-bold text-white">
-                  {matches.filter(m => m.email_status === "Sent").length}
+                  {matches.filter(m => m.interview_status !== "NOT_SORT_LISTED_YET").length}
                 </span>
-              </div>
-              <h3 className="text-white font-semibold mb-1">Emails Sent</h3>
-              <p className="text-gray-400 text-sm">Notifications sent</p>
+                </div>
+              <h3 className="text-white font-semibold mb-1">Interviews</h3>
+              <p className="text-gray-400 text-sm">Scheduled interviews</p>
               {matches.filter(m => m.email_status === "Sent").length > 0 && (
                 <div className="mt-3 pt-3 border-t border-white/20">
                   <p className="text-xs text-white font-medium flex items-center">
@@ -353,8 +406,8 @@ export default function RecruiterDashboard() {
                 </div>
               )}
             </div>
-          </div>
-
+            </div>
+            
           {/* Enhanced Tab Navigation */}
           <div className="flex items-center space-x-1 bg-white/5 backdrop-blur-sm rounded-2xl p-2 mb-8 border border-white/10">
             <button
@@ -390,7 +443,7 @@ export default function RecruiterDashboard() {
               <Star className="h-4 w-4" />
               <span>AI Matches</span>
             </button>
-          </div>
+                </div>
 
           {/* Status Message */}
           {message && (
@@ -406,8 +459,8 @@ export default function RecruiterDashboard() {
                   <Clock className="mr-3 h-5 w-5" />
                 )}
                 <p className="font-medium">{message}</p>
+                </div>
               </div>
-            </div>
           )}
 
           {/* Tab Content */}
@@ -415,59 +468,59 @@ export default function RecruiterDashboard() {
             <div className="space-y-8">
               {/* Quick Actions */}
               <div className="bg-gradient-to-br from-white/5 to-white/3 rounded-2xl p-8 border border-white/10 backdrop-blur-sm">
-                <div className="flex items-center justify-between mb-6">
-                  <div>
+            <div className="flex items-center justify-between mb-6">
+              <div>
                     <h2 className="text-lg md:text-xl font-bold text-white mb-2 flex items-center">
                       <Zap className="mr-2 h-5 w-5 text-blue-400" />
                       Quick Actions
                     </h2>
                     <p className="text-gray-400">Manage your hiring workflow efficiently</p>
-                  </div>
-                  <div className="flex items-center space-x-2">
+              </div>
+              <div className="flex items-center space-x-2">
                     <Zap className="h-5 w-5 text-white" />
                     <span className="text-white text-sm font-medium">AI Powered</span>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-4">
-                  <Button
-                    onClick={handleTriggerMatching}
-                    disabled={loading || matchingStatus === 'processing'}
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-4">
+              <Button
+                onClick={handleTriggerMatching}
+                disabled={loading || matchingStatus === 'processing'}
                     className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white shadow-lg transition-all duration-200 px-8 py-4 rounded-xl text-lg hover:shadow-blue-500/25"
-                  >
-                    {loading ? (
-                      <>
+              >
+                {loading ? (
+                  <>
                         <Loader2 className="mr-3 h-6 w-6 animate-spin" />
-                        Processing Matches...
-                      </>
-                    ) : (
-                      <>
+                    Processing Matches...
+                  </>
+                ) : (
+                  <>
                         <Zap className="mr-3 h-6 w-6" />
-                        Trigger AI Matching
-                      </>
-                    )}
+                    Trigger AI Matching
+                  </>
+                )}
+              </Button>
+
+              {matchingStatus === 'completed' && (
+                <>
+                  <Button
+                    onClick={() => navigate("/recruiter-send-emails")}
+                        className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white shadow-lg transition-all duration-200 px-8 py-4 rounded-xl text-lg hover:shadow-green-500/25"
+                  >
+                        <Mail className="mr-3 h-6 w-6" />
+                    Send Emails to Matches
                   </Button>
 
-                  {matchingStatus === 'completed' && (
-                    <>
-                      <Button
-                        onClick={() => navigate("/recruiter-send-emails")}
-                        className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white shadow-lg transition-all duration-200 px-8 py-4 rounded-xl text-lg hover:shadow-green-500/25"
-                      >
-                        <Mail className="mr-3 h-6 w-6" />
-                        Send Emails to Matches
-                      </Button>
-
-                      <Button
-                        onClick={() => navigate("/recruiter-schedule-interviews")}
+                  <Button
+                    onClick={() => navigate("/recruiter-schedule-interviews")}
                         className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg transition-all duration-200 px-8 py-4 rounded-xl text-lg hover:shadow-purple-500/25"
-                      >
+                  >
                         <Calendar className="mr-3 h-6 w-6" />
-                        Schedule Interviews
-                      </Button>
-                    </>
-                  )}
-                </div>
-              </div>
+                    Schedule Interviews
+                  </Button>
+                </>
+              )}
+            </div>
+          </div>
 
               {/* Recent Activity */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -501,7 +554,7 @@ export default function RecruiterDashboard() {
                           <div className="flex items-center justify-between mb-3">
                             <h4 className="text-white font-semibold truncate">{resume.filename}</h4>
                             <span className="text-xs text-gray-400">{formatDate(resume.uploaded_at)}</span>
-                          </div>
+              </div>
                           <div className="flex items-center space-x-4 text-sm">
                             <span className="text-gray-400">{resume.email}</span>
                             <span className="text-gray-400">•</span>
@@ -509,30 +562,30 @@ export default function RecruiterDashboard() {
                           </div>
                         </div>
                       ))}
-                    </div>
-                  )}
+            </div>
+          )}
                 </div>
 
                 {/* Top Matches */}
                 <div className="bg-gradient-to-br from-white/5 to-white/3 rounded-2xl p-6 border border-white/10 backdrop-blur-sm">
-                  <div className="flex items-center justify-between mb-6">
-                    <div>
+              <div className="flex items-center justify-between mb-6">
+                <div>
                       <h2 className="text-lg md:text-xl font-bold text-white mb-2 flex items-center">
                         <Star className="mr-2 h-5 w-5 text-yellow-400" />
                         Top AI Matches
                       </h2>
                       <p className="text-gray-400 text-sm">Highest scoring candidates</p>
-                    </div>
+                </div>
                     <div className="p-3 bg-yellow-500/20 rounded-xl">
                       <Star className="h-6 w-6 text-yellow-400" />
-                    </div>
-                  </div>
-                  
+                </div>
+              </div>
+              
                   {filteredMatches.length === 0 ? (
                     <div className="text-center py-12">
-                      <div className="p-4 bg-gray-800/30 rounded-full w-fit mx-auto mb-4">
+                  <div className="p-4 bg-gray-800/30 rounded-full w-fit mx-auto mb-4">
                         <Star className="h-12 w-12 text-gray-600" />
-                      </div>
+                  </div>
                       <p className="text-gray-400 text-lg font-medium">No matches yet</p>
                       <p className="text-gray-500 text-sm mt-2">Run AI matching to find top candidates</p>
                       <Button
@@ -543,8 +596,8 @@ export default function RecruiterDashboard() {
                         <Zap className="mr-2 h-4 w-4" />
                         Start Matching
                       </Button>
-                    </div>
-                  ) : (
+                </div>
+              ) : (
                     <div className="space-y-4 max-h-80 overflow-y-auto">
                       {filteredMatches.slice(0, 5).map((match) => (
                         <div key={match._id} className={`rounded-xl p-4 border transition-all duration-200 hover:shadow-lg ${getScoreBg(match.score)}`}>
@@ -628,8 +681,8 @@ export default function RecruiterDashboard() {
                         className="p-6 cursor-pointer hover:bg-white/5 transition-all duration-200"
                         onClick={() => toggleJDExpansion(jd._id)}
                       >
-                        <div className="flex items-center justify-between">
-                          <div className="flex-1">
+                      <div className="flex items-center justify-between">
+                        <div className="flex-1">
                             <div className="flex items-center space-x-4 mb-4">
                               <h3 className="text-xl font-bold text-white">{jd.title || jd.job_title || jd.filename || "Unknown Job"}</h3>
                               <span className="px-3 py-1 bg-gradient-to-r from-blue-500/20 to-blue-600/20 text-blue-400 text-sm font-medium rounded-full border border-blue-500/30">
@@ -665,6 +718,48 @@ export default function RecruiterDashboard() {
                           </div>
 
                           <div className="flex items-center space-x-3 ml-6">
+                            {/* JD Preview Buttons */}
+                            <div className="flex items-center space-x-2">
+                              {jd.content ? (
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handlePreviewJD(jd);
+                                  }}
+                                  className="border-white/20 text-black bg-white hover:bg-black hover:text-white hover:border-white transition-all duration-200 rounded-lg flex items-center group"
+                                  title="Preview Job Details"
+                                >
+                                  <Eye className="h-4 w-4 group-hover:text-white text-black transition-colors duration-200" />
+                                </Button>
+                              ) : (
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handlePreviewTextFile(jd);
+                                  }}
+                                  className="border-green-500/20 text-green-400 bg-green-500/10 hover:bg-green-500/20 hover:border-green-500/30 transition-all duration-200 rounded-lg flex items-center group"
+                                  title="Preview Text File"
+                                >
+                                  <FileText className="h-4 w-4" />
+                                </Button>
+                              )}
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  navigate("/ai-matches");
+                                }}
+                                className="border-yellow-500/20 text-yellow-400 bg-yellow-500/10 hover:bg-yellow-500/20 hover:border-yellow-500/30 transition-all duration-200 rounded-lg flex items-center group"
+                                title="View AI Matches"
+                              >
+                                <Star className="h-4 w-4" />
+                              </Button>
+                            </div>
                             <div className="p-2 bg-white/10 rounded-lg">
                               {expandedJD === jd._id ? (
                                 <ChevronDown className="h-5 w-5 text-gray-400" />
@@ -699,49 +794,62 @@ export default function RecruiterDashboard() {
                                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
                                         <div className="flex items-center space-x-3">
                                           <Mail className="h-4 w-4 text-blue-400" />
-                                          <span className="text-gray-400">Email:</span>
+                              <span className="text-gray-400">Email:</span>
                                           <span className="text-white font-medium">{resume.email}</span>
-                                        </div>
+                            </div>
                                         <div className="flex items-center space-x-3">
                                           <Clock className="h-4 w-4 text-yellow-400" />
-                                          <span className="text-gray-400">Experience:</span>
+                              <span className="text-gray-400">Experience:</span>
                                           <span className="text-white font-medium">{resume.experience}</span>
-                                        </div>
+                            </div>
                                         <div className="flex items-center space-x-3">
                                           <UserCheck className="h-4 w-4 text-green-400" />
-                                          <span className="text-gray-400">Education:</span>
+                              <span className="text-gray-400">Education:</span>
                                           <span className="text-white font-medium">{resume.graduation}</span>
                                         </div>
                                         <div className="flex items-center space-x-3">
                                           <MapPin className="h-4 w-4 text-purple-400" />
                                           <span className="text-gray-400">Location:</span>
                                           <span className="text-white font-medium">{resume.preferred_location}</span>
-                                        </div>
-                                      </div>
-                                    </div>
+                            </div>
+                          </div>
+                        </div>
 
                                     <div className="flex items-center space-x-2 ml-6">
                                       <Button
                                         variant="outline"
                                         size="sm"
+                                        onClick={() => handlePreviewResume(resume)}
                                         className="border-white/20 text-black bg-white hover:bg-black hover:text-white hover:border-white transition-all duration-200 rounded-lg flex items-center group"
+                                        title="Preview Resume"
                                       >
                                         <Eye className="h-4 w-4 group-hover:text-white text-black transition-colors duration-200" />
+                          </Button>
+                                      <Button
+                                        variant="outline"
+                                        size="sm"
+                                        onClick={() => handleDownloadResume(resume)}
+                                        className="border-white/20 text-black bg-white hover:bg-black hover:text-white hover:border-white transition-all duration-200 rounded-lg flex items-center group"
+                                        title="Download Resume"
+                                      >
+                                        <Download className="h-4 w-4 group-hover:text-white text-black transition-colors duration-200" />
                                       </Button>
                                       <Button
                                         variant="outline"
                                         size="sm"
-                                        className="border-white/20 text-black bg-white hover:bg-black hover:text-white hover:border-white transition-all duration-200 rounded-lg flex items-center group"
+                                        onClick={() => navigate("/ai-matches")}
+                                        className="border-yellow-500/20 text-yellow-400 bg-yellow-500/10 hover:bg-yellow-500/20 hover:border-yellow-500/30 transition-all duration-200 rounded-lg flex items-center group"
+                                        title="View AI Matches"
                                       >
-                                        <Download className="h-4 w-4 group-hover:text-white text-black transition-colors duration-200" />
-                                      </Button>
-                                    </div>
-                                  </div>
-                                </div>
-                              ))}
-                            </div>
-                          )}
+                                        <Star className="h-4 w-4" />
+                          </Button>
                         </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
                       )}
                     </div>
                   ))}
@@ -752,69 +860,440 @@ export default function RecruiterDashboard() {
 
           {activeTab === "matches" && (
             <div className="space-y-6">
+              {/* Enhanced Header with Stats */}
               <div className="bg-gradient-to-br from-white/5 to-white/3 rounded-2xl p-6 border border-white/10 backdrop-blur-sm">
-                <div className="flex items-center justify-between mb-6">
-                  <div>
+              <div className="flex items-center justify-between mb-6">
+                <div>
                     <h2 className="text-lg md:text-xl font-bold text-white mb-2 flex items-center">
-                      <Star className="mr-2 h-5 w-5 text-pink-400" />
+                      <Star className="mr-2 h-5 w-5 text-yellow-400" />
                       AI Matches
                     </h2>
                     <p className="text-gray-400">Smart candidate matching results</p>
-                  </div>
-                  <div className="p-3 bg-yellow-500/20 rounded-xl">
-                    <Star className="h-6 w-6 text-yellow-400" />
+                </div>
+                  <div className="flex items-center space-x-3">
+                    <Button
+                      onClick={() => navigate("/ai-matches")}
+                      className="bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-700 hover:to-orange-700 text-white px-4 py-2 rounded-xl text-sm hover:shadow-yellow-500/25"
+                    >
+                      <BarChart3 className="mr-2 h-4 w-4" />
+                      View Details
+                    </Button>
+                    <div className="p-3 bg-yellow-500/20 rounded-xl">
+                      <Star className="h-6 w-6 text-yellow-400" />
+                    </div>
                   </div>
                 </div>
-                
-                {matches.length === 0 ? (
-                  <div className="text-center py-16">
+
+                {/* Quick Stats Row */}
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                  <div className="bg-white/5 rounded-xl p-4 border border-white/10">
+                    <div className="flex items-center space-x-2 mb-2">
+                      <div className="p-2 bg-green-500/20 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-green-400" />
+                      </div>
+                      <span className="text-gray-400 text-sm">High Scores</span>
+                    </div>
+                    <span className="text-xl font-bold text-white">
+                      {matches.filter(m => m.score >= 80).length}
+                    </span>
+                  </div>
+                  <div className="bg-white/5 rounded-xl p-4 border border-white/10">
+                    <div className="flex items-center space-x-2 mb-2">
+                      <div className="p-2 bg-blue-500/20 rounded-lg">
+                        <Mail className="h-4 w-4 text-blue-400" />
+                      </div>
+                      <span className="text-gray-400 text-sm">Emails Sent</span>
+                    </div>
+                    <span className="text-xl font-bold text-white">
+                      {matches.filter(m => m.email_status === "Sent").length}
+                    </span>
+                  </div>
+                  <div className="bg-white/5 rounded-xl p-4 border border-white/10">
+                    <div className="flex items-center space-x-2 mb-2">
+                      <div className="p-2 bg-purple-500/20 rounded-lg">
+                        <Calendar className="h-4 w-4 text-purple-400" />
+                      </div>
+                      <span className="text-gray-400 text-sm">Interviews</span>
+                    </div>
+                    <span className="text-xl font-bold text-white">
+                      {matches.filter(m => m.interview_status !== "NOT_SORT_LISTED_YET").length}
+                    </span>
+                  </div>
+                  <div className="bg-white/5 rounded-xl p-4 border border-white/10">
+                    <div className="flex items-center space-x-2 mb-2">
+                <div className="p-2 bg-yellow-500/20 rounded-lg">
+                        <Zap className="h-4 w-4 text-yellow-400" />
+                      </div>
+                      <span className="text-gray-400 text-sm">Total Matches</span>
+                    </div>
+                    <span className="text-xl font-bold text-white">{matches.length}</span>
+                </div>
+              </div>
+              
+              {matches.length === 0 ? (
+                <div className="text-center py-16">
                     <div className="p-6 bg-gray-800/30 rounded-full w-fit mx-auto mb-6">
                       <Star className="h-16 w-16 text-gray-600" />
-                    </div>
+                  </div>
                     <h3 className="text-2xl font-bold text-white mb-3">No matches yet</h3>
                     <p className="text-gray-400 text-lg mb-6">Click "Trigger AI Matching" to find suitable candidates</p>
-                    <Button
-                      onClick={handleTriggerMatching}
-                      disabled={loading}
+                  <Button
+                    onClick={handleTriggerMatching}
+                    disabled={loading}
                       className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white px-8 py-3 rounded-xl text-lg hover:shadow-blue-500/25"
-                    >
-                      <Zap className="mr-2 h-5 w-5" />
-                      Start Matching
-                    </Button>
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {matches.map((match) => (
-                      <div key={match._id} className={`rounded-xl p-4 border transition-all duration-200 hover:shadow-lg ${getScoreBg(match.score)}`}>
-                        <div className="flex items-center justify-between mb-2">
-                          <div className="flex items-center space-x-2">
-                            <div className={`p-2 rounded-lg ${getScoreBg(match.score)}`}>
-                              <Star className={`h-4 w-4 ${getScoreColor(match.score)}`} />
-                            </div>
-                            <span className={`font-bold text-lg ${getScoreColor(match.score)}`}>
-                              {getDisplayScore(match.score)}%
-                            </span>
-                          </div>
-                          <span className="text-xs text-gray-400">{match.candidate_name}</span>
-                        </div>
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="text-white font-semibold">{match.resume_filename}</span>
-                          <span className="text-gray-400 text-sm">{match.job_title}</span>
-                        </div>
-                        <p className="text-gray-300 text-sm line-clamp-2 mb-2">{match.explanation}</p>
+                  >
+                    <Zap className="mr-2 h-5 w-5" />
+                    Start Matching
+                  </Button>
+                </div>
+              ) : (
+                  <div className="space-y-4">
+                    {/* Enhanced Match Cards */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      {matches.slice(0, 6).map((match) => (
+                        <div key={match._id} className={`rounded-xl p-6 border transition-all duration-200 hover:shadow-lg hover:scale-105 ${getScoreBg(match.score)}`}>
+                          {/* Header with Score and Candidate */}
+                          <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center space-x-3">
-                          <span className="text-xs text-gray-400">{formatDate(String(match.timestamp))}</span>
-                          <span className="text-xs text-gray-400">Score: {getDisplayScore(match.score)}%</span>
+                              <div className={`p-3 rounded-xl ${getScoreBg(match.score)}`}>
+                                <Star className={`h-6 w-6 ${getScoreColor(match.score)}`} />
+                            </div>
+                            <div>
+                                <span className={`font-bold text-2xl ${getScoreColor(match.score)}`}>
+                                {getDisplayScore(match.score)}%
+                              </span>
+                                <p className="text-gray-400 text-sm">Match Score</p>
+                            </div>
+                          </div>
+                            <div className="text-right">
+                              <p className="text-white font-semibold text-lg">{match.candidate_name}</p>
+                              <p className="text-gray-400 text-sm">{match.candidate_email}</p>
                         </div>
                       </div>
-                    ))}
+                      
+                          {/* Job Info */}
+                          <div className="bg-white/5 rounded-xl p-4 mb-4 border border-white/10">
+                            <div className="flex items-center space-x-2 mb-3">
+                              <FileText className="h-5 w-5 text-blue-400" />
+                              <h4 className="text-white font-semibold">Position</h4>
+                      </div>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-400 text-sm">Job Title:</span>
+                                <span className="text-white font-medium">{match.job_title}</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-400 text-sm">Resume:</span>
+                                <span className="text-white font-medium">{match.resume_filename}</span>
+                              </div>
+                            </div>
+                      </div>
+                      
+                          {/* Status Indicators */}
+                          <div className="flex items-center justify-between mb-4">
+                            <div className="flex items-center space-x-2">
+                              <span className={`px-2 py-1 rounded-full text-xs font-medium ${
+                            match.email_status === "Sent" 
+                              ? "bg-green-500/20 text-green-400 border border-green-500/30" 
+                                  : "bg-yellow-500/20 text-yellow-400 border border-yellow-500/30"
+                          }`}>
+                                <Mail className="h-3 w-3 inline mr-1" />
+                                {match.email_status}
+                          </span>
+                              <span className={`px-2 py-1 rounded-full text-xs font-medium ${
+                                match.interview_status === "SCHEDULED" 
+                                  ? "bg-blue-500/20 text-blue-400 border border-blue-500/30"
+                                  : match.interview_status === "COMPLETED"
+                                  ? "bg-green-500/20 text-green-400 border border-green-500/30"
+                              : "bg-gray-500/20 text-gray-400 border border-gray-500/30"
+                          }`}>
+                                <Calendar className="h-3 w-3 inline mr-1" />
+                                {match.interview_status === "NOT_SORT_LISTED_YET" ? "Not Scheduled" : match.interview_status}
+                          </span>
+                        </div>
+                            <span className="text-xs text-gray-400">{formatDate(String(match.timestamp))}</span>
+                          </div>
+
+                          {/* AI Analysis Preview */}
+                          <div className="bg-gradient-to-br from-white/5 to-white/3 rounded-xl p-4 border border-white/10">
+                            <div className="flex items-center space-x-2 mb-3">
+                              <Zap className="h-5 w-5 text-yellow-400" />
+                              <h4 className="text-white font-semibold">AI Analysis</h4>
+                            </div>
+                            <p className="text-gray-200 text-sm leading-relaxed line-clamp-3">
+                              {match.explanation}
+                            </p>
+                          </div>
+
+                          {/* Action Buttons */}
+                          <div className="flex items-center justify-between pt-4 border-t border-white/10 mt-4">
+                            <div className="flex items-center space-x-2">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => navigate("/ai-matches")}
+                                className="border-yellow-500/20 text-yellow-400 bg-yellow-500/10 hover:bg-yellow-500/20 hover:border-yellow-500/30 transition-all duration-200"
+                              >
+                                <Star className="h-4 w-4" />
+                                View Details
+                              </Button>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => navigate("/recruiter-send-emails")}
+                                className="border-green-500/20 text-green-400 bg-green-500/10 hover:bg-green-500/20 hover:border-green-500/30 transition-all duration-200"
+                              >
+                                <Mail className="h-4 w-4" />
+                                Send Email
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => navigate("/recruiter-schedule-interviews")}
+                                className="border-purple-500/20 text-purple-400 bg-purple-500/10 hover:bg-purple-500/20 hover:border-purple-500/30 transition-all duration-200"
+                              >
+                                <Calendar className="h-4 w-4" />
+                                Schedule
+                              </Button>
+                            </div>
+                      </div>
+                    </div>
+                  ))}
+                    </div>
+
+                    {/* Show More Button */}
+                    {matches.length > 6 && (
+                      <div className="text-center pt-4">
+                        <Button
+                          onClick={() => navigate("/ai-matches")}
+                          className="bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-700 hover:to-orange-700 text-white px-8 py-3 rounded-xl text-lg hover:shadow-yellow-500/25"
+                        >
+                          <BarChart3 className="mr-2 h-5 w-5" />
+                          View All {matches.length} Matches
+                        </Button>
+                </div>
+              )}
+            </div>
+                )}
+          </div>
+        </div>
+          )}
+      </div>
+      </div>
+
+      {/* Job Description Preview Modal */}
+      {showJDPreview && previewJD && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+          <div className="bg-gradient-to-br from-white/5 to-white/3 rounded-2xl border border-white/10 backdrop-blur-sm w-full max-w-4xl max-h-[90vh] overflow-hidden">
+            {/* Modal Header */}
+            <div className="flex items-center justify-between p-6 border-b border-white/10">
+              <div className="flex items-center space-x-3">
+                <div className="p-2 bg-blue-500/20 rounded-xl">
+                  <FileText className="h-6 w-6 text-blue-400" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold text-white">{previewJD.title || previewJD.job_title || previewJD.filename || "Job Description"}</h2>
+                  <p className="text-gray-400 text-sm">Job Description Preview</p>
+                </div>
+              </div>
+              <Button
+                variant="ghost"
+                onClick={() => setShowJDPreview(false)}
+                className="text-gray-400 hover:text-white hover:bg-white/10"
+              >
+                <X className="h-5 w-5" />
+              </Button>
+            </div>
+
+            {/* Modal Content */}
+            <div className="p-6 overflow-y-auto max-h-[calc(90vh-120px)]">
+              {/* Job Details */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div className="flex items-center text-gray-300">
+                  <Building2 className="h-5 w-5 mr-3 text-blue-400" />
+                  <div>
+                    <p className="text-gray-400 text-sm">Company</p>
+                    <p className="text-white font-medium">{previewJD.company || "Not specified"}</p>
+                  </div>
+                </div>
+                {previewJD.location && (
+                  <div className="flex items-center text-gray-300">
+                    <MapPin className="h-5 w-5 mr-3 text-green-400" />
+                    <div>
+                      <p className="text-gray-400 text-sm">Location</p>
+                      <p className="text-white font-medium">{previewJD.location}</p>
+                    </div>
+                  </div>
+                )}
+                <div className="flex items-center text-gray-300">
+                  <Clock className="h-5 w-5 mr-3 text-yellow-400" />
+                  <div>
+                    <p className="text-gray-400 text-sm">Job Type & Level</p>
+                    <p className="text-white font-medium">{previewJD.job_type || "Not specified"} • {previewJD.experience_level || "Not specified"}</p>
+                  </div>
+                </div>
+                {previewJD.salary_range && (
+                  <div className="flex items-center text-gray-300">
+                    <DollarSign className="h-5 w-5 mr-3 text-green-400" />
+                    <div>
+                      <p className="text-gray-400 text-sm">Salary Range</p>
+                      <p className="text-white font-medium">{previewJD.salary_range}</p>
+                    </div>
                   </div>
                 )}
               </div>
+
+              {/* Job Description Content */}
+              {previewJD.content && (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-2">
+                      <Star className="h-5 w-5 text-yellow-400" />
+                      <h3 className="text-lg font-semibold text-white">Job Description</h3>
+                    </div>
+                  </div>
+                  <div className="bg-gradient-to-br from-white/5 to-white/3 rounded-xl p-6 border border-white/10 backdrop-blur-sm">
+                    <div className="text-gray-300 text-sm leading-relaxed space-y-4">
+                      {cleanHtmlContent(previewJD.content).split('\n\n').map((paragraph, index) => (
+                        paragraph.trim() && (
+                          <div key={index} className="p-3 bg-white/5 rounded-lg border border-white/10">
+                            <p className="text-gray-200 font-medium mb-2">
+                              {paragraph.split('\n')[0].trim()}
+                            </p>
+                            {paragraph.split('\n').slice(1).map((line, lineIndex) => (
+                              line.trim() && (
+                                <p key={lineIndex} className="text-gray-300 text-sm leading-relaxed">
+                                  {line.trim()}
+                                </p>
+                              )
+                            ))}
+                          </div>
+                        )
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Action Buttons */}
+              <div className="flex items-center justify-end space-x-3 mt-6 pt-6 border-t border-white/10">
+                <Button
+                  onClick={() => navigate("/ai-matches")}
+                  className="bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-700 hover:to-orange-700 text-white px-4 py-2 rounded-xl text-sm hover:shadow-yellow-500/25"
+                >
+                  <Star className="mr-2 h-4 w-4" />
+                  View AI Matches
+                </Button>
+                <Button
+                  variant="ghost"
+                  onClick={() => setShowJDPreview(false)}
+                  className="text-gray-400 hover:text-white hover:bg-white/10"
+                >
+                  Close Preview
+                </Button>
+              </div>
             </div>
-          )}
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* Resume Preview Modal */}
+      {showResumePreview && previewResume && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+          <div className="bg-gradient-to-br from-white/5 to-white/3 rounded-2xl border border-white/10 backdrop-blur-sm w-full max-w-5xl max-h-[90vh] overflow-hidden">
+            {/* Modal Header */}
+            <div className="flex items-center justify-between p-6 border-b border-white/10">
+              <div className="flex items-center space-x-3">
+                <div className="p-2 bg-purple-500/20 rounded-xl">
+                  <FileText className="h-6 w-6 text-purple-400" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold text-white">{previewResume.filename}</h2>
+                  <p className="text-gray-400 text-sm">Resume Preview</p>
+                </div>
+              </div>
+              <div className="flex items-center space-x-3">
+                <Button
+                  onClick={() => navigate("/ai-matches")}
+                  className="bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-700 hover:to-orange-700 text-white px-3 py-2 rounded-xl text-sm hover:shadow-yellow-500/25"
+                >
+                  <Star className="mr-2 h-4 w-4" />
+                  AI Matches
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => handleDownloadResume(previewResume)}
+                  className="border-white/20 text-black bg-white hover:bg-black hover:text-white hover:border-white transition-all duration-200"
+                >
+                  <Download className="mr-2 h-4 w-4" />
+                  Download
+                </Button>
+                <Button
+                  variant="ghost"
+                  onClick={() => setShowResumePreview(false)}
+                  className="text-gray-400 hover:text-white hover:bg-white/10"
+                >
+                  <X className="h-5 w-5" />
+                </Button>
+              </div>
+            </div>
+
+            {/* Modal Content */}
+            <div className="p-6 overflow-y-auto max-h-[calc(90vh-120px)]">
+              {/* Resume Details */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div className="flex items-center text-gray-300">
+                  <Mail className="h-5 w-5 mr-3 text-blue-400" />
+                  <div>
+                    <p className="text-gray-400 text-sm">Email</p>
+                    <p className="text-white font-medium">{previewResume.email}</p>
+                  </div>
+                </div>
+                <div className="flex items-center text-gray-300">
+                  <Clock className="h-5 w-5 mr-3 text-yellow-400" />
+                  <div>
+                    <p className="text-gray-400 text-sm">Experience</p>
+                    <p className="text-white font-medium">{previewResume.experience}</p>
+                  </div>
+                </div>
+                <div className="flex items-center text-gray-300">
+                  <UserCheck className="h-5 w-5 mr-3 text-green-400" />
+                  <div>
+                    <p className="text-gray-400 text-sm">Education</p>
+                    <p className="text-white font-medium">{previewResume.graduation} - {previewResume.college_name}</p>
+                  </div>
+                </div>
+                <div className="flex items-center text-gray-300">
+                  <MapPin className="h-5 w-5 mr-3 text-purple-400" />
+                  <div>
+                    <p className="text-gray-400 text-sm">Preferred Location</p>
+                    <p className="text-white font-medium">{previewResume.preferred_location}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* PDF Preview */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                    <FileText className="h-5 w-5 text-purple-400" />
+                    <h3 className="text-lg font-semibold text-white">Resume Preview</h3>
+                  </div>
+                </div>
+                <div className="bg-gradient-to-br from-white/5 to-white/3 rounded-xl border border-white/10 backdrop-blur-sm overflow-hidden">
+                  <iframe
+                    src={`${API_ENDPOINTS.PREVIEW_RESUME}/${previewResume._id}`}
+                    className="w-full h-96 border-0"
+                    title="Resume Preview"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

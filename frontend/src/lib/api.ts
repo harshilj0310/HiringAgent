@@ -16,6 +16,9 @@ export const API_ENDPOINTS = {
   // JD Management endpoints
   GET_ALL_JDS: '/api/jd/all',
   GET_JD_BY_ID: '/api/jd/get',
+  // Resume preview and download endpoints
+  PREVIEW_RESUME: '/api/preview-resume',
+  DOWNLOAD_RESUME: '/api/download-resume',
 } as const;
 
 

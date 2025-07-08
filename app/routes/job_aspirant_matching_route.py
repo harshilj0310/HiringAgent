@@ -9,7 +9,7 @@ from bson import ObjectId
 from app.connectors.factory import get_resume_connector
 from app.db import jds_collection, matches_collection, fs
 from app.config import CONFIG
-from app.matcher import process_matching_single
+from app.matcher import process_matching_single, generate_jd_hash, generate_resume_hash
 
 resume_connector = get_resume_connector()
 logger = logging.getLogger(__name__)
@@ -258,6 +258,9 @@ async def job_aspirant_apply_specific_job(
         if not result:
             return JSONResponse(status_code=500, content={"error": "Matching analysis failed"})
         
+        resume_hash = generate_resume_hash(resume_doc)
+        jd_hash = generate_jd_hash(jd)
+        combined_hash = f"{resume_hash}:{jd_hash}"
         # Store match result with formal application status
         match_doc = {
             "resume_id": resume_id,
@@ -266,7 +269,8 @@ async def job_aspirant_apply_specific_job(
             "timestamp": datetime.now().timestamp(),
             "email_status": "Pending",  # Can trigger HR emails
             "interview_status": "NOT_SORT_LISTED_YET",
-            "application_type": "formal_application_specific"
+            "application_type": "formal_application_specific",
+            "combined_hash": combined_hash,
         }
         
         match_id = matches_collection.insert_one(match_doc).inserted_id

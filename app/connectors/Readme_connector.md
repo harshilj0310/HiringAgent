@@ -6,6 +6,7 @@ This project manages **resume data** using multiple backends:
 - PostgreSQL
 - MongoDB
 - AWS S3
+- Google Drive (with SQL metadata)
 
 All connectors implement the `BaseResumeConnector` interface. The active connector is selected using the `RESUME_SOURCE` environment variable.
 
@@ -13,12 +14,14 @@ All connectors implement the `BaseResumeConnector` interface. The active connect
 
 ## 🔌 Supported Connectors
 
-| Connector     | Metadata Location        | File Location               |
-|---------------|--------------------------|-----------------------------|
-| **MySQL**     | MySQL                    | S3                          |
-| **PostgreSQL**| PostgreSQL               | S3                          |
-| **MongoDB**   | MongoDB                  | MongoDB or S3               |
-| **S3**        | S3 (`resumes/metadata/`) | S3 (`resumes/files/`)       |
+| Connector             | Metadata Location        | File Location               |
+|-----------------------|--------------------------|-----------------------------|
+| **MySQL**             | MySQL                    | S3                          |
+| **PostgreSQL**        | PostgreSQL               | S3                          |
+| **MongoDB**           | MongoDB                  | MongoDB or S3               |
+| **S3**                | S3 (`resumes/metadata/`) | S3 (`resumes/files/`)       |
+| **MySQL+Drive**       | MySQL                    | Google Drive                |
+| **PostgreSQL+Drive**  | PostgreSQL               | Google Drive                |
 
 ---
 
@@ -26,24 +29,20 @@ All connectors implement the `BaseResumeConnector` interface. The active connect
 
 ### `get_id(record: dict) -> str`
 
-- **Description**: Returns the resume ID based on the backend
-- **Input**: Metadata dictionary  
-- **Output**: ID string or `None`
+**Returns** the resume ID based on the backend.
 
 ```python
 resume = {"id": 1, "filename": "resume.pdf"}
-resume_id = MySQLResumeConnector.get_id(resume)  # "1"
+resume_id = MySQLResumeConnector.get_id(resume)
 ```
 
 ---
 
 ### `get_all_resumes() -> List[dict]`
 
-- **Description**: Retrieves all resume metadata  
-- **Output**: List of metadata dictionaries
+**Retrieves** all resume metadata.
 
 ```python
-connector = PostgresResumeConnector()
 resumes = connector.get_all_resumes()
 ```
 
@@ -51,9 +50,7 @@ resumes = connector.get_all_resumes()
 
 ### `get_resume_file(file_id: str) -> bytes`
 
-- **Description**: Fetches resume file content from appropriate backend  
-- **Input**: Resume file ID  
-- **Output**: File bytes or None
+**Fetches** resume file content by ID.
 
 ```python
 file_content = connector.get_resume_file("resume_123")
@@ -63,9 +60,7 @@ file_content = connector.get_resume_file("resume_123")
 
 ### `insert_resume(metadata: dict, file_content: bytes) -> str`
 
-- **Description**: Stores resume metadata and file  
-- **Input**: Metadata dictionary, file bytes  
-- **Output**: Resume ID or `None`
+**Stores** resume metadata and file.
 
 ```python
 metadata = {"filename": "resume.pdf", "email": "test@example.com"}
@@ -77,9 +72,7 @@ resume_id = connector.insert_resume(metadata, file_content)
 
 ### `get_resumes_by_ids(resume_ids: List[str]) -> List[dict]`
 
-- **Description**: Retrieves metadata for multiple resume IDs  
-- **Input**: List of IDs  
-- **Output**: List of metadata dictionaries or empty list
+**Fetches** multiple resumes using IDs.
 
 ```python
 resumes = connector.get_resumes_by_ids(["1", "2"])
@@ -89,12 +82,60 @@ resumes = connector.get_resumes_by_ids(["1", "2"])
 
 ### `get_resume_by_id(resume_id: str) -> dict`
 
-- **Description**: Fetches metadata for a single resume  
-- **Input**: Resume ID  
-- **Output**: Metadata dictionary or `None`
+**Retrieves** single resume metadata.
 
 ```python
 resume = connector.get_resume_by_id("1")
+```
+
+---
+
+### `update_resume_metadata(resume_id: str, update_fields: dict) -> bool`
+
+**Updates** specific metadata fields of a resume.
+
+```python
+success = connector.update_resume_metadata("1", {"college": "IIT Delhi"})
+```
+
+---
+
+### `delete_resume(resume_id: str) -> bool`
+
+**Deletes** the resume metadata and file.
+
+```python
+deleted = connector.delete_resume("1")
+```
+
+---
+
+### `find_resumes_by_field(field_name: str, value: str) -> List[dict]`
+
+**Searches** resumes by field name (partial match).
+
+```python
+results = connector.find_resumes_by_field("college", "IIT")
+```
+
+---
+
+### `count_resumes() -> int`
+
+**Returns** the total number of resumes.
+
+```python
+total = connector.count_resumes()
+```
+
+---
+
+### `update_resume_file(resume_id: str, new_file_content: bytes, filename: str = "resume.pdf") -> bool`
+
+**Replaces** the existing resume file.
+
+```python
+updated = connector.update_resume_file("1", b"new-content", filename="updated_resume.pdf")
 ```
 
 ---
@@ -135,15 +176,21 @@ CREATE TABLE resumes (
 
 ### 🍃 MongoDB
 
-- No strict schema
-- Stores metadata as JSON-like documents
+- No strict schema  
+- Stores metadata as JSON-like documents  
 - Common fields: `_id`, `file_id`, `filename`, `email`, etc.
 
 ### 🪣 AWS S3
 
-- Metadata stored at: `resumes/metadata/<file_id>.json`
-- File stored at: `resumes/files/<file_id>`
-- Ensure bucket exists before use
+- Metadata: `resumes/metadata/<file_id>.json`  
+- Files: `resumes/files/<file_id>`
+
+### 📂 Google Drive
+
+- Files stored in a specific folder  
+- File IDs used as reference in SQL/Mongo metadata  
+- Requires `credentials.json` for authentication  
+- Shared folder ID must be provided
 
 ---
 
@@ -153,19 +200,20 @@ CREATE TABLE resumes (
 
 - Python 3.9+
 - MySQL/PostgreSQL/MongoDB server
-- AWS S3 access
-- Optional:  
-  - phpMyAdmin: [http://localhost:8083](http://localhost:8083)  
+- AWS S3 bucket
+- Google Drive API credentials
+- Optional:
+  - phpMyAdmin: [http://localhost:8083](http://localhost:8083)
   - pgAdmin: [http://localhost:8082](http://localhost:8082)
 
 ---
 
 ### 🔐 Environment Variables
 
-Create a `.env` file in the project root:
+Create a `.env` file in your root:
 
 ```env
-RESUME_SOURCE=mongo  # or mysql | postgres | s3
+RESUME_SOURCE=mongo  # or mysql | postgres | s3 | mysql_drive | postgres_drive
 
 AWS_ACCESS_KEY_ID=<your_aws_access_key_id>
 AWS_SECRET_ACCESS_KEY=<your_aws_secret_access_key>
@@ -186,6 +234,9 @@ POSTGRES_PASSWORD=pass123
 POSTGRES_DB=resume_jd_db
 
 MONGO_URI=mongodb://localhost:27017/resume_jd_db
+
+GOOGLE_DRIVE_FOLDER_ID=<your_folder_id>
+GOOGLE_DRIVE_CREDENTIALS_PATH=credentials.json
 ```
 
 ---
@@ -200,23 +251,24 @@ aws s3 mb s3://my-first-bucket-09890 --region eu-north-1
 
 ### 🧱 Create Database Schemas
 
-#### MySQL via phpMyAdmin
+#### MySQL (via phpMyAdmin)
 
-- Visit: [http://localhost:8083](http://localhost:8083)
-- Login with: `admin / pass123`
-- Select DB: `resume_jd_db`
+- Visit: [http://localhost:8083](http://localhost:8083)  
+- Login: `admin / pass123`  
+- DB: `resume_jd_db`  
 - Run schema script
 
-#### PostgreSQL via pgAdmin
+#### PostgreSQL (via pgAdmin)
 
-- Visit: [http://localhost:8082](http://localhost:8082)
-- Login: `admin@admin.com / admin123`
-- Connect to: `localhost:5432`
+- Visit: [http://localhost:8082](http://localhost:8082)  
+- Login: `admin@admin.com / admin123`  
+- Connect to `localhost:5432`  
 - Run schema script
 
-#### MongoDB / S3
+#### MongoDB / S3 / Google Drive
 
-- No schema setup required
+- No manual schema setup needed for files  
+- For Drive, ensure the folder exists and credentials are valid
 
 ---
 
@@ -251,11 +303,12 @@ print(f"Resume metadata: {resume}")
 
 ## 📝 Notes
 
-- **MySQL/PostgreSQL** require manual schema creation.
-- Set `RESUME_SOURCE` to one of: `mongo`, `mysql`, `postgres`, `s3`.
-- Ensure AWS credentials have:
+- `RESUME_SOURCE` options: `mongo`, `mysql`, `postgres`, `s3`, `mysql_drive`, `postgres_drive`
+- SQL backends require schema setup
+- AWS credentials should have:
   - `s3:ListBucket`
   - `s3:GetObject`
   - `s3:PutObject`
-- Connectors handle errors gracefully and return `None` or empty lists when appropriate.
-- For issues, please check the GitHub repository or contact the maintainers.
+- Google Drive requires OAuth setup and folder permissions
+- Connectors fail gracefully and return `None` or empty lists
+- For issues, please open a GitHub issue or contact maintainers

@@ -40,7 +40,7 @@ export default function JobAspirantForm() {
     mobile: "",
     experience: "",
     graduation: "",
-    college_name: "",
+    college: "",
     preferred_location: "",
   });
   const [resume, setResume] = useState<File | null>(null);
@@ -299,7 +299,7 @@ export default function JobAspirantForm() {
           mobile: "",
           experience: "",
           graduation: "",
-          college_name: "",
+          college: "",
           preferred_location: "",
         });
         setResume(null);
@@ -443,8 +443,8 @@ export default function JobAspirantForm() {
                           className="bg-white/5 border-white/10 text-white placeholder-gray-400 focus:border-white/20 focus:outline-none focus:ring-2 focus:ring-white/20"
                         />
                         <Input
-                          name="college_name"
-                          value={formData.college_name}
+                          name="college"
+                          value={formData.college}
                           onChange={handleInputChange}
                           placeholder="College/University"
                           required

@@ -23,7 +23,7 @@ async def upload_resume(
     mobile: str = Form(...),
     experience: str = Form(...),
     graduation: str = Form(...),
-    college_name: str = Form(...),
+    college: str = Form(...),
     preferred_location: str = Form(...)
 ):
     if not resume.filename:
@@ -49,14 +49,13 @@ async def upload_resume(
             "jd_id": jd_id,
             "filename": filename,
             "uploaded_at": uploaded_time,
-            "size_bytes": len(file_data),
             "extension": extension,
-            "job_description_title": job_description_title,
+            "Name": job_description_title,
             "email": email,
             "mobile": mobile,
             "experience": experience,
             "graduation": graduation,
-            "college_name": college_name,
+            "college": college,
             "preferred_location": preferred_location
         }
         resume_connector = get_resume_connector()

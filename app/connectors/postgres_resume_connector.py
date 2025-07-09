@@ -50,7 +50,7 @@ class PostgresResumeConnector(BaseResumeConnector):
             metadata["uploaded_at"] = metadata.get("uploaded_at") or datetime.utcnow()
 
             insert_query = """
-                INSERT INTO resumes (filename, email, mobile, experience, graduation, college, file_id, uploaded_at, jd_id)
+                INSERT INTO resumes (filename, email, mobile, experience, graduation, college, file_id, uploaded_at, jd_id, Name, extension)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
                 RETURNING id
             """
@@ -62,8 +62,10 @@ class PostgresResumeConnector(BaseResumeConnector):
                 metadata.get("graduation"),
                 metadata.get("college"),
                 file_id,
-                metadata["uploaded_at"],
-                metadata.get("jd_id")
+                metadata.get("uploaded_at"),
+                metadata.get("jd_id"),
+                metadata.get("Name"),
+                metadata.get("extension")
             ))
             self.conn.commit()
             return str(self.cursor.fetchone()[0])

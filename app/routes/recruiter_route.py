@@ -35,14 +35,13 @@ def get_resumes():
                 "mobile": resume.get("mobile", ""),
                 "experience": resume.get("experience", ""),
                 "graduation": resume.get("graduation", ""),
-                "college_name": resume.get("college_name", ""),
+                "college": resume.get("college", ""),
                 "preferred_location": resume.get("preferred_location", ""),
                 "uploaded_at": uploaded_at_str,
-                "jd_id": str(resume.get("jd_id", "")),  # Include jd_id field
-                "file_id": str(resume.get("file_id", "")),  # Include file_id field
-                "job_description_title": resume.get("job_description_title", ""),  # Include job_description_title field
-                "size_bytes": resume.get("size_bytes", 0),  # Include size_bytes field
-                "extension": resume.get("extension", "")  # Include extension field
+                "jd_id": str(resume.get("jd_id", "")),  
+                "file_id": str(resume.get("file_id", "")),
+                "Name": resume.get("Name", ""),
+                "extension": resume.get("extension", "")
             }
             formatted_resumes.append(formatted_resume)
         
@@ -73,7 +72,7 @@ def get_matches():
                     "explanation": match["match_result"].get("explanation", ""),
                     "email_status": match.get("email_status", "Pending"),
                     "interview_status": match.get("interview_status", "NOT_SORT_LISTED_YET"),
-                    "candidate_name": resume.get("filename", "").replace("_resume.pdf", "").replace("_", " ").title(),
+                    "candidate_name": resume.get("Name", ""),
                     "candidate_email": resume.get("email", ""),
                     "resume_filename": resume.get("filename", ""),
                     "job_title": jd.get("job_title", jd.get("filename", "")),
@@ -100,7 +99,7 @@ def get_pending_email_matches():
             if resume and jd:
                 formatted_match = {
                     "_id": str(match["_id"]),
-                    "candidate_name": resume.get("filename", "").replace("_resume.pdf", "").replace("_", " ").title(),
+                    "candidate_name": resume.get("Name", ""),
                     "email": resume.get("email", ""),
                     "score": match["match_result"].get("score", 0),
                     "explanation": match["match_result"].get("explanation", ""),
@@ -128,7 +127,7 @@ def get_sent_email_matches():
             if resume and jd:
                 formatted_match = {
                     "_id": str(match["_id"]),
-                    "candidate_name": resume.get("filename", "").replace("_resume.pdf", "").replace("_", " ").title(),
+                    "candidate_name": resume.get("Name", ""),
                     "email": resume.get("email", ""),
                     "score": match["match_result"].get("score", 0),
                     "resume_filename": resume.get("filename", ""),
@@ -157,7 +156,7 @@ def get_match_details(match_id: str):
             
         match_details = {
             "_id": str(match["_id"]),
-            "candidate_name": resume.get("filename", "").replace("_resume.pdf", "").replace("_", " ").title(),
+            "candidate_name": resume.get("Name", ""),
             "candidate_email": resume.get("email", ""),
             "company_name": "HiringAnt Company",  # You can make this configurable
             "job_title": jd.get("job_title", jd.get("filename", "")),

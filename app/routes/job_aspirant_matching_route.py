@@ -76,7 +76,7 @@ async def job_aspirant_apply_all_jobs(
     mobile: str = Form(...),
     experience: str = Form(...),
     graduation: str = Form(...),
-    college_name: str = Form(...),
+    college: str = Form(...),
     preferred_location: str = Form(...)
 ):
     """
@@ -108,7 +108,7 @@ async def job_aspirant_apply_all_jobs(
             "mobile": mobile,
             "experience": experience,
             "graduation": graduation,
-            "college_name": college_name,
+            "college": college,
             "preferred_location": preferred_location,
             "uploaded_at": datetime.now().isoformat(),
             "size_bytes": len(file_data),
@@ -192,7 +192,7 @@ async def job_aspirant_apply_specific_job(
     mobile: str = Form(...),
     experience: str = Form(...),
     graduation: str = Form(...),
-    college_name: str = Form(...),
+    college: str = Form(...),
     preferred_location: str = Form(...)
 ):
     """
@@ -229,7 +229,7 @@ async def job_aspirant_apply_specific_job(
             "mobile": mobile,
             "experience": experience,
             "graduation": graduation,
-            "college_name": college_name,
+            "college": college,
             "preferred_location": preferred_location,
             "uploaded_at": datetime.now().isoformat(),
             "size_bytes": len(file_data),

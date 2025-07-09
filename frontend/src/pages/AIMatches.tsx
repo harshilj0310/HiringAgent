@@ -28,7 +28,7 @@ interface Resume {
   mobile: string;
   experience: string;
   graduation: string;
-  college_name: string;
+  college: string;
   preferred_location: string;
   uploaded_at: string;
   jd_id: string;
@@ -687,7 +687,7 @@ export default function AIMatches() {
                   <UserCheck className="h-5 w-5 mr-3 text-green-400" />
                   <div>
                     <p className="text-gray-400 text-sm">Education</p>
-                    <p className="text-white font-medium">{previewResume.graduation} - {previewResume.college_name}</p>
+                    <p className="text-white font-medium">{previewResume.graduation} - {previewResume.college}</p>
                   </div>
                 </div>
                 <div className="flex items-center text-gray-300">

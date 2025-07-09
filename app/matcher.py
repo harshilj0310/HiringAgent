@@ -72,108 +72,119 @@ def get_file_content(file_id):
         return None
 
 def perform_resume_jd_matching(batch_size=100):
-    resumes = resume_connector.get_all_resumes()
-    jds = list(jds_collection.find())
-    logger.info("Started resume-JD matching process.")
-    logger.info(f"Total resumes: {len(resumes)}, Total JDs: {len(jds)}")
+    try:
+        resumes = resume_connector.get_all_resumes()
+        jds = list(jds_collection.find())
+        logger.info("🔍 Starting full resume-JD matching process.")
+        logger.info(f"📄 Total resumes: {len(resumes)}, 📄 Total JDs: {len(jds)}")
 
-    existing_hashes = set()
-    for doc in matches_collection.find({}, {"combined_hash": 1}):
-        existing_hashes.add(doc["combined_hash"])
+        existing_hashes = {doc["combined_hash"] for doc in matches_collection.find({}, {"combined_hash": 1})}
 
-    pending_matches = []
+        pending_matches = []
 
-    for jd in jds:
-        relevant_resumes = [r for r in resumes if str(r["jd_id"]) == str(jd["_id"])]
-        for resume in relevant_resumes:
-            match_and_queue_result(resume, jd, existing_hashes, pending_matches, batch_size)
+        for jd in jds:
+            jd_id = str(jd.get("_id"))
+            try:
+                relevant_resumes = [r for r in resumes if str(r.get("jd_id")) == jd_id]
+                logger.info(f"Processing JD '{jd.get('filename', jd_id)}' with {len(relevant_resumes)} matching resumes.")
+                for resume in relevant_resumes:
+                    match_and_queue_result(resume, jd, existing_hashes, pending_matches, batch_size)
+            except Exception as e:
+                logger.exception(f"⚠️ Error matching JD {jd.get('filename', jd_id)}")
 
-    if pending_matches:
-        matches_collection.insert_many(pending_matches)
-        logger.info(f"Inserted remaining {len(pending_matches)} matches to DB.")
+        if pending_matches:
+            matches_collection.insert_many(pending_matches)
+            logger.info(f"✅ Inserted final {len(pending_matches)} matches to DB.")
+    except Exception as e:
+        logger.exception("❌ Unhandled error in perform_resume_jd_matching.")
 
 
 def match_resumes_for_specific_jd(jd_id, batch_size=100):
-    jd = jds_collection.find_one({"_id": ObjectId(jd_id)})
-    if not jd:
-        logger.error(f"JD with ID {jd_id} not found.")
-        return
+    try:
+        jd = jds_collection.find_one({"_id": ObjectId(jd_id)})
+        if not jd:
+            logger.error(f"❌ JD with ID {jd_id} not found.")
+            return
 
-    resumes = resume_connector.get_all_resumes()
-    relevant_resumes = [r for r in resumes if str(r["jd_id"]) == str(jd["_id"])]
+        resumes = resume_connector.get_all_resumes()
+        relevant_resumes = [r for r in resumes if str(r.get("jd_id")) == str(jd["_id"])]
 
-    logger.info(f"Matching {len(relevant_resumes)} resumes for JD: {jd.get('filename', jd_id)}")
+        logger.info(f"🔍 Matching {len(relevant_resumes)} resumes for JD: {jd.get('filename', jd_id)}")
 
-    existing_hashes = set()
-    for doc in matches_collection.find({}, {"combined_hash": 1}):
-        existing_hashes.add(doc["combined_hash"])
+        existing_hashes = {doc["combined_hash"] for doc in matches_collection.find({}, {"combined_hash": 1})}
+        pending_matches = []
 
-    pending_matches = []
+        for resume in relevant_resumes:
+            try:
+                match_and_queue_result(resume, jd, existing_hashes, pending_matches, batch_size)
+            except Exception:
+                logger.exception(f"⚠️ Error processing resume {resume.get('filename')} for JD {jd.get('filename', jd_id)}")
 
-    for resume in relevant_resumes:
-        match_and_queue_result(resume, jd, existing_hashes, pending_matches, batch_size)
-
-    if pending_matches:
-        matches_collection.insert_many(pending_matches)
-        logger.info(f"Inserted remaining {len(pending_matches)} matches to DB.")
+        if pending_matches:
+            matches_collection.insert_many(pending_matches)
+            logger.info(f"✅ Inserted final {len(pending_matches)} matches to DB.")
+    except Exception:
+        logger.exception("❌ Unhandled error in match_resumes_for_specific_jd.")
 
 
 def match_and_queue_result(resume, jd, existing_hashes, pending_matches, batch_size):
-    resume_hash = generate_resume_hash(resume)
-    jd_hash = generate_jd_hash(jd)
-    combined_hash = f"{resume_hash}:{jd_hash}"
+    try:
+        resume_hash = generate_resume_hash(resume)
+        jd_hash = generate_jd_hash(jd)
+        combined_hash = f"{resume_hash}:{jd_hash}"
 
-    if combined_hash in existing_hashes:
-        logger.info("Skipping duplicate match (from memory).")
-        return
+        if combined_hash in existing_hashes:
+            logger.debug(f"⏩ Skipping duplicate match for {resume.get('filename')} ↔ {jd.get('filename')}")
+            return
 
-    resume_input = None
-    jd_input = None
+        resume_input = None
+        jd_input = None
 
-    if "file_id" in resume:
-        resume_content = resume_connector.get_resume_file(resume["file_id"])
-        if resume_content:
-            resume_input = (resume.get("filename", "resume.pdf"), resume_content)
-        else:
-            logger.warning(f"Missing content for resume: {resume.get('filename')}")
+        if "file_id" in resume:
+            resume_content = resume_connector.get_resume_file(resume["file_id"])
+            if resume_content:
+                resume_input = (resume.get("filename", "resume.pdf"), resume_content)
+            else:
+                logger.warning(f"⚠️ Missing content for resume: {resume.get('filename')}")
 
-    if "file_id" in jd:
-        jd_content = get_file_content(jd["file_id"])
-        if jd_content:
-            jd_input = (jd.get("filename", "jd.pdf"), jd_content)
-        else:
-            logger.warning(f"Missing content for JD: {jd.get('filename')}")
+        if "file_id" in jd:
+            jd_content = get_file_content(jd["file_id"])
+            if jd_content:
+                jd_input = (jd.get("filename", "jd.pdf"), jd_content)
+            else:
+                logger.warning(f"⚠️ Missing content for JD: {jd.get('filename')}")
 
-    if not (resume_input and jd_input):
-        logger.warning("Skipping matching due to missing resume or JD content.")
-        return
+        if not (resume_input and jd_input):
+            logger.warning(f"⚠️ Skipping match due to missing content. Resume: {resume.get('filename')}, JD: {jd.get('filename')}")
+            return
 
-    result = process_matching_single(resume_input, jd_input)
-    if not result:
-        logger.info(f"No match result for {resume.get('filename')} and {jd.get('filename')}.")
-        return
+        result = process_matching_single(resume_input, jd_input)
+        if not result:
+            logger.info(f"ℹ️ No match result for Resume: {resume.get('filename')} ↔ JD: {jd.get('filename')}")
+            return
 
-    match_record = {
-        "resume_id": resume_connector.get_id(resume),
-        "jd_id": jd["_id"],
-        "match_result": result,
-        "timestamp": time.time(),
-        "email_status": "Pending",
-        "interview_status": "NOT_SORT_LISTED_YET",
-        "interview_details": {"datetime": "NA"},
-        "combined_hash": combined_hash
-    }
+        match_record = {
+            "resume_id": resume_connector.get_id(resume),
+            "jd_id": jd["_id"],
+            "match_result": result,
+            "timestamp": time.time(),
+            "email_status": "Pending",
+            "interview_status": "NOT_SORT_LISTED_YET",
+            "interview_details": {"datetime": "NA"},
+            "combined_hash": combined_hash
+        }
 
-    pending_matches.append(match_record)
-    existing_hashes.add(combined_hash)
+        pending_matches.append(match_record)
+        existing_hashes.add(combined_hash)
 
-    logger.info(
-        f"Queued match: {resume.get('filename')} ↔ {jd.get('filename')} "
-        f"(Score: {result['score']})"
-    )
+        logger.info(
+            f"✅ Queued match: {resume.get('filename')} ↔ {jd.get('filename')} (Score: {result.get('score')})"
+        )
 
-    # Flush to DB if cap is reached
-    if len(pending_matches) >= batch_size:
-        matches_collection.insert_many(pending_matches)
-        logger.info(f"Inserted {len(pending_matches)} matches to DB.")
-        pending_matches.clear()
+        if len(pending_matches) >= batch_size:
+            matches_collection.insert_many(pending_matches)
+            logger.info(f"📥 Batch insert: {len(pending_matches)} matches saved to DB.")
+            pending_matches.clear()
+
+    except Exception:
+        logger.exception(f"❌ Error during matching for Resume: {resume.get('filename')} ↔ JD: {jd.get('filename')}")

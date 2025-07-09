@@ -22,7 +22,7 @@ async def get_all_jds():
                 jd["uploaded_at"] = jd["uploaded_at"].isoformat()
             if "file_id" in jd:
                 jd["file_id"] = str(jd["file_id"])
-            logger.info(f"this is the jd: {jd}")
+            logger.info(f"this is the jd_id: {jd["_id"]}")
             jds.append(jd)
 
         if not jds:

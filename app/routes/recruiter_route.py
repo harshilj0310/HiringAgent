@@ -20,6 +20,14 @@ def get_resumes():
         # Convert ObjectId to string and format dates
         formatted_resumes = []
         for resume in resumes:
+            uploaded_at = resume.get("uploaded_at")
+            import datetime
+            if isinstance(uploaded_at, datetime.datetime):
+                uploaded_at_str = uploaded_at.isoformat()
+            elif isinstance(uploaded_at, str):
+                uploaded_at_str = uploaded_at
+            else:
+                uploaded_at_str = ""
             formatted_resume = {
                 "_id": resume_connector.get_id(resume),
                 "filename": resume.get("filename", ""),
@@ -29,7 +37,7 @@ def get_resumes():
                 "graduation": resume.get("graduation", ""),
                 "college_name": resume.get("college_name", ""),
                 "preferred_location": resume.get("preferred_location", ""),
-                "uploaded_at": resume.get("uploaded_at", datetime.utcnow()).isoformat() if resume.get("uploaded_at") else "",
+                "uploaded_at": uploaded_at_str,
                 "jd_id": str(resume.get("jd_id", "")),  # Include jd_id field
                 "file_id": str(resume.get("file_id", "")),  # Include file_id field
                 "job_description_title": resume.get("job_description_title", ""),  # Include job_description_title field

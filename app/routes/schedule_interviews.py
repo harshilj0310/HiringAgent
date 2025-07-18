@@ -20,6 +20,14 @@ async def handle_schedule_interviews(request: Request):
     if not from_email:
         logger.error("Missing from_email in schedule request.")
         return PlainTextResponse("Missing from_email", status_code=400)
+    
+    # Get recruiter password from settings
+    from app.db import recruiter_settings_collection
+    recruiter_settings = recruiter_settings_collection.find_one({})
+    recruiter_password = recruiter_settings.get("recruiter_password") if recruiter_settings else None
+    if not recruiter_password:
+        logger.error("No recruiter password configured for email sending.")
+        return PlainTextResponse("No email password configured. Please update your settings.", status_code=400)
 
     match_ids = [
         ObjectId(key.split("_")[1])
@@ -72,7 +80,7 @@ async def handle_schedule_interviews(request: Request):
         subject = CONFIG["email_templates"]["slot_selection"]["subject"].format(job=job_title)
         body = CONFIG["email_templates"]["slot_selection"]["body"].format(job=job_title, confirm_link=confirm_link)
 
-        success = send_email(from_email, candidate_email, subject, body)
+        success = send_email(from_email, candidate_email, subject, body, recruiter_password)
         if success:
             matches_collection.update_one(
                 {"_id": match["_id"]},
@@ -103,6 +111,14 @@ async def handle_confirm_slot(match_id: str, request: Request):
         logger.error("No slot selected by candidate.")
         return PlainTextResponse("No slot selected.", status_code=400)
 
+    # Get recruiter password from settings
+    from app.db import recruiter_settings_collection
+    recruiter_settings = recruiter_settings_collection.find_one({})
+    recruiter_password = recruiter_settings.get("recruiter_password") if recruiter_settings else None
+    if not recruiter_password:
+        logger.error("No recruiter password configured for email sending.")
+        return PlainTextResponse("No email password configured. Please update your settings.", status_code=400)
+
     # ✅ Fetch resume via connector
     resume = resume_connector.get_resume_by_id(match["resume_id"])
     jd = jds_collection.find_one({"_id": match["jd_id"]})
@@ -123,7 +139,7 @@ async def handle_confirm_slot(match_id: str, request: Request):
         body = CONFIG["email_templates"]["interview_confirmation"]["body"].format(job=job_title, slot=selected_slot)
 
         sender_email = match.get("sender_email", CONFIG["default_sender_email"])
-        success = send_email(sender_email, candidate_email, subject, body)
+        success = send_email(sender_email, candidate_email, subject, body, recruiter_password)
         if success:
             logger.info(f"Sent interview confirmation to {candidate_email} for slot {selected_slot}")
             return PlainTextResponse("Your slot has been confirmed. A confirmation email has been sent.", status_code=200)

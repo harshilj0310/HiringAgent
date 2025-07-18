@@ -1,13 +1,24 @@
 from fastapi import APIRouter, Request, Form
 from fastapi.responses import PlainTextResponse
 from bson import ObjectId
-from app.db import matches_collection, jds_collection
+from app.db import matches_collection, jds_collection, recruiter_settings_collection
 from app.connectors.factory import get_resume_connector
 from app.config import CONFIG
 from app.tools.email2 import send_email
 
 frontend_router = APIRouter()
 resume_connector = get_resume_connector()
+
+def get_email_templates():
+    """Get email templates from recruiter settings with fallback to config"""
+    try:
+        settings = recruiter_settings_collection.find_one({})
+        if settings and "email_templates" in settings:
+            return settings["email_templates"]
+        # Fallback to config defaults
+        return CONFIG.get("email_templates", {})
+    except Exception as e:
+        return CONFIG.get("email_templates", {})
 
 @frontend_router.get("/api/confirm-slot/{match_id}")
 async def confirm_slot_api(match_id: str):
@@ -46,7 +57,7 @@ async def confirm_slot_post(match_id: str, request: Request):
     candidate_email = resume.get("email")
 
     update_result = matches_collection.update_one(
-        {"_id": ObjectId(match_id), "interview_status": "SLOT_PROPOSED"},
+        {"_id": ObjectId(match_id), "interview_status": "SLOT_SELECTION_SENT"},
         {"$set": {
             "interview_status": "SCHEDULED",
             "interview_details.confirmed_slot": selected_slot
@@ -54,10 +65,22 @@ async def confirm_slot_post(match_id: str, request: Request):
     )
 
     if update_result.modified_count == 1:
-        subject = CONFIG["email_templates"]["interview_confirmation"]["subject"].format(job=job_title)
-        body = CONFIG["email_templates"]["interview_confirmation"]["body"].format(job=job_title, slot=selected_slot)
-        sender_email = match.get("sender_email", CONFIG["default_sender_email"])
-        success = send_email(sender_email, candidate_email, subject, body)
+        # Step 3: Send confirmation email using dynamic template
+        email_templates = get_email_templates()
+        confirmation_template = email_templates.get("confirmation", {})
+        
+        subject = confirmation_template.get("subject", "Interview Confirmed for: {job}").format(job=job_title)
+        body = confirmation_template.get("body", "Your interview for {job} is confirmed at {slot}.").format(job=job_title, slot=selected_slot)
+        
+        sender_email = match.get("interview_details", {}).get("sender_email", CONFIG.get("default_sender_email"))
+        
+        # Get recruiter password from settings
+        recruiter_settings = recruiter_settings_collection.find_one({})
+        recruiter_password = recruiter_settings.get("recruiter_password") if recruiter_settings else None
+        if not recruiter_password:
+            return PlainTextResponse("No email password configured. Please update your settings.", status_code=400)
+        
+        success = send_email(sender_email, candidate_email, subject, body, recruiter_password)
         if success:
             return PlainTextResponse("Your slot has been confirmed. A confirmation email has been sent.", status_code=200)
         else:

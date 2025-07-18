@@ -10,12 +10,15 @@ load_dotenv(override=True)
 
 logger = logging.getLogger(__name__)
 
-def send_email(from_email, to_email, subject, body) -> bool:
+def send_email(from_email, to_email, subject, body, from_password=None) -> bool:
     logger.info("Entering the send email function")
-    from_password = os.getenv("EMAIL_PASSWORD")
+    
+    # Use provided password or fallback to environment variable
+    if not from_password:
+        from_password = os.getenv("EMAIL_PASSWORD")
 
     if not from_password:
-        logger.error("EMAIL_PASSWORD not found in environment variables.")
+        logger.error("Email password not provided and EMAIL_PASSWORD not found in environment variables.")
         return False  # Return failure
 
     smtp_server = "smtp.gmail.com"

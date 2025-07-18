@@ -26,7 +26,8 @@ import {
   FileCheck,
   BarChart3,
   Upload,
-  X
+  X,
+  Settings
 } from "lucide-react";
 import { apiRequest, API_ENDPOINTS } from "@/lib/api";
 
@@ -100,12 +101,12 @@ export default function RecruiterDashboard() {
   const [previewResume, setPreviewResume] = useState<Resume | null>(null);
   // Add state for per-JD matching loading
   const [matchingJDId, setMatchingJDId] = useState<string | null>(null);
+  const [scoreThreshold, setScoreThreshold] = useState(50);
 
-  // Only show matches with score > 70 (or 0.7 if 0-1)
-  const SCORE_THRESHOLD = 50;
+  // Filter matches based on dynamic threshold
   const filteredMatches = matches.filter((m) => {
     const scorePercent = m.score > 1 ? m.score : m.score * 100;
-    return scorePercent > SCORE_THRESHOLD;
+    return scorePercent > scoreThreshold;
   });
 
   // Group resumes by JD
@@ -140,7 +141,18 @@ export default function RecruiterDashboard() {
     loadResumes();
     loadJDs();
     loadMatches();
+    loadThreshold();
   }, []);
+
+  const loadThreshold = async () => {
+    try {
+      const data = await apiRequest(API_ENDPOINTS.GET_MATCHING_THRESHOLD);
+      setScoreThreshold(data.threshold || 50);
+    } catch (error) {
+      console.error('Failed to load threshold:', error);
+      setScoreThreshold(50); // fallback
+    }
+  };
 
   const loadResumes = async () => {
     try {
@@ -328,6 +340,13 @@ export default function RecruiterDashboard() {
               </div>
             </div>
             <div className="flex items-center space-x-3">
+              <Button
+                onClick={() => navigate("/recruiter-settings")}
+                className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white shadow-lg transition-all duration-200 rounded-xl flex items-center group"
+              >
+                <Settings className="h-4 w-4 mr-2 text-white" />
+                Settings
+              </Button>
               <Button
                 onClick={() => navigate("/jd-builder")}
                   className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg transition-all duration-200 rounded-xl px-6 hover:shadow-purple-500/25"

@@ -11,6 +11,8 @@ export const API_ENDPOINTS = {
   GET_MATCHES: '/api/matches',
   GET_PENDING_EMAIL_MATCHES: '/api/matches/pending-emails',
   GET_SENT_EMAIL_MATCHES: '/api/matches/sent-emails',
+  GET_SCHEDULED_INTERVIEWS: '/api/matches/scheduled-interviews',
+  GET_ALL_MATCHES_WITH_STATUS: '/api/matches/all-with-status',
   // Job Aspirant endpoints
   GET_AVAILABLE_JOBS: '/job-aspirant/available-jobs',
   APPLY_SPECIFIC_JOB: '/job-aspirant/apply-specific-job/', // expects jd_id appended
@@ -21,6 +23,11 @@ export const API_ENDPOINTS = {
   // Resume preview and download endpoints
   PREVIEW_RESUME: '/api/preview-resume',
   DOWNLOAD_RESUME: '/api/download-resume',
+  // Recruiter settings endpoints
+  GET_RECRUITER_SETTINGS: '/api/recruiter-settings',
+  SAVE_RECRUITER_SETTINGS: '/api/recruiter-settings',
+  GET_MATCHING_THRESHOLD: '/api/matching-threshold',
+  GET_EMAIL_TEMPLATES: '/api/email-templates',
 } as const;
 
 

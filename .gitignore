@@ -50,3 +50,7 @@ docs/_build/
 *.zip
 *.tar.gz
 *.rar
+
+# Ignore the credentials
+credentials/credentials.json
+credentials/token.json

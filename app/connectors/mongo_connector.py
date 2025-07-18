@@ -1,13 +1,15 @@
+import os
+import gridfs
+import logging
+from typing import List
+from dotenv import load_dotenv
 from bson import ObjectId
 from datetime import datetime
 from pymongo import MongoClient
-from typing import List
-import gridfs
-import os
-from dotenv import load_dotenv
+from app.connectors.base import BaseResumeConnector
 
 load_dotenv(override=True)
-from app.connectors.base import BaseResumeConnector
+logger = logging.getLogger(__name__)
 
 class MongoResumeConnector(BaseResumeConnector):
     def __init__(self):
@@ -70,6 +72,58 @@ class MongoResumeConnector(BaseResumeConnector):
         except Exception as e:
             print(f"⚠️ Failed to fetch resume file content: {e}")
             return None
+
+    def update_resume_metadata(self, resume_id: str, update_fields: dict) -> bool:
+        try:
+            result = self.resumes.update_one(
+                {"_id": ObjectId(resume_id)},
+                {"$set": update_fields}
+            )
+            return result.modified_count > 0
+        except Exception as e:
+            print(f"⚠️ Failed to update resume: {e}")
+            return False
+        
+    def delete_resume(self, resume_id: str) -> bool:
+        try:
+            resume = self.get_resume_by_id(resume_id)
+            if not resume:
+                return False
+            if "file_id" in resume:
+                self.fs.delete(resume["file_id"])
+            self.resumes.delete_one({"_id": ObjectId(resume_id)})
+            return True
+        except Exception as e:
+            print(f"⚠️ Failed to delete resume: {e}")
+            return False
+
+    def find_resumes_by_field(self, field_name: str, value: str) -> List[dict]:
+        try:
+            return list(self.resumes.find({field_name: {"$regex": value, "$options": "i"}}))
+        except Exception as e:
+            print(f"⚠️ Search failed: {e}")
+            return []
+
+    def count_resumes(self) -> int:
+        return self.resumes.count_documents({})
+
+    def update_resume_file(self, resume_id: str, new_file_content: bytes, filename: str = "resume.pdf") -> bool:
+        try:
+            resume = self.get_resume_by_id(resume_id)
+            if not resume:
+                return False
+            old_file_id = resume.get("file_id")
+            new_file_id = self.fs.put(new_file_content, filename=filename)
+            self.resumes.update_one(
+                {"_id": ObjectId(resume_id)},
+                {"$set": {"file_id": new_file_id}}
+            )
+            if old_file_id:
+                self.fs.delete(old_file_id)
+            return True
+        except Exception as e:
+            print(f"⚠️ Failed to update file: {e}")
+            return False
 
     @staticmethod    
     def get_id(record: dict):

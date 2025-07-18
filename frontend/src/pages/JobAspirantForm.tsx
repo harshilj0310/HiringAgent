@@ -10,6 +10,7 @@ import AnimatedGradientHeading from "@/components/AnimatedGradientHeading";
 interface JDDetails {
   _id: string;
   title: string;
+  job_title?: string;
   company: string;
   location: string;
   job_type: string;
@@ -34,7 +35,7 @@ export default function JobAspirantForm() {
   const [previewJD, setPreviewJD] = useState<JDDetails | null>(null);
   const [showPreview, setShowPreview] = useState(false);
   const [formData, setFormData] = useState({
-    job_description_title: "",
+    job_aspirant_name: "",
     email: "",
     mobile: "",
     experience: "",
@@ -48,6 +49,15 @@ export default function JobAspirantForm() {
   const [dragActive, setDragActive] = useState(false);
   const [loadingJDs, setLoadingJDs] = useState(false);
   const [loadingSpecificJD, setLoadingSpecificJD] = useState(false);
+  const [matchResult, setMatchResult] = useState<null | {
+    score: number;
+    explanation?: string;
+    qualified: boolean;
+    status: string;
+    threshold: number;
+    job_title?: string;
+  }>(null);
+  const [showResultModal, setShowResultModal] = useState(false);
 
   // Debug effect to log jd_id changes
   useEffect(() => {
@@ -100,7 +110,7 @@ export default function JobAspirantForm() {
             console.log("Setting selected JD:", found.title); // Debug log
             setSelectedJDId(found.jd_id || found._id);
             setJdDetails(found);
-            setFormData((prev) => ({ ...prev, job_description_title: found.title }));
+            setFormData((prev) => ({ ...prev, job_aspirant_name: found.title }));
           } else {
             console.log("JD not found in the list"); // Debug log
             console.log("Available JD IDs:", jobs.map((jd: JDDetails) => ({ jd_id: jd.jd_id, _id: jd._id, title: jd.title }))); // Debug log
@@ -134,7 +144,7 @@ export default function JobAspirantForm() {
       console.log("Found JD in second effect:", found); // Debug log
       setJdDetails(found || null);
       if (found) {
-        setFormData((prev) => ({ ...prev, job_description_title: found.title }));
+        setFormData((prev) => ({ ...prev, job_aspirant_name: found.title }));
       }
     }
   }, [selectedJDId, allJDs]);
@@ -228,6 +238,7 @@ export default function JobAspirantForm() {
     }
     setLoading(true);
     setMessage("");
+    setMatchResult(null);
     try {
       const submitFormData = new FormData();
       Object.entries(formData).forEach(([key, value]) => {
@@ -235,9 +246,11 @@ export default function JobAspirantForm() {
       });
       submitFormData.append('resume', resume);
       
-      // Use different endpoints based on whether it's a specific job or general application
-      // Use the normal upload resume endpoint for all applications
-      const endpoint = API_ENDPOINTS.UPLOAD_RESUME;
+      // Use the JD-specific endpoint if jd_id is present in the URL
+      let endpoint = API_ENDPOINTS.UPLOAD_RESUME;
+      if (jd_id) {
+        endpoint = API_ENDPOINTS.APPLY_SPECIFIC_JOB + jd_id;
+      }
       
       // Ensure a JD is selected
       if (!selectedJDId) {
@@ -248,21 +261,40 @@ export default function JobAspirantForm() {
       
       // Add the JD ID to the form data
       submitFormData.append('jd_id', selectedJDId);
+      // Add job_description_title if using /upload-resume endpoint
+      if (!jd_id) {
+        const selectedJD = allJDs.find(jd => jd.jd_id === selectedJDId || jd._id === selectedJDId);
+        const jobTitle = selectedJD?.title || selectedJD?.job_title || selectedJD?.filename || '';
+        submitFormData.append('job_description_title', jobTitle);
+      }
       
       console.log("Submitting to endpoint:", endpoint); // Debug log
       console.log("Selected JD ID:", selectedJDId); // Debug log
       
-      await apiRequest(endpoint, {
+      const response = await apiRequest(endpoint, {
         method: "POST",
         body: submitFormData,
       });
       
-      // Success message for all applications
+      // If response contains match_analysis, show result card
+      if (response && response.match_analysis) {
+        setMatchResult({
+          score: response.match_analysis.score,
+          explanation: response.match_analysis.explanation,
+          qualified: response.match_analysis.qualified,
+          status: response.match_analysis.status,
+          threshold: response.match_analysis.threshold,
+          job_title: response.job_details?.job_title || jdDetails?.title || "Job"
+        });
+        setShowResultModal(true);
+        setMessage("");
+      } else {
       setMessage("Resume uploaded successfully! Recruiters will review your application for this position.");
+      }
       
       setTimeout(() => {
         setFormData({
-          job_description_title: "",
+          job_aspirant_name: "",
           email: "",
           mobile: "",
           experience: "",
@@ -271,10 +303,13 @@ export default function JobAspirantForm() {
           preferred_location: "",
         });
         setResume(null);
-        setMessage("");
         setSelectedJDId("");
         setJdDetails(null);
+        // Only navigate home if not showing result card
+        if (!response || !response.match_analysis) {
+          setMessage("");
         navigate("/");
+        }
       }, 3000);
     } catch (error: unknown) {
       let errorMsg = 'Server error. Please check your connection and try again.';
@@ -354,13 +389,12 @@ export default function JobAspirantForm() {
                     </Label>
                     <div className="space-y-4">
                       <Input
-                        name="job_description_title"
-                        value={formData.job_description_title}
+                        name="job_aspirant_name"
+                        value={formData.job_aspirant_name}
                         onChange={handleInputChange}
-                        placeholder="Job Title Preference (e.g., Software Developer)"
+                        placeholder="Full Name"
                         required
                         className="bg-white/5 border-white/10 text-white placeholder-gray-400 focus:border-white/20 focus:outline-none focus:ring-2 focus:ring-white/20"
-                        disabled
                       />
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <Input
@@ -826,6 +860,42 @@ export default function JobAspirantForm() {
                   Apply for This Job
                 </Button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+      {showResultModal && matchResult && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm">
+          <div className="bg-gradient-to-br from-blue-900/90 to-cyan-900/90 border border-blue-500/30 rounded-2xl shadow-2xl p-8 max-w-lg w-full relative">
+            <button
+              className="absolute top-4 right-4 text-gray-400 hover:text-white"
+              onClick={() => setShowResultModal(false)}
+              aria-label="Close"
+            >
+              <X className="h-6 w-6" />
+            </button>
+            <h2 className="text-2xl font-bold mb-2 text-center">Matching Complete!</h2>
+            <p className="text-lg mb-4 text-center">You applied for <span className="font-semibold">{matchResult.job_title}</span></p>
+            <div className="flex items-center justify-center mb-4">
+              <span className="text-4xl font-bold text-green-400 mr-2">{matchResult.score}%</span>
+              <span className="text-lg">match score</span>
+            </div>
+            {matchResult.qualified ? (
+              <div className="mb-4">
+                <p className="text-green-400 font-semibold text-lg text-center">Congratulations! You are qualified for this position.</p>
+              </div>
+            ) : (
+              <div className="mb-4">
+                <p className="text-yellow-400 font-semibold text-lg text-center">Thank you for applying. Consider improving your skills for a better match next time.</p>
+              </div>
+            )}
+            {matchResult.explanation && (
+              <div className="mb-4 text-gray-300 text-sm text-center">
+                <p>{matchResult.explanation}</p>
+              </div>
+            )}
+            <div className="mt-4 text-blue-200 text-center">
+              <p>Recruiters will contact you if shortlisted. Please check your email for updates.</p>
             </div>
           </div>
         </div>

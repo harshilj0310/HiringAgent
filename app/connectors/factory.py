@@ -1,6 +1,8 @@
 import os
 from dotenv import load_dotenv
 from app.connectors.mongo_connector import MongoResumeConnector
+from app.connectors.mysql_drive_connector import MySQLDriveResumeConnector
+from app.connectors.postgres_drive_connector import PostgresDriveResumeConnector
 from app.connectors.s3_resume_connector import S3ResumeConnector
 from app.connectors.mysql_resume_connector import MySQLResumeConnector
 from app.connectors.postgres_resume_connector import PostgresResumeConnector
@@ -18,7 +20,11 @@ def get_resume_connector():
         return PostgresResumeConnector()
     elif source == "mysql":
         return MySQLResumeConnector()
-    elif source == "drive":
+    elif source == "postgresdrive":
+        return PostgresDriveResumeConnector()
+    elif source == "mysqldrive":
+        return MySQLDriveResumeConnector()
+    elif source == "gdrive":
         return GoogleDriveResumeConnector(folder_id=os.getenv("GOOGLE_DRIVE_FOLDER_ID"))
     else:
         raise ValueError(f"Unsupported resume source: {source}")

@@ -13,6 +13,8 @@ export const API_ENDPOINTS = {
   GET_SENT_EMAIL_MATCHES: '/api/matches/sent-emails',
   // Job Aspirant endpoints
   GET_AVAILABLE_JOBS: '/job-aspirant/available-jobs',
+  APPLY_SPECIFIC_JOB: '/job-aspirant/apply-specific-job/', // expects jd_id appended
+  TRIGGER_MATCHING_FOR_JD: '/trigger-matching/', // expects jd_id appended
   // JD Management endpoints
   GET_ALL_JDS: '/api/jd/all',
   GET_JD_BY_ID: '/api/jd/get',

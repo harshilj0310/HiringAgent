@@ -98,6 +98,8 @@ export default function RecruiterDashboard() {
   const [showResumePreview, setShowResumePreview] = useState(false);
   const [previewJD, setPreviewJD] = useState<JD | null>(null);
   const [previewResume, setPreviewResume] = useState<Resume | null>(null);
+  // Add state for per-JD matching loading
+  const [matchingJDId, setMatchingJDId] = useState<string | null>(null);
 
   // Only show matches with score > 70 (or 0.7 if 0-1)
   const SCORE_THRESHOLD = 50;
@@ -191,6 +193,24 @@ export default function RecruiterDashboard() {
       setMatchingStatus('idle');
     } finally {
       setLoading(false);
+    }
+  };
+
+  // Add handler for JD-specific matching
+  const handleTriggerMatchingForJD = async (jdId: string) => {
+    setMatchingJDId(jdId);
+    setMessage("");
+    try {
+      await apiRequest(API_ENDPOINTS.TRIGGER_MATCHING_FOR_JD + jdId, {
+        method: "POST",
+      });
+      setMessage(`Matching completed for this JD!`);
+      await loadMatches();
+      await loadResumes();
+    } catch {
+      setMessage("Failed to trigger matching for this JD. Please try again.");
+    } finally {
+      setMatchingJDId(null);
     }
   };
 
@@ -448,12 +468,12 @@ export default function RecruiterDashboard() {
           {/* Status Message */}
           {message && (
             <div className={`mb-6 p-4 rounded-2xl border backdrop-blur-sm ${
-              message.includes("successfully") 
+              /matching completed|success|completed for this JD!/i.test(message)
                 ? "bg-green-500/10 border-green-500/30 text-green-400" 
                 : "bg-red-500/10 border-red-500/30 text-red-400"
             }`}>
               <div className="flex items-center">
-                {message.includes("successfully") ? (
+                {/matching completed|success|completed for this JD!/i.test(message) ? (
                   <CheckCircle className="mr-3 h-5 w-5" />
                 ) : (
                   <Clock className="mr-3 h-5 w-5" />
@@ -760,6 +780,24 @@ export default function RecruiterDashboard() {
                                 <Star className="h-4 w-4" />
                               </Button>
                             </div>
+                            {/* Analyze/Run Matching Button */}
+                            <Button
+                              size="sm"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleTriggerMatchingForJD(jd._id);
+                              }}
+                              disabled={matchingJDId === jd._id}
+                              className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white px-3 py-2 rounded-lg text-sm font-semibold shadow-md hover:shadow-blue-500/25"
+                              title="Run AI Matching for this JD"
+                            >
+                              {matchingJDId === jd._id ? (
+                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                              ) : (
+                                <Zap className="mr-2 h-4 w-4" />
+                              )}
+                              Analyze
+                            </Button>
                             <div className="p-2 bg-white/10 rounded-lg">
                               {expandedJD === jd._id ? (
                                 <ChevronDown className="h-5 w-5 text-gray-400" />
@@ -786,11 +824,21 @@ export default function RecruiterDashboard() {
                             <div className="space-y-4">
                               <h4 className="text-lg font-semibold text-white mb-4">Applications ({jd.resumes.length})</h4>
                               {jd.resumes.map((resume) => (
+                                (() => {
+                                  const match = matches.find(
+                                    (m) => m.resume_id === resume._id && m.jd_id === jd._id
+                                  );
+                                  return (
                                 <div key={resume._id} className="bg-white/5 rounded-xl p-5 border border-white/10 hover:border-white/20 transition-all duration-200">
                                   <div className="flex items-center justify-between mb-4">
                                     <div className="flex-1">
                                       <h5 className="text-white font-semibold text-lg mb-2">{resume.filename}</h5>
-                                      
+                                          {match && (
+                                            <div className="flex items-center space-x-2 mb-2">
+                                              <Star className="h-4 w-4 text-yellow-400" />
+                                              <span className="text-yellow-300 font-bold">Score: {getDisplayScore(match.score)}%</span>
+                                            </div>
+                                          )}
                                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
                                         <div className="flex items-center space-x-3">
                                           <Mail className="h-4 w-4 text-blue-400" />
@@ -814,7 +862,6 @@ export default function RecruiterDashboard() {
                             </div>
                           </div>
                         </div>
-
                                     <div className="flex items-center space-x-2 ml-6">
                                       <Button
                                         variant="outline"
@@ -846,6 +893,8 @@ export default function RecruiterDashboard() {
                         </div>
                       </div>
                     </div>
+                                  );
+                                })()
                   ))}
                 </div>
               )}

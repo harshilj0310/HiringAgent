@@ -38,8 +38,7 @@ interface Match {
 }
 
 interface TimeSlot {
-  date: string;
-  time: string;
+  datetime: string;
 }
 
 interface MatchStats {
@@ -55,7 +54,7 @@ export default function RecruiterScheduleInterviews() {
   const navigate = useNavigate();
   const [fromEmail, setFromEmail] = useState("");
   const [timeSlots, setTimeSlots] = useState<TimeSlot[]>([
-    { date: "", time: "" }
+    { datetime: "" }
   ]);
   const [loading, setLoading] = useState(false);
   const [loadingData, setLoadingData] = useState(true);
@@ -74,6 +73,9 @@ export default function RecruiterScheduleInterviews() {
     interviews_confirmed: 0
   });
   const [autoEmailEnabled, setAutoEmailEnabled] = useState(false);
+  // Add state for saving slots
+  const [savingSlots, setSavingSlots] = useState(false);
+  const [slotsMessage, setSlotsMessage] = useState("");
   
   // Load candidates who received emails
   useEffect(() => {
@@ -116,9 +118,14 @@ export default function RecruiterScheduleInterviews() {
       setStats(allData.stats || stats);
 
       // Load sent email matches (candidates ready for interview scheduling)
+      // Only show candidates who have received emails but haven't been scheduled yet
       const sentData = await apiRequest(API_ENDPOINTS.GET_SENT_EMAIL_MATCHES);
-      setSentMatches(sentData.matches || []);
-      setSelectedMatches((sentData.matches || []).map((m: Match) => m._id)); // Select all by default
+      const readyForInterview = (sentData.matches || []).filter((match: Match) => 
+        match.email_status === "Sent" && 
+        match.interview_status === "CONGRATULATIONS_SENT" // Only those who received congratulations but no slot selection yet
+      );
+      setSentMatches(readyForInterview);
+      setSelectedMatches(readyForInterview.map((m: Match) => m._id)); // Select all by default
 
       // Load scheduled interview matches
       const scheduledData = await apiRequest(API_ENDPOINTS.GET_SCHEDULED_INTERVIEWS);
@@ -133,7 +140,7 @@ export default function RecruiterScheduleInterviews() {
   };
 
   const addTimeSlot = () => {
-    setTimeSlots([...timeSlots, { date: "", time: "" }]);
+    setTimeSlots([...timeSlots, { datetime: "" }]);
   };
 
   const removeTimeSlot = (index: number) => {
@@ -142,9 +149,9 @@ export default function RecruiterScheduleInterviews() {
     }
   };
 
-  const updateTimeSlot = (index: number, field: 'date' | 'time', value: string) => {
+  const updateTimeSlot = (index: number, value: string) => {
     const updated = timeSlots.map((slot, i) => 
-      i === index ? { ...slot, [field]: value } : slot
+      i === index ? { ...slot, datetime: value } : slot
     );
     setTimeSlots(updated);
   };
@@ -209,7 +216,7 @@ export default function RecruiterScheduleInterviews() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const validSlots = timeSlots.filter(slot => slot.date && slot.time);
+    const validSlots = timeSlots.filter(slot => slot.datetime && slot.datetime.trim() !== "");
     if (!fromEmail || validSlots.length === 0) {
       setMessage("Please provide your email and at least one time slot.");
       return;
@@ -226,8 +233,7 @@ export default function RecruiterScheduleInterviews() {
       // Only send for selected matches
       sentMatches.filter(m => selectedMatches.includes(m._id)).forEach((match) => {
         validSlots.forEach((slot) => {
-          const datetime = `${slot.date}T${slot.time}`;
-          formData.append(`slots_${match._id}`, datetime);
+          formData.append(`slots_${match._id}`, slot.datetime);
         });
         formData.append(`match_${match._id}`, match._id);
       });
@@ -247,6 +253,43 @@ export default function RecruiterScheduleInterviews() {
       setMessage(errorMessage);
     } finally {
       setLoading(false);
+    }
+  };
+
+  // Add function to save time slots to settings
+  const handleSaveTimeSlots = async () => {
+    setSavingSlots(true);
+    setSlotsMessage("");
+
+    const validSlots = timeSlots.filter(slot => slot.datetime && slot.datetime.trim() !== "");
+    if (validSlots.length === 0) {
+      setSlotsMessage("Please add at least one valid time slot to save.");
+      setSavingSlots(false);
+      return;
+    }
+
+    try {
+      const formData = new FormData();
+      formData.append('auto_email_enabled', autoEmailEnabled.toString());
+      formData.append('recruiter_email', fromEmail);
+      
+      // Add interview slots
+      validSlots.forEach((slot, index) => {
+        formData.append(`interview_slot_${index}`, slot.datetime);
+      });
+
+      await apiRequest(API_ENDPOINTS.SAVE_RECRUITER_SETTINGS, {
+        method: 'POST',
+        body: formData
+      });
+
+      setSlotsMessage("Time slots saved successfully!");
+      setTimeout(() => setSlotsMessage(""), 3000);
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Failed to save time slots. Please try again.";
+      setSlotsMessage(errorMessage);
+    } finally {
+      setSavingSlots(false);
     }
   };
 
@@ -290,7 +333,7 @@ export default function RecruiterScheduleInterviews() {
           </div>
 
           {/* Stats Dashboard */}
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-7">
             <div className="glass-effect rounded-xl p-4">
               <div className="flex items-center justify-between">
                 <div>
@@ -331,15 +374,7 @@ export default function RecruiterScheduleInterviews() {
               </div>
             </div>
             
-            <div className="glass-effect rounded-xl p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-gray-400 text-xs">Interviews Scheduled</p>
-                  <p className="text-xl font-bold text-white">{stats.interviews_scheduled}</p>
-                </div>
-                <Calendar className="h-6 w-6 text-purple-400" />
-              </div>
-            </div>
+           
             
             <div className="glass-effect rounded-xl p-4">
               <div className="flex items-center justify-between">
@@ -403,33 +438,55 @@ export default function RecruiterScheduleInterviews() {
                       </Button>
                     </div>
                     
-                    <div className="space-y-3">
+                    <div className="space-y-4">
                       {timeSlots.map((slot, index) => (
-                        <div key={index} className="flex items-center space-x-3">
-                          <Input
-                            type="date"
-                            value={slot.date}
-                            onChange={(e) => updateTimeSlot(index, 'date', e.target.value)}
-                            className="bg-gray-800/50 border-gray-600 text-white flex-1"
-                            min={new Date().toISOString().split('T')[0]}
-                          />
-                          <Input
-                            type="time"
-                            value={slot.time}
-                            onChange={(e) => updateTimeSlot(index, 'time', e.target.value)}
-                            className="bg-gray-800/50 border-gray-600 text-white flex-1"
-                          />
-                          {timeSlots.length > 1 && (
-                            <Button
-                              type="button"
-                              onClick={() => removeTimeSlot(index)}
-                              size="sm"
-                              variant="ghost"
-                              className="text-red-400 hover:text-red-300 hover:bg-red-500/10"
-                            >
-                              <X className="h-4 w-4" />
-                            </Button>
-                          )}
+                        <div key={index} className="bg-gray-800/30 rounded-lg p-4 border border-gray-700">
+                          <div className="flex items-center justify-between mb-3">
+                            <h4 className="text-sm font-medium text-white">Time Slot {index + 1}</h4>
+                            {timeSlots.length > 1 && (
+                              <Button
+                                type="button"
+                                onClick={() => removeTimeSlot(index)}
+                                size="sm"
+                                variant="ghost"
+                                className="text-red-400 hover:text-red-300 hover:bg-red-500/10"
+                              >
+                                <X className="h-4 w-4" />
+                              </Button>
+                            )}
+                          </div>
+                          
+                          <div className="space-y-3">
+                            <div className="flex items-center space-x-2">
+                              <Calendar className="h-4 w-4 text-blue-400" />
+                              <Label className="text-gray-300 text-sm font-medium">Interview Date & Time</Label>
+                            </div>
+                            <Input
+                              type="datetime-local"
+                              value={slot.datetime || ""}
+                              onChange={(e) => {
+                                updateTimeSlot(index, e.target.value);
+                              }}
+                              className="bg-gray-800/50 border-gray-600 text-white flex-1"
+                              min={new Date().toISOString().slice(0, 16)}
+                            />
+                            {slot.datetime && (
+                              <div className="flex items-center space-x-2 text-green-400 text-sm">
+                                <CheckCircle className="h-4 w-4" />
+                                <span>Selected: {new Date(slot.datetime).toLocaleString('en-US', {
+                                  weekday: 'long',
+                                  year: 'numeric',
+                                  month: 'long',
+                                  day: 'numeric',
+                                  hour: 'numeric',
+                                  minute: '2-digit',
+                                  hour12: true
+                                })}</span>
+                              </div>
+                            )}
+                          </div>
+                          
+                          
                         </div>
                       ))}
                     </div>
@@ -452,6 +509,32 @@ export default function RecruiterScheduleInterviews() {
                         </div>
                       </div>
                     </div>
+                  </div>
+
+                  {/* Save Time Slots Button */}
+                  <div className="space-y-3">
+                    <Label className="text-gray-300 text-sm">Time Slot Management</Label>
+                    <Button
+                      type="button"
+                      onClick={handleSaveTimeSlots}
+                      disabled={savingSlots || timeSlots.every(slot => !slot.date || !slot.time)}
+                      className="w-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-0 shadow-lg hover:shadow-blue-500/25 transition-all duration-200"
+                    >
+                      {savingSlots ? (
+                        <>
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                          Saving Time Slots...
+                        </>
+                      ) : (
+                        <>
+                          <Settings className="mr-2 h-4 w-4" />
+                          Save Time Slots to Settings
+                        </>
+                      )}
+                    </Button>
+                    <p className="text-gray-500 text-xs">
+                      Save these time slots to your recruiter settings for future use
+                    </p>
                   </div>
 
                   <Button
@@ -479,7 +562,7 @@ export default function RecruiterScheduleInterviews() {
                   )}
                 </form>
 
-                {/* Status Message */}
+                {                /* Status Message */}
                 {message && (
                   <div className={`mt-6 p-4 rounded-xl border ${
                     message.includes("successfully") 
@@ -493,6 +576,24 @@ export default function RecruiterScheduleInterviews() {
                         <AlertCircle className="mr-2 h-5 w-5" />
                       )}
                       <p className="text-sm">{message}</p>
+                    </div>
+                  </div>
+                )}
+
+                {/* Slots Status Message */}
+                {slotsMessage && (
+                  <div className={`mt-6 p-4 rounded-xl border ${
+                    slotsMessage.includes("successfully") 
+                      ? "bg-green-500/10 border-green-500/20 text-green-400" 
+                      : "bg-red-500/10 border-red-500/20 text-red-400"
+                  }`}>
+                    <div className="flex items-center">
+                      {slotsMessage.includes("successfully") ? (
+                        <CheckCircle className="mr-2 h-5 w-5" />
+                      ) : (
+                        <AlertCircle className="mr-2 h-5 w-5" />
+                      )}
+                      <p className="text-sm">{slotsMessage}</p>
                     </div>
                   </div>
                 )}
@@ -556,7 +657,7 @@ export default function RecruiterScheduleInterviews() {
                           </div>
                           <p className="text-gray-500 text-sm">
                             {activeTab === 'sent' 
-                              ? "Candidates will appear here after emails are sent"
+                              ? "Candidates will appear here after emails are sent and they're ready for interview scheduling"
                               : "Check back after sending interview invites"
                             }
                           </p>
@@ -598,7 +699,15 @@ export default function RecruiterScheduleInterviews() {
                                   {match.confirmed_slot && (
                                     <div>
                                       <span className="text-gray-400">Interview:</span>
-                                      <p className="text-white">{new Date(match.confirmed_slot).toLocaleString()}</p>
+                                      <p className="text-white">{new Date(match.confirmed_slot).toLocaleString('en-US', {
+                                        weekday: 'long',
+                                        year: 'numeric',
+                                        month: 'long',
+                                        day: 'numeric',
+                                        hour: 'numeric',
+                                        minute: '2-digit',
+                                        hour12: true
+                                      })}</p>
                                     </div>
                                   )}
                                 </div>
@@ -610,21 +719,22 @@ export default function RecruiterScheduleInterviews() {
                                     <div className="space-y-1">
                                       {match.proposed_slots.map((slot, index) => (
                                         <div key={index} className="text-gray-300 text-sm">
-                                          {new Date(slot).toLocaleString()}
+                                          {new Date(slot).toLocaleString('en-US', {
+                                            weekday: 'long',
+                                            year: 'numeric',
+                                            month: 'long',
+                                            day: 'numeric',
+                                            hour: 'numeric',
+                                            minute: '2-digit',
+                                            hour12: true
+                                          })}
                                         </div>
                                       ))}
                                     </div>
                                   </div>
                                 )}
                                 
-                                <div className="bg-gray-700/30 rounded-lg p-3">
-                                  <p className="text-gray-300 text-sm">
-                                    {activeTab === 'sent' 
-                                      ? 'Ready to schedule interview slots with this candidate.'
-                                      : 'Interview scheduling has been sent to this candidate.'
-                                    }
-                                  </p>
-                                </div>
+                                
                               </div>
                             </div>
                           </div>
@@ -646,7 +756,15 @@ export default function RecruiterScheduleInterviews() {
                         .filter(slot => slot.date && slot.time)
                         .map((slot, index) => (
                           <div key={index} className="text-gray-300 text-sm">
-                            {new Date(`${slot.date}T${slot.time}`).toLocaleString()}
+                            {new Date(`${slot.date}T${slot.time}`).toLocaleString('en-US', {
+                              weekday: 'long',
+                              year: 'numeric',
+                              month: 'long',
+                              day: 'numeric',
+                              hour: 'numeric',
+                              minute: '2-digit',
+                              hour12: true
+                            })}
                           </div>
                         ))}
                       {timeSlots.every(slot => !slot.date || !slot.time) && (

@@ -11,6 +11,7 @@ db = client["resume_jd_db"]
 resumes_collection = db["resumes"]
 jds_collection = db["jds"]
 matches_collection = db["matches"]
+recruiter_settings_collection = db["recruiter_settings"]
 
 # GridFS instance
 fs = gridfs.GridFS(db)

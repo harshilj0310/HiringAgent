@@ -3,6 +3,7 @@ import Home from './pages/Home';
 import JobAspirantForm from './pages/JobAspirantForm';
 import RecruiterForm from './pages/RecruiterForm';
 import RecruiterDashboard from './pages/RecruiterDashboard';
+import RecruiterSettings from './pages/RecruiterSettings';
 import JDBuilder from './pages/JDBuilder';
 import RecruiterSendEmails from './pages/RecruiterSendEmails';
 import RecruiterScheduleInterviews from './pages/RecruiterScheduleInterviews';
@@ -19,6 +20,7 @@ function App() {
           <Route path="/job-aspirant" element={<JobAspirantForm />} />
           <Route path="/recruiter" element={<RecruiterForm />} />
           <Route path="/recruiter-dashboard" element={<RecruiterDashboard />} />
+          <Route path="/recruiter-settings" element={<RecruiterSettings />} />
           <Route path="/jd-builder" element={<JDBuilder />} />
           <Route path="/recruiter-send-emails" element={<RecruiterSendEmails />} />
           <Route path="/recruiter-schedule-interviews" element={<RecruiterScheduleInterviews />} />

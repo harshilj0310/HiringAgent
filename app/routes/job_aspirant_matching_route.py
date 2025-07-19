@@ -17,6 +17,120 @@ job_aspirant_router = APIRouter()
 
 MAX_FILE_SIZE = 5 * 1024 * 1024  # 5 MB
 
+def trigger_auto_emails_for_match(match_id):
+    """Trigger auto-emails for a specific match if auto-email is enabled."""
+    try:
+        from app.routes.email_route import get_recruiter_settings, get_matching_threshold, get_email_templates
+        from app.tools.email2 import send_email
+        
+        # Get recruiter settings
+        settings = get_recruiter_settings()
+        
+        # Check if auto-email is enabled
+        if not settings.get("auto_email_enabled", False):
+            logger.info("Auto-email is disabled. Skipping automatic email sending for job aspirant.")
+            return False
+        
+        # Get sender email and password
+        sender_email = settings.get("recruiter_email")
+        sender_password = settings.get("recruiter_password")
+        if not sender_email:
+            logger.warning("No recruiter email configured. Cannot send auto-emails for job aspirant.")
+            return False
+        if not sender_password:
+            logger.warning("No recruiter password configured. Cannot send auto-emails for job aspirant.")
+            return False
+        
+        # Get the match
+        match = matches_collection.find_one({"_id": ObjectId(match_id)})
+        if not match:
+            logger.error(f"Match not found: {match_id}")
+            return False
+        
+        # Get threshold and templates
+        threshold = get_matching_threshold()
+        email_templates = get_email_templates()
+        
+        # Get resume and JD details
+        resume = resume_connector.get_resume_by_id(match["resume_id"])
+        jd = jds_collection.find_one({"_id": match["jd_id"]})
+        
+        if not resume or not jd:
+            logger.warning(f"Missing resume or JD for match: {match_id}")
+            return False
+        
+        email = resume.get("email")
+        job = jd.get("job_title", jd.get("filename", "Unknown Role"))
+        score = match["match_result"].get("score", 0)
+        # Normalize score to percentage
+        score_percent = score if score > 1 else score * 100
+        
+        if not email:
+            logger.error(f"Email not found in match: {match_id}. Skipping auto-email...")
+            return False
+        
+        # Only send emails to candidates above threshold
+        if score_percent >= threshold:
+            # Check if interview slots are configured
+            has_interview_slots = (settings.get("interview_slots") and 
+                                  any(slot.strip() for slot in settings.get("interview_slots", [])))
+            
+            # Step 1: Send congratulations email
+            congratulations_template = email_templates.get("congratulations", {})
+            subject = congratulations_template.get("subject", "Congratulations! You've been shortlisted for the position: {job}").format(job=job)
+            body = congratulations_template.get("body", "Dear Candidate,\n\nYou have been shortlisted for {job}.").format(job=job)
+            
+            logger.info(f"Auto-sending congratulations email to job aspirant: {email} for {job} (Score: {score_percent}%, Threshold: {threshold}%)")
+            
+            success = send_email(sender_email, email, subject, body, sender_password)
+            
+            if success:
+                # Update match status
+                update_data = {
+                    "email_status": "Sent",
+                    "interview_status": "CONGRATULATIONS_SENT"
+                }
+                
+                # Step 2: If interview slots are configured, automatically send slot selection email
+                if has_interview_slots:
+                    slot_selection_template = email_templates.get("slot_selection", {})
+                    frontend_url = "http://localhost:5173"
+                    confirm_link = f"{frontend_url}/confirm-slot/{match_id}"
+                    
+                    slot_subject = slot_selection_template.get("subject", "Select Your Interview Slot for: {job}").format(job=job)
+                    slot_body = slot_selection_template.get("body", "Dear Candidate,\n\nPlease select your interview slot using: {confirm_link}").format(job=job, confirm_link=confirm_link)
+                    
+                    slot_success = send_email(sender_email, email, slot_subject, slot_body, sender_password)
+                    
+                    if slot_success:
+                        logger.info(f"Auto-sent slot selection email to job aspirant: {email} for {job}")
+                        update_data["interview_status"] = "SLOT_SELECTION_SENT"
+                        # Store interview details for slot confirmation
+                        update_data["interview_details"] = {
+                            "proposed_slots": settings.get("interview_slots", []),
+                            "sender_email": sender_email
+                        }
+                    else:
+                        logger.warning(f"Failed to send slot selection email to job aspirant {email}")
+                
+                matches_collection.update_one(
+                    {"_id": ObjectId(match_id)},
+                    {"$set": update_data}
+                )
+                
+                logger.info(f"Auto-emails sent successfully to job aspirant {email} for {job}")
+                return True
+            else:
+                logger.warning(f"Auto-email sending failed for job aspirant {email}, DB not updated.")
+                return False
+        else:
+            logger.info(f"Job aspirant {email} did not meet threshold (Score: {score_percent}%, Threshold: {threshold}%) - no auto-email sent")
+            return False
+            
+    except Exception as e:
+        logger.error(f"Error in trigger_auto_emails_for_match: {e}")
+        return False
+
 @job_aspirant_router.get("/job-aspirant/available-jobs")
 async def get_available_jobs():
     """
@@ -123,6 +237,8 @@ async def job_aspirant_apply_all_jobs(
         
         # Process matching against all jobs
         match_results = []
+        match_ids_for_auto_email = []
+        
         for jd in jds:
             try:
                 # Get JD content
@@ -149,7 +265,8 @@ async def job_aspirant_apply_all_jobs(
                             "interview_status": "NOT_SORT_LISTED_YET",
                             "application_type": "formal_application"
                         }
-                        matches_collection.insert_one(match_doc)
+                        match_id = matches_collection.insert_one(match_doc).inserted_id
+                        match_ids_for_auto_email.append(str(match_id))
                         
                         # Add job info to result
                         result["job_id"] = str(jd["_id"])
@@ -163,8 +280,15 @@ async def job_aspirant_apply_all_jobs(
         # Sort by score descending
         match_results.sort(key=lambda x: x.get("score", 0), reverse=True)
         
-        logger.info(f"Job aspirant {job_aspirant_name} applied to {len(match_results)} jobs")
-        return JSONResponse(content={
+        # Trigger auto-emails for all matches if enabled
+        auto_email_count = 0
+        for match_id in match_ids_for_auto_email:
+            if trigger_auto_emails_for_match(match_id):
+                auto_email_count += 1
+        
+        logger.info(f"Job aspirant {job_aspirant_name} applied to {len(match_results)} jobs. Auto-emails sent: {auto_email_count}")
+        
+        response_data = {
             "status": "success",
             "message": f"Successfully applied to {len(match_results)} positions",
             "resume_id": resume_id,
@@ -175,7 +299,13 @@ async def job_aspirant_apply_all_jobs(
                 "email": email,
                 "mobile": mobile
             }
-        })
+        }
+        
+        if auto_email_count > 0:
+            response_data["auto_emails_sent"] = auto_email_count
+            response_data["auto_email_message"] = f"Automatic emails sent for {auto_email_count} qualifying positions"
+        
+        return JSONResponse(content=response_data)
         
     except Exception as e:
         logger.error(f"Error in job aspirant apply all jobs: {e}")
@@ -280,6 +410,11 @@ async def job_aspirant_apply_specific_job(
         score = result.get("score", 0)
         qualified = score >= threshold
         
+        # Trigger auto-emails if candidate is qualified and auto-email is enabled
+        auto_email_sent = False
+        if qualified:
+            auto_email_sent = trigger_auto_emails_for_match(str(match_id))
+        
         response = {
             "status": "success",
             "message": f"Successfully applied to {jd.get('job_title', jd.get('filename', 'position'))}",
@@ -310,7 +445,16 @@ async def job_aspirant_apply_specific_job(
             }
         }
         
-        logger.info(f"Job aspirant {job_aspirant_name} applied to specific job: {score}% match for {jd.get('filename')}")
+        # Add auto-email information to response
+        if auto_email_sent:
+            response["auto_email_sent"] = True
+            response["auto_email_message"] = "Congratulations! You've been automatically shortlisted and an email has been sent to you."
+            response["next_steps"]["auto_email_info"] = "Check your email for further instructions from the HR team."
+        elif qualified:
+            response["auto_email_sent"] = False
+            response["auto_email_message"] = "You qualify for this position! The HR team will contact you if auto-emails are enabled."
+        
+        logger.info(f"Job aspirant {job_aspirant_name} applied to specific job: {score}% match for {jd.get('filename')}. Auto-email sent: {auto_email_sent}")
         return JSONResponse(content=response)
         
     except Exception as e:

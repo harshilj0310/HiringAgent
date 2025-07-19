@@ -26,7 +26,8 @@ import {
   FileCheck,
   BarChart3,
   Upload,
-  X
+  X,
+  Settings
 } from "lucide-react";
 import { apiRequest, API_ENDPOINTS } from "@/lib/api";
 
@@ -77,6 +78,11 @@ interface Match {
   timestamp: number;
 }
 
+interface MatchWithDetails extends Match {
+  resume?: Resume;
+  jd?: JD;
+}
+
 interface JDWithResumes extends JD {
   resumes: Resume[];
   resumeCount: number;
@@ -100,12 +106,26 @@ export default function RecruiterDashboard() {
   const [previewResume, setPreviewResume] = useState<Resume | null>(null);
   // Add state for per-JD matching loading
   const [matchingJDId, setMatchingJDId] = useState<string | null>(null);
+  const [scoreThreshold, setScoreThreshold] = useState(50);
+  // Add state for match details modal
+  const [showMatchDetails, setShowMatchDetails] = useState(false);
+  const [selectedMatch, setSelectedMatch] = useState<MatchWithDetails | null>(null);
 
-  // Only show matches with score > 70 (or 0.7 if 0-1)
-  const SCORE_THRESHOLD = 50;
-  const filteredMatches = matches.filter((m) => {
+  // Enrich matches with resume and JD details
+  const enrichedMatches: MatchWithDetails[] = matches.map(match => {
+    const resume = resumes.find(r => r._id === match.resume_id);
+    const jd = jds.find(j => j._id === match.jd_id);
+    return {
+      ...match,
+      resume,
+      jd
+    };
+  });
+
+  // Filter matches based on dynamic threshold
+  const filteredMatches = enrichedMatches.filter((m) => {
     const scorePercent = m.score > 1 ? m.score : m.score * 100;
-    return scorePercent > SCORE_THRESHOLD;
+    return scorePercent > scoreThreshold;
   });
 
   // Group resumes by JD
@@ -140,7 +160,18 @@ export default function RecruiterDashboard() {
     loadResumes();
     loadJDs();
     loadMatches();
+    loadThreshold();
   }, []);
+
+  const loadThreshold = async () => {
+    try {
+      const data = await apiRequest(API_ENDPOINTS.GET_MATCHING_THRESHOLD);
+      setScoreThreshold(data.threshold || 50);
+    } catch (error) {
+      console.error('Failed to load threshold:', error);
+      setScoreThreshold(50); // fallback
+    }
+  };
 
   const loadResumes = async () => {
     try {
@@ -296,6 +327,12 @@ export default function RecruiterDashboard() {
     window.open(`${API_ENDPOINTS.DOWNLOAD_RESUME}/${resume._id}`, '_blank');
   };
 
+  // Add handler for viewing match details
+  const handleViewMatchDetails = (match: MatchWithDetails) => {
+    setSelectedMatch(match);
+    setShowMatchDetails(true);
+  };
+
   return (
     <div className="min-h-screen bg-black">
       {/* Enhanced Background Effects */}
@@ -328,6 +365,13 @@ export default function RecruiterDashboard() {
               </div>
             </div>
             <div className="flex items-center space-x-3">
+              <Button
+                onClick={() => navigate("/recruiter-settings")}
+                className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white shadow-lg transition-all duration-200 rounded-xl flex items-center group"
+              >
+                <Settings className="h-4 w-4 mr-2 text-white" />
+                Settings
+              </Button>
               <Button
                 onClick={() => navigate("/jd-builder")}
                   className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg transition-all duration-200 rounded-xl px-6 hover:shadow-purple-500/25"
@@ -520,7 +564,6 @@ export default function RecruiterDashboard() {
                 )}
               </Button>
 
-              {matchingStatus === 'completed' && (
                 <>
                   <Button
                     onClick={() => navigate("/recruiter-send-emails")}
@@ -538,7 +581,7 @@ export default function RecruiterDashboard() {
                     Schedule Interviews
                   </Button>
                 </>
-              )}
+            
             </div>
           </div>
 
@@ -1080,11 +1123,11 @@ export default function RecruiterDashboard() {
                               <Button
                                 variant="outline"
                                 size="sm"
-                                onClick={() => navigate("/ai-matches")}
+                                onClick={() => handleViewMatchDetails(match)}
                                 className="border-yellow-500/20 text-yellow-400 bg-yellow-500/10 hover:bg-yellow-500/20 hover:border-yellow-500/30 transition-all duration-200"
                               >
-                                <Star className="h-4 w-4" />
-                                View Details
+                                <Eye className="h-4 w-4" />
+                                View Full Details
                               </Button>
                             </div>
                             <div className="flex items-center space-x-2">
@@ -1338,6 +1381,113 @@ export default function RecruiterDashboard() {
                     title="Resume Preview"
                   />
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Match Details Modal */}
+      {showMatchDetails && selectedMatch && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+          <div className="bg-gradient-to-br from-white/5 to-white/3 rounded-2xl border border-white/10 backdrop-blur-sm w-full max-w-4xl max-h-[90vh] overflow-hidden">
+            {/* Modal Header */}
+            <div className="flex items-center justify-between p-6 border-b border-white/10">
+              <div className="flex items-center space-x-3">
+                <div className="p-2 bg-yellow-500/20 rounded-xl">
+                  <Star className="h-6 w-6 text-yellow-400" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold text-white">Match Details</h2>
+                  <p className="text-gray-400 text-sm">{selectedMatch.candidate_name} - {selectedMatch.jd?.title || selectedMatch.jd?.job_title}</p>
+                </div>
+              </div>
+              <Button
+                variant="ghost"
+                onClick={() => setShowMatchDetails(false)}
+                className="text-gray-400 hover:text-white hover:bg-white/10"
+              >
+                <X className="h-5 w-5" />
+              </Button>
+            </div>
+
+            {/* Modal Content */}
+            <div className="p-6 overflow-y-auto max-h-[calc(90vh-120px)]">
+              {/* Score and Status */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div className="bg-white/5 rounded-xl p-4 border border-white/10">
+                  <div className="flex items-center space-x-2 mb-2">
+                    <Star className="h-5 w-5 text-yellow-400" />
+                    <span className="text-gray-400 text-sm">Match Score</span>
+                  </div>
+                  <span className={`font-bold text-2xl ${getScoreColor(selectedMatch.score)}`}>
+                    {getDisplayScore(selectedMatch.score)}%
+                  </span>
+                </div>
+                <div className="bg-white/5 rounded-xl p-4 border border-white/10">
+                  <div className="flex items-center space-x-2 mb-2">
+                    <Mail className="h-5 w-5 text-blue-400" />
+                    <span className="text-gray-400 text-sm">Email Status</span>
+                  </div>
+                  <span className={`font-bold text-lg ${
+                    selectedMatch.email_status === "Sent" ? "text-green-400" : "text-yellow-400"
+                  }`}>
+                    {selectedMatch.email_status}
+                  </span>
+                </div>
+                <div className="bg-white/5 rounded-xl p-4 border border-white/10">
+                  <div className="flex items-center space-x-2 mb-2">
+                    <Calendar className="h-5 w-5 text-purple-400" />
+                    <span className="text-gray-400 text-sm">Interview Status</span>
+                  </div>
+                  <span className={`font-bold text-lg ${
+                    selectedMatch.interview_status === "SCHEDULED" 
+                      ? "text-blue-400"
+                      : selectedMatch.interview_status === "COMPLETED"
+                      ? "text-green-400"
+                      : "text-gray-400"
+                  }`}>
+                    {selectedMatch.interview_status === "NOT_SORT_LISTED_YET" ? "Not Scheduled" : selectedMatch.interview_status}
+                  </span>
+                </div>
+              </div>
+
+              {/* Full AI Analysis */}
+              <div className="bg-gradient-to-br from-white/5 to-white/3 rounded-xl p-6 border border-white/10 mb-6">
+                <div className="flex items-center space-x-2 mb-4">
+                  <Zap className="h-6 w-6 text-yellow-400" />
+                  <h3 className="text-lg font-semibold text-white">Complete AI Analysis</h3>
+                </div>
+                <div className="bg-white/5 rounded-lg p-4 border border-white/10">
+                  <p className="text-gray-200 text-sm leading-relaxed whitespace-pre-wrap">
+                    {selectedMatch.explanation}
+                  </p>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex items-center justify-end space-x-3 pt-6 border-t border-white/10">
+                <Button
+                  variant="ghost"
+                  onClick={() => setShowMatchDetails(false)}
+                  className="text-gray-400 hover:text-white hover:bg-white/10"
+                >
+                  Close
+                </Button>
+                <Button
+                  onClick={() => navigate("/recruiter-send-emails")}
+                  className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white"
+                >
+                  <Mail className="mr-2 h-4 w-4" />
+                  Send Email
+                </Button>
+                <Button
+                  onClick={() => navigate("/recruiter-schedule-interviews")}
+                  className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white"
+                >
+                  <Calendar className="mr-2 h-4 w-4" />
+                  Schedule Interview
+                </Button>
               </div>
             </div>
           </div>

@@ -71,6 +71,14 @@ def get_file_content(file_id):
         logger.error(f"Failed to read file from GridFS (id={file_id}): {e}")
         return None
 
+def trigger_auto_emails_if_enabled():
+    """Trigger auto-emails if enabled. Import here to avoid circular imports."""
+    try:
+        from app.routes.email_route import trigger_auto_emails
+        trigger_auto_emails()
+    except Exception as e:
+        logger.error(f"Failed to trigger auto-emails: {e}")
+
 def perform_resume_jd_matching(batch_size=100):
     try:
         resumes = resume_connector.get_all_resumes()
@@ -81,6 +89,7 @@ def perform_resume_jd_matching(batch_size=100):
         existing_hashes = {doc["combined_hash"] for doc in matches_collection.find({}, {"combined_hash": 1})}
 
         pending_matches = []
+        new_matches_created = False
 
         for jd in jds:
             jd_id = str(jd.get("_id"))
@@ -88,13 +97,22 @@ def perform_resume_jd_matching(batch_size=100):
                 relevant_resumes = [r for r in resumes if str(r.get("jd_id")) == jd_id]
                 logger.info(f"Processing JD '{jd.get('filename', jd_id)}' with {len(relevant_resumes)} matching resumes.")
                 for resume in relevant_resumes:
-                    match_and_queue_result(resume, jd, existing_hashes, pending_matches, batch_size)
+                    result = match_and_queue_result(resume, jd, existing_hashes, pending_matches, batch_size)
+                    if result:
+                        new_matches_created = True
             except Exception as e:
                 logger.exception(f"⚠️ Error matching JD {jd.get('filename', jd_id)}")
 
         if pending_matches:
             matches_collection.insert_many(pending_matches)
             logger.info(f"✅ Inserted final {len(pending_matches)} matches to DB.")
+            new_matches_created = True
+
+        # Trigger auto-emails if new matches were created
+        if new_matches_created:
+            logger.info("🔄 New matches created. Checking for auto-email triggers...")
+            trigger_auto_emails_if_enabled()
+
     except Exception as e:
         logger.exception("❌ Unhandled error in perform_resume_jd_matching.")
 
@@ -113,16 +131,26 @@ def match_resumes_for_specific_jd(jd_id, batch_size=100):
 
         existing_hashes = {doc["combined_hash"] for doc in matches_collection.find({}, {"combined_hash": 1})}
         pending_matches = []
+        new_matches_created = False
 
         for resume in relevant_resumes:
             try:
-                match_and_queue_result(resume, jd, existing_hashes, pending_matches, batch_size)
+                result = match_and_queue_result(resume, jd, existing_hashes, pending_matches, batch_size)
+                if result:
+                    new_matches_created = True
             except Exception:
                 logger.exception(f"⚠️ Error processing resume {resume.get('filename')} for JD {jd.get('filename', jd_id)}")
 
         if pending_matches:
             matches_collection.insert_many(pending_matches)
             logger.info(f"✅ Inserted final {len(pending_matches)} matches to DB.")
+            new_matches_created = True
+
+        # Trigger auto-emails if new matches were created
+        if new_matches_created:
+            logger.info("🔄 New matches created for specific JD. Checking for auto-email triggers...")
+            trigger_auto_emails_if_enabled()
+
     except Exception:
         logger.exception("❌ Unhandled error in match_resumes_for_specific_jd.")
 
@@ -135,7 +163,7 @@ def match_and_queue_result(resume, jd, existing_hashes, pending_matches, batch_s
 
         if combined_hash in existing_hashes:
             logger.debug(f"⏩ Skipping duplicate match for {resume.get('filename')} ↔ {jd.get('filename')}")
-            return
+            return False
 
         resume_input = None
         jd_input = None
@@ -156,12 +184,12 @@ def match_and_queue_result(resume, jd, existing_hashes, pending_matches, batch_s
 
         if not (resume_input and jd_input):
             logger.warning(f"⚠️ Skipping match due to missing content. Resume: {resume.get('filename')}, JD: {jd.get('filename')}")
-            return
+            return False
 
         result = process_matching_single(resume_input, jd_input)
         if not result:
             logger.info(f"ℹ️ No match result for Resume: {resume.get('filename')} ↔ JD: {jd.get('filename')}")
-            return
+            return False
 
         match_record = {
             "resume_id": resume_connector.get_id(resume),
@@ -186,5 +214,8 @@ def match_and_queue_result(resume, jd, existing_hashes, pending_matches, batch_s
             logger.info(f"📥 Batch insert: {len(pending_matches)} matches saved to DB.")
             pending_matches.clear()
 
+        return True
+
     except Exception:
         logger.exception(f"❌ Error during matching for Resume: {resume.get('filename')} ↔ JD: {jd.get('filename')}")
+        return False

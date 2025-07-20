@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from PyPDF2 import PdfReader
 from langchain.prompts import PromptTemplate
 from langchain_openai import ChatOpenAI
-from app.config import CONFIG
+from config import CONFIG
 
 load_dotenv(override=True)
 

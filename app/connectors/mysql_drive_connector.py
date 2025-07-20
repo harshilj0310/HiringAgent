@@ -6,8 +6,8 @@ import json
 from typing import List, Optional
 from datetime import datetime
 from googleapiclient.http import MediaIoBaseUpload, MediaIoBaseDownload
-from app.connectors.base import BaseResumeConnector
-from app.connectors.drive_auth import get_drive_service
+from connectors.base import BaseResumeConnector
+from connectors.drive_auth import get_drive_service
 
 logger = logging.getLogger(__name__)
 

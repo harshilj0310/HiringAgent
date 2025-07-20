@@ -6,14 +6,14 @@ from dotenv import load_dotenv
 from bson import ObjectId
 from datetime import datetime
 from pymongo import MongoClient
-from app.connectors.base import BaseResumeConnector
+from connectors.base import BaseResumeConnector
 
 load_dotenv(override=True)
 logger = logging.getLogger(__name__)
 
 class MongoResumeConnector(BaseResumeConnector):
     def __init__(self):
-        self.mongo_uri = os.getenv("MONGO_URI", "mongodb://admin:admin123@localhost:27017/")
+        self.mongo_uri = os.getenv("MONGO_URI")
         self.client = MongoClient(self.mongo_uri)
         self.db = self.client["Resumes_DB"]
         self.fs = gridfs.GridFS(self.db)

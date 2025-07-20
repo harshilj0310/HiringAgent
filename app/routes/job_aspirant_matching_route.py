@@ -6,10 +6,10 @@ from fastapi.responses import JSONResponse, PlainTextResponse
 from datetime import datetime
 from werkzeug.utils import secure_filename
 from bson import ObjectId
-from app.connectors.factory import get_resume_connector
-from app.db import jds_collection, matches_collection, fs
-from app.config import CONFIG
-from app.matcher import process_matching_single, generate_jd_hash, generate_resume_hash
+from connectors.factory import get_resume_connector
+from db import jds_collection, matches_collection, fs
+from config import CONFIG
+from matcher import process_matching_single, generate_jd_hash, generate_resume_hash
 
 resume_connector = get_resume_connector()
 logger = logging.getLogger(__name__)

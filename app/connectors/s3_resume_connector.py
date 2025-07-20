@@ -5,7 +5,7 @@ import logging
 from typing import List
 from datetime import datetime
 from dotenv import load_dotenv
-from app.connectors.base import BaseResumeConnector
+from connectors.base import BaseResumeConnector
 
 load_dotenv(override=True)
 

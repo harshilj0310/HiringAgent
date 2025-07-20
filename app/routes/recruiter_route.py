@@ -5,9 +5,9 @@ from bson import ObjectId
 from datetime import datetime
 import io
 from typing import List, Optional
-from app.connectors.factory import get_resume_connector
-from app.db import matches_collection, jds_collection, recruiter_settings_collection
-from app.config import CONFIG
+from connectors.factory import get_resume_connector
+from db import matches_collection, jds_collection, recruiter_settings_collection
+from config import CONFIG
 
 resume_connector = get_resume_connector()
 logger = logging.getLogger(__name__)

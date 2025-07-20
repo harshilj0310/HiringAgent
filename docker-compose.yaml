@@ -13,7 +13,7 @@ services:
       MONGO_INITDB_DATABASE: ${MONGODB_DB_NAME:-resume_jd_db}
     volumes:
       - mongodb_data:/data/db
-    command: mongod --auth  # Enforce authentication
+    command: mongod --auth
 
   mongo-express:
     image: mongo-express
@@ -93,6 +93,30 @@ services:
       - mysql
     env_file:
       - .env
+
+  backend:
+    build:
+      context: ./app
+    container_name: backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongodb
+      - postgres
+      - mysql
+    env_file:
+      - .env
+
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: always
 
 volumes:
   mongodb_data:

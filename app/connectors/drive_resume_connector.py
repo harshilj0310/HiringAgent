@@ -8,8 +8,8 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseDownload, MediaIoBaseUpload
 from googleapiclient.errors import HttpError
 
-from app.connectors.base import BaseResumeConnector
-from app.connectors.drive_auth import get_drive_service
+from connectors.base import BaseResumeConnector
+from connectors.drive_auth import get_drive_service
 
 logger = logging.getLogger(__name__)
 

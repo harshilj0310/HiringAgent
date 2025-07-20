@@ -14,20 +14,20 @@ export default defineConfig({
   server: {
     proxy: {
       // Proxy API requests to FastAPI backend
-      '/upload-resume': 'http://localhost:8000',
-      '/upload-jd': 'http://localhost:8000',
-      '/trigger-matching': 'http://localhost:8000',
-      '/send-mails': 'http://localhost:8000',
-      '/schedule-interviews': 'http://localhost:8000',
-      '/api': 'http://localhost:8000',
+      '/upload-resume': 'http://backend:8000',
+      '/upload-jd': 'http://backend:8000',
+      '/trigger-matching': 'http://backend:8000',
+      '/send-mails': 'http://backend:8000',
+      '/schedule-interviews': 'http://backend:8000',
+      '/api': 'http://backend:8000',
       // Proxy specific job-aspirant API endpoints, not React routes
-      '/job-aspirant/available-jobs': 'http://localhost:8000',
-      '/job-aspirant/apply-specific-job': 'http://localhost:8000',
+      '/job-aspirant/available-jobs': 'http://backend:8000',
+      '/job-aspirant/apply-specific-job': 'http://backend:8000',
       // Proxy JD file preview endpoint
-      '/preview-jd-file': 'http://localhost:8000',
+      '/preview-jd-file': 'http://backend:8000',
       // Proxy resume preview and download endpoints
-      '/api/preview-resume': 'http://localhost:8000',
-      '/api/download-resume': 'http://localhost:8000',
+      '/api/preview-resume': 'http://backend:8000',
+      '/api/download-resume': 'http://backend:8000',
     }
   }
 })

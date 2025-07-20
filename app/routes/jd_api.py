@@ -4,8 +4,8 @@ from fastapi import Query
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import JSONResponse, PlainTextResponse
 from bson import ObjectId
-from app.connectors.factory import get_resume_connector
-from app.db import jds_collection, fs
+from connectors.factory import get_resume_connector
+from db import jds_collection, fs
 
 logger = logging.getLogger(__name__)
 jd_api_router = APIRouter(prefix="/api/jd")

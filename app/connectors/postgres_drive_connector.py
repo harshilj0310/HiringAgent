@@ -7,8 +7,8 @@ from typing import List, Optional
 from datetime import datetime
 from dotenv import load_dotenv
 from googleapiclient.http import MediaIoBaseUpload, MediaIoBaseDownload
-from app.connectors.base import BaseResumeConnector
-from app.connectors.drive_auth import get_drive_service
+from connectors.base import BaseResumeConnector
+from connectors.drive_auth import get_drive_service
 
 load_dotenv(override=True)
 logger = logging.getLogger(__name__)

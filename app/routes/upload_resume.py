@@ -6,8 +6,8 @@ from datetime import datetime
 from werkzeug.utils import secure_filename
 from bson import ObjectId
 
-from app.connectors.factory import get_resume_connector
-from app.config import CONFIG
+from connectors.factory import get_resume_connector
+from config import CONFIG
 
 logger = logging.getLogger(__name__)
 resume_router = APIRouter()

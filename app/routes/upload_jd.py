@@ -5,8 +5,8 @@ from datetime import datetime
 from werkzeug.utils import secure_filename
 from typing import Optional
 
-from app.db import jds_collection, fs
-from app.config import CONFIG
+from db import jds_collection, fs
+from config import CONFIG
 
 logger = logging.getLogger(__name__)
 jd_router = APIRouter()

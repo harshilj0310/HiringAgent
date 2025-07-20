@@ -517,7 +517,7 @@ export default function RecruiterScheduleInterviews() {
                     <Button
                       type="button"
                       onClick={handleSaveTimeSlots}
-                      disabled={savingSlots || timeSlots.every(slot => !slot.date || !slot.time)}
+                      disabled={savingSlots || timeSlots.every(slot => !slot.datetime)}
                       className="w-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-0 shadow-lg hover:shadow-blue-500/25 transition-all duration-200"
                     >
                       {savingSlots ? (
@@ -539,7 +539,7 @@ export default function RecruiterScheduleInterviews() {
 
                   <Button
                     type="submit"
-                    disabled={loading || !fromEmail || timeSlots.every(slot => !slot.date || !slot.time) || selectedMatches.length === 0 || activeTab !== 'sent'}
+                    disabled={loading || !fromEmail || timeSlots.every(slot => !slot.datetime) || selectedMatches.length === 0 || activeTab !== 'sent'}
                     className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
                   >
                     {loading ? (
@@ -753,10 +753,10 @@ export default function RecruiterScheduleInterviews() {
                     </h3>
                     <div className="space-y-2">
                       {timeSlots
-                        .filter(slot => slot.date && slot.time)
+                        .filter(slot => slot.datetime)
                         .map((slot, index) => (
                           <div key={index} className="text-gray-300 text-sm">
-                            {new Date(`${slot.date}T${slot.time}`).toLocaleString('en-US', {
+                            {new Date(`${slot.datetime}`).toLocaleString('en-US', {
                               weekday: 'long',
                               year: 'numeric',
                               month: 'long',
@@ -767,7 +767,7 @@ export default function RecruiterScheduleInterviews() {
                             })}
                           </div>
                         ))}
-                      {timeSlots.every(slot => !slot.date || !slot.time) && (
+                      {timeSlots.every(slot => !slot.datetime) && (
                         <p className="text-gray-500 text-sm">No valid time slots configured</p>
                       )}
                     </div>

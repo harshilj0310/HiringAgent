@@ -1,16 +1,16 @@
 from fastapi import FastAPI
 from dotenv import load_dotenv
 
-from app.routes.upload_resume import resume_router
-from app.routes.upload_jd import jd_router
-from app.routes.jd_api import jd_api_router
-from app.routes.email_route import email_router
-from app.routes.schedule_interviews import interview_router
-from app.routes.matching_route import matching_router
-from app.routes.recruiter_route import recruiter_router
-from app.routes.job_aspirant_matching_route import job_aspirant_router
-from app.routes.frontend_route import frontend_router
-from app.logs.logging_config import setup_logging
+from routes.upload_resume import resume_router
+from routes.upload_jd import jd_router
+from routes.jd_api import jd_api_router
+from routes.email_route import email_router
+from routes.schedule_interviews import interview_router
+from routes.matching_route import matching_router
+from routes.recruiter_route import recruiter_router
+from routes.job_aspirant_matching_route import job_aspirant_router
+from routes.frontend_route import frontend_router
+from logs.logging_config import setup_logging
 
 def create_app():
     app = FastAPI()

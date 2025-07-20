@@ -1,10 +1,10 @@
 from fastapi import APIRouter, Request, Form
 from fastapi.responses import PlainTextResponse
 from bson import ObjectId
-from app.db import matches_collection, jds_collection, recruiter_settings_collection
-from app.connectors.factory import get_resume_connector
-from app.config import CONFIG
-from app.tools.email2 import send_email
+from db import matches_collection, jds_collection, recruiter_settings_collection
+from connectors.factory import get_resume_connector
+from config import CONFIG
+from tools.email2 import send_email
 
 frontend_router = APIRouter()
 resume_connector = get_resume_connector()

@@ -4,10 +4,10 @@ from fastapi.responses import PlainTextResponse
 from bson import ObjectId
 from datetime import datetime
 
-from app.db import matches_collection, jds_collection
-from app.config import CONFIG
-from app.tools.email2 import send_email
-from app.connectors.factory import get_resume_connector
+from db import matches_collection, jds_collection
+from config import CONFIG
+from tools.email2 import send_email
+from connectors.factory import get_resume_connector
 
 logger = logging.getLogger(__name__)
 interview_router = APIRouter()

@@ -3,12 +3,12 @@ import hashlib
 import time
 import logging
 from bson.objectid import ObjectId
-from app.config import CONFIG
-from app.db import jds_collection, matches_collection, fs
-from app.connectors.factory import get_resume_connector
-from app.tools.parse_resume import parse_resume
-from app.tools.JD_parser import parse_job_description
-from app.tools.jd_json_jobmatching import match_parsed_resume_to_job
+from config import CONFIG
+from db import jds_collection, matches_collection, fs
+from connectors.factory import get_resume_connector
+from tools.parse_resume import parse_resume
+from tools.JD_parser import parse_job_description
+from tools.jd_json_jobmatching import match_parsed_resume_to_job
 
 resume_connector = get_resume_connector()
 matched_hashes = set()

@@ -1,12 +1,12 @@
 import os
 from dotenv import load_dotenv
-from app.connectors.mongo_connector import MongoResumeConnector
-from app.connectors.mysql_drive_connector import MySQLDriveResumeConnector
-from app.connectors.postgres_drive_connector import PostgresDriveResumeConnector
-from app.connectors.s3_resume_connector import S3ResumeConnector
-from app.connectors.mysql_resume_connector import MySQLResumeConnector
-from app.connectors.postgres_resume_connector import PostgresResumeConnector
-from app.connectors.drive_resume_connector import GoogleDriveResumeConnector
+from connectors.mongo_connector import MongoResumeConnector
+from connectors.mysql_drive_connector import MySQLDriveResumeConnector
+from connectors.postgres_drive_connector import PostgresDriveResumeConnector
+from connectors.s3_resume_connector import S3ResumeConnector
+from connectors.mysql_resume_connector import MySQLResumeConnector
+from connectors.postgres_resume_connector import PostgresResumeConnector
+from connectors.drive_resume_connector import GoogleDriveResumeConnector
 load_dotenv(override=True)
 
 def get_resume_connector():

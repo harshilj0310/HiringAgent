@@ -6,7 +6,7 @@ from langchain.prompts import PromptTemplate
 from PyPDF2 import PdfReader
 from dotenv import load_dotenv
 from io import BytesIO
-from app.config import CONFIG
+from config import CONFIG
 
 load_dotenv(override=True)
 

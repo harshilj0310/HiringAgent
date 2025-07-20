@@ -4,7 +4,7 @@ import boto3
 import psycopg2
 from typing import List, Optional
 from datetime import datetime
-from app.connectors.base import BaseResumeConnector
+from connectors.base import BaseResumeConnector
 from dotenv import load_dotenv
 
 load_dotenv(override=True)

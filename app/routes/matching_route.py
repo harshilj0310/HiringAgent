@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from app.matcher import perform_resume_jd_matching, match_resumes_for_specific_jd
+from matcher import perform_resume_jd_matching, match_resumes_for_specific_jd
 
 matching_router = APIRouter()
 

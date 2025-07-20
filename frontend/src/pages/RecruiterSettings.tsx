@@ -17,7 +17,6 @@ import {
   X,
   Save,
   MessageSquare,
-  FileText,
   Info,
   Copy,
   Eye,

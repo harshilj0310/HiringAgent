@@ -13,7 +13,6 @@ import {
   Star,
   Send,
   Users,
-  Filter,
   Clock,
   Calendar,
   Settings,

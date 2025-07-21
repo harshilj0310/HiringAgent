@@ -11,11 +11,20 @@ from routes.recruiter_route import recruiter_router
 from routes.job_aspirant_matching_route import job_aspirant_router
 from routes.frontend_route import frontend_router
 from logs.logging_config import setup_logging
+from fastapi.middleware.cors import CORSMiddleware
 
 def create_app():
     app = FastAPI()
     setup_logging()
     load_dotenv(override=True)
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["http://localhost", "http://localhost:80"],  # add your frontend origin here
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
     # Include routers
     app.include_router(resume_router)

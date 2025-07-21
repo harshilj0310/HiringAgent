@@ -108,16 +108,6 @@ services:
       - .env
 
 
-  frontend:
-    build:
-      context: ./frontend
-    container_name: frontend
-    ports:
-      - "80:80"
-    depends_on:
-      - backend
-    restart: always
-
 volumes:
   mongodb_data:
   postgres_data:

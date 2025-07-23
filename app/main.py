@@ -10,6 +10,7 @@ from routes.matching_route import matching_router
 from routes.recruiter_route import recruiter_router
 from routes.job_aspirant_matching_route import job_aspirant_router
 from routes.frontend_route import frontend_router
+from routes.ai_jd_builder_route import ai_jd_builder_router
 from logs.logging_config import setup_logging
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -20,7 +21,7 @@ def create_app():
 
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["http://localhost", "http://localhost:80"],  # add your frontend origin here
+        allow_origins=["http://localhost", "http://localhost:80","https://hiringagent.vercel.app"],  # add your frontend origin here
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
@@ -35,7 +36,8 @@ def create_app():
     app.include_router(matching_router)
     app.include_router(recruiter_router)
     app.include_router(job_aspirant_router)
-    app.include_router(frontend_router) 
+    app.include_router(frontend_router)
+    app.include_router(ai_jd_builder_router)
     return app
 
 app = create_app()

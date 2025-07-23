@@ -22,7 +22,7 @@ async def handle_schedule_interviews(request: Request):
         return PlainTextResponse("Missing from_email", status_code=400)
     
     # Get recruiter password from settings
-    from app.db import recruiter_settings_collection
+    from ..db import recruiter_settings_collection
     recruiter_settings = recruiter_settings_collection.find_one({})
     recruiter_password = recruiter_settings.get("recruiter_password") if recruiter_settings else None
     if not recruiter_password:
@@ -112,7 +112,7 @@ async def handle_confirm_slot(match_id: str, request: Request):
         return PlainTextResponse("No slot selected.", status_code=400)
 
     # Get recruiter password from settings
-    from app.db import recruiter_settings_collection
+    from ..db import recruiter_settings_collection
     recruiter_settings = recruiter_settings_collection.find_one({})
     recruiter_password = recruiter_settings.get("recruiter_password") if recruiter_settings else None
     if not recruiter_password:

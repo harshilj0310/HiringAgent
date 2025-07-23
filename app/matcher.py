@@ -74,7 +74,7 @@ def get_file_content(file_id):
 def trigger_auto_emails_if_enabled():
     """Trigger auto-emails if enabled. Import here to avoid circular imports."""
     try:
-        from app.routes.email_route import trigger_auto_emails
+        from routes.email_route import trigger_auto_emails
         trigger_auto_emails()
     except Exception as e:
         logger.error(f"Failed to trigger auto-emails: {e}")

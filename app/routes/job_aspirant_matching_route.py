@@ -20,8 +20,8 @@ MAX_FILE_SIZE = 5 * 1024 * 1024  # 5 MB
 def trigger_auto_emails_for_match(match_id):
     """Trigger auto-emails for a specific match if auto-email is enabled."""
     try:
-        from app.routes.email_route import get_recruiter_settings, get_matching_threshold, get_email_templates
-        from app.tools.email2 import send_email
+        from .email_route import get_recruiter_settings, get_matching_threshold, get_email_templates
+        from ..tools.email2 import send_email
         
         # Get recruiter settings
         settings = get_recruiter_settings()

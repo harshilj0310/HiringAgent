@@ -1,4 +1,5 @@
 import logging
+import os
 from fastapi import APIRouter, Form, Request, status
 from fastapi.responses import PlainTextResponse
 from typing import List
@@ -136,7 +137,7 @@ def trigger_auto_emails():
                         # Step 2: If interview slots are configured, automatically send slot selection email
                         if has_interview_slots:
                             slot_selection_template = email_templates.get("slot_selection", {})
-                            frontend_url = "http://localhost:5173"
+                            frontend_url = os.getenv("FRONTEND_URL", "https://hiringagent.vercel.app")
                             confirm_link = f"{frontend_url}/confirm-slot/{match['_id']}"
                             
                             slot_subject = slot_selection_template.get("subject", "Select Your Interview Slot for: {job}").format(job=job)
